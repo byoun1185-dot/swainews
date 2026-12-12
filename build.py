@@ -1,0 +1,1028 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""AI 현황 정적 사이트 생성기 (표준 라이브러리만 사용).
+
+사용법:  py build.py [--root PATH]
+  root/days/*/issue.json, root/weeks/*/issue.json 을 읽어
+  각 폴더에 pc.html, phone.html 을, root 에 index.html 을 만든다.
+"""
+import argparse
+import datetime as dt
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+# ----------------------------------------------------------------------------
+# 상수
+# ----------------------------------------------------------------------------
+TAG_COLORS = {
+    "Anthropic": "#C2703D", "OpenAI": "#2F9E7A", "Google": "#3B82C4",
+    "Meta": "#5B6CE0", "Microsoft": "#0E8FB0", "xAI": "#6B7280",
+    "국내": "#D14B6A", "오픈소스": "#7C9A2E", "도구": "#8A63C9",
+    "정책": "#B8892B", "활용": "#2E5BFF",
+}
+DEFAULT_TAG_COLOR = "#8A8F98"
+BLOCK_TYPES = ("text", "list", "cards", "steps", "numbers", "compare", "flip",
+               "details", "rank", "limits", "note", "prompts", "sources")
+FONT_URL = ("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/"
+            "variable/pretendardvariable-dynamic-subset.min.css")
+ID_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
+NUM_RE = re.compile(r"[-+]?\d[\d,]*\.?\d*")
+WARNINGS = []
+
+
+# ----------------------------------------------------------------------------
+# 검증
+# ----------------------------------------------------------------------------
+class Errs:
+    def __init__(self, path):
+        self.path = path
+        self.items = []
+
+    def add(self, field, msg):
+        self.items.append("%s :: %s : %s" % (self.path, field, msg))
+
+
+def is_str(v):
+    return isinstance(v, str) and v.strip() != ""
+
+
+def need_str(e, obj, key, field, required=True):
+    v = obj.get(key) if isinstance(obj, dict) else None
+    if v is None or v == "":
+        if required:
+            e.add(field + "." + key if field else key, "필수 항목이 없습니다")
+        return
+    if not isinstance(v, str):
+        e.add(field + "." + key if field else key, "문자열이어야 합니다")
+
+
+def need_list(e, obj, key, field, required=True):
+    v = obj.get(key)
+    if not isinstance(v, list) or (required and not v):
+        e.add("%s.%s" % (field, key), "비어 있지 않은 목록이어야 합니다")
+        return []
+    return v
+
+
+def validate_items(e, items, field, keys, optional=()):
+    for i, it in enumerate(items):
+        f = "%s[%d]" % (field, i)
+        if not isinstance(it, dict):
+            e.add(f, "객체여야 합니다")
+            continue
+        for k in keys:
+            if k not in it or it[k] in (None, ""):
+                e.add(f + "." + k, "필수 항목이 없습니다")
+            elif not isinstance(it[k], (str, int, float)) or isinstance(it[k], bool):
+                e.add(f + "." + k, "문자열이어야 합니다")
+        for k in optional:
+            if k in it and it[k] is not None and not isinstance(it[k], (str, int, float)):
+                e.add(f + "." + k, "문자열이어야 합니다")
+
+
+def validate_block(e, b, field):
+    if not isinstance(b, dict):
+        e.add(field, "블록은 객체여야 합니다")
+        return
+    t = b.get("type")
+    if t not in BLOCK_TYPES:
+        e.add(field + ".type", "알 수 없는 블록 종류: %r (허용: %s)" % (t, ", ".join(BLOCK_TYPES)))
+        return
+    if "title" in b and b["title"] is not None and not isinstance(b["title"], str):
+        e.add(field + ".title", "문자열이어야 합니다")
+    if t in ("text", "note"):
+        need_str(e, b, "text", field)
+    elif t in ("list", "limits"):
+        items = need_list(e, b, "items", field)
+        for i, s in enumerate(items):
+            if not isinstance(s, str) or not s.strip():
+                e.add("%s.items[%d]" % (field, i), "문자열이어야 합니다")
+    elif t == "cards":
+        validate_items(e, need_list(e, b, "items", field), field + ".items", ("title", "body"), ("tag",))
+    elif t in ("steps", "details"):
+        validate_items(e, need_list(e, b, "items", field), field + ".items", ("title", "body"))
+    elif t == "numbers":
+        validate_items(e, need_list(e, b, "items", field), field + ".items", ("value", "label"), ("sub",))
+    elif t == "compare":
+        for side in ("before", "after"):
+            o = b.get(side)
+            if not isinstance(o, dict):
+                e.add("%s.%s" % (field, side), "필수 객체가 없습니다 ({label, value})")
+                continue
+            for k in ("label", "value"):
+                if o.get(k) in (None, ""):
+                    e.add("%s.%s.%s" % (field, side, k), "필수 항목이 없습니다")
+        if "note" in b and b["note"] is not None and not isinstance(b["note"], str):
+            e.add(field + ".note", "문자열이어야 합니다")
+    elif t == "flip":
+        validate_items(e, need_list(e, b, "items", field), field + ".items", ("front", "back"))
+    elif t == "rank":
+        validate_items(e, need_list(e, b, "items", field), field + ".items", ("name", "value", "body"))
+    elif t == "prompts":
+        validate_items(e, need_list(e, b, "items", field), field + ".items", ("title", "text"))
+    elif t == "sources":
+        items = need_list(e, b, "items", field)
+        validate_items(e, items, field + ".items", ("title", "url"))
+        for i, it in enumerate(items):
+            if isinstance(it, dict) and isinstance(it.get("url"), str) \
+                    and not re.match(r"^https?://", it["url"].strip()):
+                e.add("%s.items[%d].url" % (field, i), "http:// 또는 https:// 로 시작해야 합니다")
+
+
+def validate_issue(path, data, kind, folder_name):
+    e = Errs(path)
+    if not isinstance(data, dict):
+        e.add("(최상위)", "객체여야 합니다")
+        return e
+    want = "daily" if kind == "days" else "weekly"
+    if data.get("type") != want:
+        e.add("type", "%r 이어야 합니다 (폴더 %s/)" % (want, kind))
+    for k in ("date", "covers", "label", "theme", "intro"):
+        need_str(e, data, k, "")
+    d = data.get("date")
+    if isinstance(d, str):
+        try:
+            dt.date.fromisoformat(d)
+        except ValueError:
+            e.add("date", "YYYY-MM-DD 형식이어야 합니다: %r" % d)
+        else:
+            if d != folder_name:
+                e.add("date", "폴더 이름(%s)과 같아야 합니다: %r" % (folder_name, d))
+    if "updated" in data and data["updated"] is not None and not isinstance(data["updated"], str):
+        e.add("updated", "문자열이어야 합니다")
+    secs = data.get("sections")
+    if not isinstance(secs, list) or not secs:
+        e.add("sections", "비어 있지 않은 목록이어야 합니다")
+        return e
+    seen = set()
+    for i, s in enumerate(secs):
+        f = "sections[%d]" % i
+        if not isinstance(s, dict):
+            e.add(f, "객체여야 합니다")
+            continue
+        for k in ("id", "tag", "title"):
+            need_str(e, s, k, f)
+        if "subtitle" in s and s["subtitle"] is not None and not isinstance(s["subtitle"], str):
+            e.add(f + ".subtitle", "문자열이어야 합니다")
+        sid = s.get("id")
+        if isinstance(sid, str):
+            if not ID_RE.match(sid):
+                e.add(f + ".id", "영문자로 시작하고 영문·숫자·_- 만 쓸 수 있습니다: %r" % sid)
+            if sid in seen:
+                e.add(f + ".id", "중복된 id: %r" % sid)
+            seen.add(sid)
+        tag = s.get("tag")
+        if isinstance(tag, str) and tag not in TAG_COLORS:
+            WARNINGS.append("%s :: %s.tag : 알 수 없는 태그 %r (회색 점으로 표시)" % (path, f, tag))
+        blocks = s.get("blocks")
+        if not isinstance(blocks, list) or not blocks:
+            e.add(f + ".blocks", "비어 있지 않은 목록이어야 합니다")
+            continue
+        for j, b in enumerate(blocks):
+            validate_block(e, b, "%s.blocks[%d]" % (f, j))
+    return e
+
+
+def load_issues(root):
+    issues, errors = [], []
+    for kind in ("days", "weeks"):
+        base = root / kind
+        if not base.is_dir():
+            continue
+        for folder in sorted(p for p in base.iterdir() if p.is_dir()):
+            jp = folder / "issue.json"
+            if not jp.is_file():
+                continue
+            try:
+                data = json.loads(jp.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as ex:
+                errors.append("%s :: (json 문법) : %d행 %d열 - %s" % (jp, ex.lineno, ex.colno, ex.msg))
+                continue
+            except UnicodeDecodeError as ex:
+                errors.append("%s :: (인코딩) : UTF-8 이 아닙니다 (%s)" % (jp, ex))
+                continue
+            e = validate_issue(jp, data, kind, folder.name)
+            if e.items:
+                errors.extend(e.items)
+                continue
+            issues.append({"kind": kind, "dir": folder, "date": folder.name, "data": data,
+                           "type": data["type"]})
+    return issues, errors
+
+
+# ----------------------------------------------------------------------------
+# 텍스트 도우미
+# ----------------------------------------------------------------------------
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def rich(s):
+    """이스케이프 후 **굵게** 만 <strong> 으로."""
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(s))
+
+
+def first_num(v):
+    m = NUM_RE.search(str(v))
+    if not m:
+        return None
+    try:
+        return float(m.group(0).replace(",", ""))
+    except ValueError:
+        return None
+
+
+def tag_html(tag):
+    c = TAG_COLORS.get(tag, DEFAULT_TAG_COLOR)
+    return '<span class="tag" style="--tc:%s"><i></i>%s</span>' % (c, esc(tag))
+
+
+def dot_html(tag):
+    c = TAG_COLORS.get(tag, DEFAULT_TAG_COLOR)
+    return '<i class="tdot" style="--tc:%s" aria-hidden="true"></i>' % c
+
+
+def fmt_updated(s):
+    if not s:
+        return ""
+    try:
+        d = dt.datetime.fromisoformat(s)
+        return d.strftime("%Y-%m-%d %H:%M") + " 업데이트"
+    except ValueError:
+        return esc(s)
+
+
+# ----------------------------------------------------------------------------
+# 블록 렌더링
+# ----------------------------------------------------------------------------
+class Ctx:
+    def __init__(self):
+        self.n = 0
+
+    def uid(self, p):
+        self.n += 1
+        return "%s%d" % (p, self.n)
+
+
+def block_title(b, default=None):
+    t = b.get("title") or default
+    return '<h4 class="b-title">%s</h4>' % rich(t) if t else ""
+
+
+def render_block(b, cx):
+    t = b["type"]
+    o = []
+    if t == "text":
+        o.append('<p class="b-text">%s</p>' % rich(b["text"]))
+    elif t == "list":
+        o.append('<ul class="b-list">%s</ul>' % "".join("<li>%s</li>" % rich(x) for x in b["items"]))
+    elif t == "cards":
+        o.append('<div class="b-cards">')
+        for it in b["items"]:
+            tg = tag_html(it["tag"]) if it.get("tag") else ""
+            o.append('<div class="card">%s<h4>%s</h4><p>%s</p></div>' % (tg, rich(it["title"]), rich(it["body"])))
+        o.append("</div>")
+    elif t == "steps":
+        sid = cx.uid("st")
+        o.append('<div class="b-steps" data-steps>' + block_title(b))
+        o.append('<div class="chips" role="tablist" aria-label="%s">' % esc(b.get("title") or "단계"))
+        for i, it in enumerate(b["items"]):
+            on = i == 0
+            o.append('<button type="button" class="chip" role="tab" id="%s-t%d" aria-controls="%s-p%d" '
+                     'aria-selected="%s" tabindex="%d"><span class="n">%d</span><span>%s</span></button>'
+                     % (sid, i, sid, i, "true" if on else "false", 0 if on else -1, i + 1, rich(it["title"])))
+        o.append("</div>")
+        for i, it in enumerate(b["items"]):
+            o.append('<div class="step-panel" role="tabpanel" id="%s-p%d" aria-labelledby="%s-t%d"%s>'
+                     '<h5>%s</h5><p>%s</p></div>'
+                     % (sid, i, sid, i, "" if i == 0 else " hidden", rich(it["title"]), rich(it["body"])))
+        o.append("</div>")
+    elif t == "numbers":
+        o.append('<div class="b-numbers">')
+        for it in b["items"]:
+            sub = '<small>%s</small>' % rich(it["sub"]) if it.get("sub") else ""
+            o.append('<div class="num"><b>%s</b><span>%s</span>%s</div>' % (rich(it["value"]), rich(it["label"]), sub))
+        o.append("</div>")
+    elif t == "compare":
+        bf, af = b["before"], b["after"]
+        nb, na = first_num(bf["value"]), first_num(af["value"])
+        if nb is not None and na is not None and max(nb, na) > 0:
+            m = max(nb, na)
+            pb, pa = max(6, round(nb / m * 100)), max(6, round(na / m * 100))
+        else:
+            pb = pa = 100
+        o.append('<div class="b-compare">' + block_title(b) + '<div class="cmp">')
+        o.append('<div class="side before"><div class="barbox"><div class="bar" style="--p:%d"></div></div>'
+                 '<div class="cl"><b>%s</b><span>%s</span></div></div>' % (pb, rich(bf["value"]), rich(bf["label"])))
+        o.append('<div class="side after"><div class="barbox"><div class="bar" style="--p:%d"></div></div>'
+                 '<div class="cl"><b>%s</b><span>%s</span></div></div>' % (pa, rich(af["value"]), rich(af["label"])))
+        o.append("</div>")
+        if b.get("note"):
+            o.append('<p class="cmp-note">%s</p>' % rich(b["note"]))
+        o.append("</div>")
+    elif t == "flip":
+        o.append('<div class="b-flip">' + block_title(b))
+        o.append('<p class="hint">눌러서 뒤집어 보세요</p><div class="flip-grid">')
+        for it in b["items"]:
+            o.append('<button type="button" class="flip" aria-pressed="false"><span class="flip-in">'
+                     '<span class="face front">%s</span><span class="face back" aria-hidden="true">%s</span>'
+                     '</span></button>' % (rich(it["front"]), rich(it["back"])))
+        o.append("</div></div>")
+    elif t == "details":
+        o.append('<div class="b-details">' + block_title(b))
+        for it in b["items"]:
+            o.append('<details class="dt"><summary>%s</summary><div class="dt-body"><p>%s</p></div></details>'
+                     % (rich(it["title"]), rich(it["body"])))
+        o.append("</div>")
+    elif t == "rank":
+        nums = [first_num(it["value"]) for it in b["items"]]
+        ok = all(n is not None for n in nums) and max(nums) > 0
+        cnt = len(b["items"])
+        o.append('<div class="b-rank">' + block_title(b))
+        for i, it in enumerate(b["items"]):
+            p = max(5, round(nums[i] / max(nums) * 100)) if ok else max(8, round(100 - i * (80 / max(cnt, 1))))
+            o.append('<details class="rk"><summary><span class="no">%d</span><span class="nm">%s</span>'
+                     '<span class="bw"><span class="bar" style="--p:%d"></span></span>'
+                     '<span class="val">%s</span></summary><div class="dt-body"><p>%s</p></div></details>'
+                     % (i + 1, rich(it["name"]), p, rich(it["value"]), rich(it["body"])))
+        o.append("</div>")
+    elif t == "limits":
+        o.append('<div class="b-limits"><h4 class="b-title">%s</h4><ul>%s</ul></div>' % (
+            rich(b.get("title") or "아직 못 하는 것"), "".join("<li>%s</li>" % rich(x) for x in b["items"])))
+    elif t == "note":
+        o.append('<div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>%s</p></div>'
+                 % rich(b["text"]))
+    elif t == "prompts":
+        o.append('<div class="b-prompts">' + block_title(b))
+        for it in b["items"]:
+            o.append('<div class="prompt"><div class="ph"><h5>%s</h5>'
+                     '<button type="button" class="copy">복사</button></div>'
+                     '<pre><code>%s</code></pre></div>' % (rich(it["title"]), esc(it["text"])))
+        o.append("</div>")
+    elif t == "sources":
+        o.append('<div class="b-sources"><h4>출처</h4><ul>%s</ul></div>' % "".join(
+            '<li><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></li>'
+            % (esc(it["url"].strip()), rich(it["title"])) for it in b["items"]))
+    return "".join(o)
+
+
+def render_blocks(sec, cx):
+    return "\n".join(render_block(b, cx) for b in sec["blocks"])
+
+
+# ----------------------------------------------------------------------------
+# CSS / JS
+# ----------------------------------------------------------------------------
+CSS_BASE = r"""
+:root{--bg:#F7F7F4;--surface:#fff;--text:#1D1F23;--muted:#5F6670;--line:#E3E3DE;--accent:#2E5BFF;--accent-soft:#E8EEFF;
+--on-accent:#fff;--gray:#EFEFEB;--warn-bg:#FFF8E1;--warn-line:#D9A400;--warn-text:#4A3A00;--r:12px;
+--font:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--surface:#1B1D21;--text:#ECEDEF;--muted:#A0A6AF;--line:#2A2D33;
+--accent:#7C9BFF;--accent-soft:#1F2740;--on-accent:#0E1220;--gray:#24272C;--warn-bg:#2B2512;--warn-line:#C9A227;--warn-text:#F1E3B0}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:1rem;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4,h5,p,ul,ol,pre{margin:0}
+ul,ol{padding:0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+strong{font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:600;color:var(--muted);background:var(--gray);border-radius:999px;padding:2px 10px 2px 8px}
+.tag i,.tdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tc);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;font-weight:600}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{color:var(--on-accent);filter:brightness(1.08)}
+/* blocks */
+.blocks{display:flex;flex-direction:column;gap:22px}
+.b-title{font-size:1.0625rem;margin-bottom:10px}
+.b-text{font-size:1.0625rem}
+.b-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.b-list li{position:relative;padding-left:20px}
+.b-list li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.b-cards{display:grid;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.card h4{font-size:1.0625rem}
+.card p{color:var(--muted)}
+.chips{display:flex;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;white-space:nowrap;flex:none}
+.chip .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gray);font-size:.8125rem}
+.chip[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip[aria-selected=true] .n{background:rgba(255,255,255,.25);color:inherit}
+.step-panel{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:16px 18px}
+.step-panel h5{font-size:1.0625rem;margin-bottom:4px}
+.b-numbers{display:grid;gap:12px}
+.num{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column}
+.num b{font-size:2.25rem;line-height:1.15;color:var(--accent);letter-spacing:-.02em}
+.num span{font-weight:600}
+.num small{color:var(--muted);font-size:.875rem}
+.cmp{display:grid;gap:14px}
+.cmp .side{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.cmp .bar{background:var(--muted);border-radius:6px}
+.cmp .after .bar{background:var(--accent)}
+.cl{display:flex;flex-direction:column}
+.cl b{font-size:1.5rem;line-height:1.2}
+.cl span{color:var(--muted);font-size:.9375rem}
+.cmp-note{color:var(--muted);margin-top:8px;font-size:.9375rem}
+.hint{color:var(--muted);font-size:.875rem;margin:-4px 0 8px}
+.flip-grid{display:grid;gap:12px}
+.flip{padding:0;border:0;background:none;text-align:left;perspective:900px;min-height:120px;display:block;border-radius:var(--r)}
+.flip-in{display:grid;position:relative;height:100%;min-height:120px;transform-style:preserve-3d;transition:transform .5s}
+.flip.is-flipped .flip-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:flex;align-items:center;padding:16px 18px;border-radius:var(--r);border:1px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:1.0625rem}
+.front{background:var(--surface)}
+.back{background:var(--accent-soft);border-color:var(--accent);transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){
+ .flip-in{transition:none}
+ .flip.is-flipped .flip-in{transform:none}
+ .back{transform:none;display:none}
+ .flip.is-flipped .back{display:flex}
+ .flip.is-flipped .front{display:none}
+}
+details.dt,details.rk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px;overflow:hidden}
+summary{list-style:none;cursor:pointer;min-height:44px;padding:8px 44px 8px 16px;font-weight:600;position:relative;display:flex;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+@media (prefers-reduced-motion:reduce){summary::after{transition:none}}
+.dt-body{padding:0 16px 14px;color:var(--muted)}
+details.rk summary{display:grid;grid-template-columns:2rem 1fr minmax(60px,34%) auto;gap:4px 12px;align-items:center}
+.rk .no{color:var(--accent);font-weight:700}
+.rk .bw{height:10px;background:var(--gray);border-radius:5px;overflow:hidden}
+.rk .bar{display:block;height:100%;width:calc(var(--p)*1%);background:var(--accent);border-radius:5px}
+.rk .val{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600;min-width:3em;text-align:right}
+.b-limits{background:var(--gray);border-radius:var(--r);padding:16px 18px}
+.b-limits ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.b-limits li{position:relative;padding-left:22px}
+.b-limits li::before{content:"–";position:absolute;left:4px;color:var(--muted)}
+.b-note{display:flex;gap:12px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-line);border-left-width:5px;border-radius:var(--r);padding:14px 16px;color:var(--warn-text)}
+.ni{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--warn-line);color:#fff;font-weight:800;font-size:.8125rem;margin-top:2px}
+.prompt{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.ph h5{font-size:1rem}
+.copy{min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.copy:hover{background:var(--accent);color:var(--on-accent)}
+.prompt pre{padding:14px 16px;white-space:pre-wrap;font-family:var(--font);font-size:.9375rem;background:var(--bg);margin:0}
+.prompt code{font-family:inherit}
+.b-sources{font-size:.875rem;color:var(--muted)}
+.b-sources h4{font-size:.8125rem;text-transform:none;margin-bottom:4px}
+.b-sources ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+.b-sources li::before{content:"↗ ";color:var(--muted)}
+.sec-head{margin-bottom:22px}
+.sec-head .row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sec-head .no{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
+.sec-head h2{font-size:1.75rem;line-height:1.3;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin-top:6px;font-size:1.0625rem}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.endnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.endnav .grow{flex:1 1 220px}
+.endlist{margin-top:18px;color:var(--muted);font-size:.9375rem}
+.endlist ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+.endlist a{display:inline-block;min-height:32px;line-height:32px}
+.upd{color:var(--muted);font-size:.8125rem;margin-top:16px}
+"""
+
+CSS_PC = r"""
+html,body{height:100%}
+body.pc{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.top{flex:none;height:52px;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid var(--line);background:var(--surface)}
+.top .brand{font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top a{text-decoration:none;font-weight:600;font-size:.9375rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.top a:hover{border-color:var(--accent)}
+.deck{flex:1;min-height:0;position:relative}
+.slide{height:100%;overflow-y:auto;overscroll-behavior:contain}
+.slide[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.slide:not([hidden]){animation:fadein .25s ease}}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.slide-in{max-width:1200px;margin:0 auto;padding:36px 96px 48px}
+.cover{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.cover .kicker{color:var(--accent);font-weight:700}
+.cover h1{font-size:3.25rem;line-height:1.2;letter-spacing:-.02em;max-width:18ch}
+.cover .meta{color:var(--muted);font-size:1.125rem}
+.cover .intro{font-size:1.25rem;max-width:44em}
+.cover .actions{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
+.slide-title{font-size:2rem;margin-bottom:22px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.toc-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.toc-card:hover{border-color:var(--accent);background:var(--accent-soft)}
+.toc-card .tag{align-self:flex-start}
+.toc-card .no{color:var(--accent);font-weight:800;font-size:1.25rem}
+.toc-card b{font-size:1.1875rem;line-height:1.4}
+.toc-card span.sub{color:var(--muted);font-size:.9375rem}
+.endwrap{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.endwrap h2{font-size:2.25rem;margin-bottom:10px}
+.endwrap p{color:var(--muted);font-size:1.125rem}
+.b-cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.chips{flex-wrap:wrap}
+.b-numbers{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.num b{font-size:2.75rem}
+.cmp{grid-template-columns:1fr 1fr}
+.cmp .barbox{height:150px;display:flex;align-items:flex-end;margin-bottom:10px;background:var(--gray);border-radius:8px;padding:0 24%}
+.cmp .bar{width:100%;height:calc(var(--p)*1%)}
+.flip-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.foot{flex:none;height:60px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid var(--line);background:var(--surface)}
+.dots{display:flex;gap:2px;align-items:center}
+.dot{width:24px;height:24px;border:0;background:none;display:grid;place-items:center;padding:0}
+.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
+.dot:hover::before{background:var(--muted)}
+.dot[aria-current=true]::before{background:var(--accent);transform:scale(1.3)}
+#counter{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.875rem;min-width:4.5em;text-align:center}
+.side-btn{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.5rem;line-height:1;display:grid;place-items:center;z-index:10;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.side-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.side-btn:disabled{opacity:.3;cursor:default}
+.side-btn.l{left:24px}.side-btn.r{right:24px}
+@media (max-width:1000px){.slide-in{padding:28px 24px 40px}.side-btn{display:none}.cover h1{font-size:2.4rem}.cmp{grid-template-columns:1fr}}
+"""
+
+CSS_PHONE = r"""
+body.phone{font-size:1rem}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.bar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:680px;margin:0 auto;padding:0 8px;height:52px;display:flex;align-items:center;gap:4px}
+.bar-back{width:44px;height:44px;display:grid;place-items:center;text-decoration:none;font-size:1.5rem;color:var(--text);border-radius:50%}
+.bar-title{flex:1;font-weight:800;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-toc{min-height:44px;min-width:60px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.cover{padding:28px 0 8px}
+.cover .links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.cover .kicker{color:var(--accent);font-weight:700}
+.cover h1{font-size:1.875rem;line-height:1.3;letter-spacing:-.02em;margin:6px 0 10px}
+.cover .meta{color:var(--muted)}
+.cover .intro{margin-top:14px;font-size:1.0625rem}
+.toc{margin:26px 0 8px}
+.toc h2{font-size:1.125rem;margin-bottom:10px}
+.toc ol{list-style:none;display:flex;flex-direction:column;gap:8px}
+.toc a{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);font-weight:600}
+.toc .no{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:.875rem}
+.toc a span.t{flex:1;line-height:1.4}
+section.sec{padding:40px 0 8px;scroll-margin-top:60px;border-top:1px solid var(--line);margin-top:32px}
+.sec-head .no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9375rem}
+.sec-head h2{font-size:1.5rem}
+.b-cards{grid-template-columns:1fr}
+.chips{overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.chip{scroll-snap-align:start}
+.b-numbers{grid-template-columns:1fr 1fr}
+.num b{font-size:2rem}
+.cmp{grid-template-columns:1fr}
+.cmp .barbox{height:16px;background:var(--gray);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.cmp .bar{height:100%;width:calc(var(--p)*1%)}
+.flip-grid{grid-template-columns:1fr}
+@media (min-width:480px){.flip-grid{grid-template-columns:1fr 1fr}}
+.flip{min-height:130px}
+.copy{min-height:44px;min-width:76px}
+.ph{padding:6px 6px 6px 16px}
+summary{min-height:48px}
+details.rk summary{grid-template-columns:1.6rem 1fr auto;grid-template-areas:"no nm val" "bar bar bar";padding-right:40px}
+.rk .no{grid-area:no}.rk .nm{grid-area:nm}.rk .val{grid-area:val}.rk .bw{grid-area:bar}
+.end{padding:40px 0 64px;margin-top:32px;border-top:1px solid var(--line)}
+.end h2{font-size:1.5rem;margin-bottom:6px}
+.end p{color:var(--muted)}
+.endnav .btn{flex:1 1 140px}
+dialog#sheet{margin:auto auto 0;width:100%;max-width:680px;border:0;border-radius:18px 18px 0 0;padding:0;background:var(--surface);color:var(--text);max-height:80dvh}
+dialog#sheet::backdrop{background:rgba(0,0,0,.45)}
+.sheet-in{padding:8px 16px 24px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;min-height:52px}
+.sheet-head h2{font-size:1.125rem}
+.sheet-close{min-width:44px;min-height:44px;border:0;background:none;font-size:1.5rem}
+.sheet-in ol{list-style:none;display:flex;flex-direction:column;gap:6px}
+.sheet-in a{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 10px;border-radius:var(--r);text-decoration:none;color:var(--text);font-weight:600}
+.sheet-in a:hover{background:var(--accent-soft)}
+.sheet-in .no{color:var(--accent);font-weight:800;min-width:1.6em}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.toast{bottom:20px}
+"""
+
+CSS_INDEX = r"""
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.hero{padding:44px 0 24px}
+.hero h1{font-size:2.5rem;letter-spacing:-.02em;line-height:1.2}
+.hero p{color:var(--muted);font-size:1.125rem;margin-top:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start;padding-bottom:20px}
+@media (max-width:899px){.cols{grid-template-columns:1fr;gap:8px}}
+h2.sh{font-size:1.125rem;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+.cardx{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.cardx:hover{border-color:var(--accent)}
+.cardx .stretch{color:inherit;text-decoration:none;font-weight:800}
+.cardx .stretch::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.cardx .stretch:focus-visible{outline:none}
+.cardx:has(.stretch:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.today .lab{color:var(--accent);font-weight:700;font-size:.9375rem}
+.today .stretch{font-size:1.5rem;line-height:1.35;display:block;margin:4px 0 12px;letter-spacing:-.01em}
+.mini{list-style:none;display:flex;flex-direction:column;gap:4px;color:var(--text)}
+.mini li{display:flex;gap:8px;align-items:baseline}
+.mini .tdot{transform:translateY(-1px)}
+.small-links{position:relative;z-index:2;display:flex;gap:8px;margin-top:14px}
+.small-links a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:.875rem;font-weight:600;background:var(--surface)}
+.small-links a:hover{border-color:var(--accent);background:var(--accent-soft)}
+@media (pointer:coarse){.small-links a{min-height:44px}}
+.rows{list-style:none;display:flex;flex-direction:column;gap:8px}
+.rowx{position:relative;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 8px 8px 16px;min-height:56px}
+.rowx:hover{border-color:var(--accent)}
+.rowx:has(.stretch:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.rowx .stretch{flex:1;min-width:0;color:inherit;text-decoration:none;display:flex;flex-direction:column;line-height:1.4}
+.rowx .stretch:focus-visible{outline:none}
+.rowx .stretch::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.rowx .d{font-weight:700;font-size:.9375rem}
+.rowx .th{color:var(--muted);font-size:.9375rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rowx .small-links{margin:0;flex:none}
+@media (max-width:520px){.rowx{flex-wrap:wrap}.rowx .small-links{width:100%}}
+.more{margin-top:10px;width:100%}
+.wk{margin-bottom:14px}
+.wk .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{background:var(--accent);color:var(--on-accent);border-radius:999px;font-size:.75rem;font-weight:800;padding:1px 9px}
+.wk .stretch{font-size:1.25rem;display:block;margin:2px 0 4px;line-height:1.35}
+.wk .cov{color:var(--muted);font-size:.9375rem;margin-bottom:10px}
+.empty{color:var(--muted);padding:18px;border:1px dashed var(--line);border-radius:var(--r)}
+.foot-note{text-align:center;color:var(--muted);padding:28px 0 48px}
+"""
+
+JS_COMMON = r"""
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+/* 단계 */
+qa('[data-steps]').forEach(function(box){
+  var tabs=qa('[role=tab]',box),panels=qa('[role=tabpanel]',box);
+  function sel(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    var c=tabs[i].parentNode;
+    if(c.scrollWidth>c.clientWidth){var l=tabs[i].offsetLeft-(c.clientWidth-tabs[i].offsetWidth)/2;c.scrollTo({left:l,behavior:reduce.matches?'auto':'smooth'});}
+  }
+  tabs.forEach(function(t,k){
+    t.addEventListener('click',function(){sel(k,false);});
+    t.addEventListener('keydown',function(e){
+      var n=k,L=tabs.length;
+      if(e.key==='ArrowRight')n=(k+1)%L;else if(e.key==='ArrowLeft')n=(k-1+L)%L;
+      else if(e.key==='Home')n=0;else if(e.key==='End')n=L-1;else return;
+      e.preventDefault();e.stopPropagation();sel(n,true);
+    });
+  });
+});
+/* 뒤집기 카드 */
+qa('.flip').forEach(function(b){
+  b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.classList.toggle('is-flipped',on);
+    b.querySelector('.front').setAttribute('aria-hidden',on?'true':'false');
+    b.querySelector('.back').setAttribute('aria-hidden',on?'false':'true');
+  });
+});
+/* 복사 */
+var toast=document.getElementById('toast'),tt;
+function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},1800);}
+function fallbackCopy(t){
+  var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);
+  var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);return ok;
+}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(t).then(function(){return true;},function(){return fallbackCopy(t);});
+  }
+  return Promise.resolve(fallbackCopy(t));
+}
+qa('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.closest('.prompt').querySelector('code').textContent;
+    copyText(t).then(function(ok){
+      if(ok){say('복사했어요');b.textContent='복사됨';setTimeout(function(){b.textContent='복사';},1500);}
+      else say('복사하지 못했어요. 글을 길게 눌러 직접 복사해 주세요');
+    });
+  });
+});
+})();
+"""
+
+JS_PC = r"""
+(function(){
+var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+var dots=Array.prototype.slice.call(document.querySelectorAll('.dot'));
+var prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter');
+var cur=-1;
+function fromHash(){var n=parseInt((location.hash||'').slice(1),10);return(n>=1&&n<=slides.length)?n-1:0;}
+function show(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  if(i===cur)return;cur=i;
+  slides.forEach(function(s,k){s.hidden=k!==i;});
+  dots.forEach(function(d,k){if(k===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});
+  slides[i].scrollTop=0;
+  counter.textContent=(i+1)+' / '+slides.length;
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+  try{history.replaceState(null,'','#'+(i+1));}catch(e){location.hash='#'+(i+1);}
+}
+prev.addEventListener('click',function(){show(cur-1);});
+next.addEventListener('click',function(){show(cur+1);});
+dots.forEach(function(d,k){d.addEventListener('click',function(){show(k);});});
+Array.prototype.forEach.call(document.querySelectorAll('[data-go]'),function(b){
+  b.addEventListener('click',function(){show(parseInt(b.getAttribute('data-go'),10)-1);});
+});
+window.addEventListener('hashchange',function(){show(fromHash());});
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;
+  var t=e.target,tn=t&&t.tagName;
+  if(tn==='INPUT'||tn==='TEXTAREA'||tn==='SELECT'||(t&&t.isContentEditable))return;
+  var k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(k===' '||k==='Spacebar'){
+    if(tn==='BUTTON'||tn==='A'||tn==='SUMMARY')return;
+    e.preventDefault();show(e.shiftKey?cur-1:cur+1);
+  }
+});
+show(fromHash());
+})();
+"""
+
+JS_PHONE = r"""
+(function(){
+var sheet=document.getElementById('sheet'),btn=document.getElementById('tocBtn');
+if(!sheet||!btn)return;
+btn.addEventListener('click',function(){
+  if(sheet.showModal){sheet.showModal();btn.setAttribute('aria-expanded','true');}
+  else{location.hash='#toc';}
+});
+sheet.addEventListener('close',function(){btn.setAttribute('aria-expanded','false');});
+sheet.addEventListener('click',function(e){
+  if(e.target===sheet||e.target.closest('.sheet-close')||e.target.closest('a'))sheet.close();
+});
+})();
+"""
+
+JS_INDEX = r"""
+(function(){
+var mq=window.matchMedia('(max-width: 767.98px)');
+function apply(){
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-pc]'),function(a){
+    a.setAttribute('href',mq.matches?a.getAttribute('data-phone'):a.getAttribute('data-pc'));
+  });
+}
+apply();
+if(mq.addEventListener)mq.addEventListener('change',apply);else mq.addListener(apply);
+var more=document.getElementById('more');
+if(more){more.addEventListener('click',function(){
+  Array.prototype.forEach.call(document.querySelectorAll('li[data-extra]'),function(li){li.hidden=false;});
+  more.hidden=true;
+});}
+})();
+"""
+
+
+# ----------------------------------------------------------------------------
+# 페이지 조립
+# ----------------------------------------------------------------------------
+def shell(title, body_class, css, body, js):
+    return ("<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n"
+            "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
+            "<meta name=\"color-scheme\" content=\"light dark\">\n"
+            "<title>%s</title>\n"
+            "<link rel=\"preconnect\" href=\"https://cdn.jsdelivr.net\" crossorigin>\n"
+            "<link rel=\"stylesheet\" href=\"%s\">\n"
+            "<style>%s</style>\n</head>\n<body class=\"%s\">\n%s\n"
+            "<div id=\"toast\" class=\"toast\" role=\"status\" aria-live=\"polite\"></div>\n"
+            "<script>%s</script>\n</body>\n</html>\n"
+            % (esc(title), FONT_URL, css, body_class, body, js))
+
+
+def week_range(wdate):
+    s = dt.date.fromisoformat(wdate)
+    return s, s + dt.timedelta(days=6)
+
+
+class Site:
+    def __init__(self, issues):
+        self.days = sorted([i for i in issues if i["type"] == "daily"], key=lambda x: x["date"])
+        self.weeks = sorted([i for i in issues if i["type"] == "weekly"], key=lambda x: x["date"])
+
+    def neighbors(self, issue):
+        ds = [d["date"] for d in self.days]
+        k = ds.index(issue["date"])
+        return (self.days[k - 1] if k > 0 else None, self.days[k + 1] if k + 1 < len(ds) else None)
+
+    def week_of(self, date):
+        # 일간은 전날 소식이므로 내용 날짜(올린 날 - 1일) 기준으로 주간을 찾는다.
+        d = dt.date.fromisoformat(date) - dt.timedelta(days=1)
+        for w in self.weeks:
+            a, b = week_range(w["date"])
+            if a <= d <= b:
+                return w
+        return None
+
+    def days_in(self, week):
+        a, b = week_range(week["date"])
+        one = dt.timedelta(days=1)
+        return [d for d in self.days if a <= dt.date.fromisoformat(d["date"]) - one <= b]
+
+
+def end_nav(issue, site, mode, other_btn=""):
+    """끝 부분: 전날/다음날, 주간 링크, 일간 목록 링크. mode = pc|phone"""
+    f = "%s.html" % mode
+    o = ['<div class="endnav">']
+    if issue["type"] == "daily":
+        p, n = site.neighbors(issue)
+        if p:
+            o.append('<a class="btn grow" href="../%s/%s">← 전날 · %s</a>' % (p["date"], f, esc(p["data"]["label"])))
+        if n:
+            o.append('<a class="btn grow" href="../%s/%s">다음날 · %s →</a>' % (n["date"], f, esc(n["data"]["label"])))
+        w = site.week_of(issue["date"])
+        if w:
+            o.append('<a class="btn grow" href="../../weeks/%s/%s">이 주의 주간 정리 · %s</a>'
+                     % (w["date"], f, esc(w["data"]["label"])))
+    o.append(other_btn)
+    o.append('<a class="btn grow" href="../../index.html">목록으로</a></div>')
+    html_ = "".join(o)
+    if issue["type"] == "weekly":
+        ds = site.days_in(issue)
+        if ds:
+            html_ += '<div class="endlist">이 주의 일간<ul>%s</ul></div>' % "".join(
+                '<li><a href="../../days/%s/%s">%s</a></li>' % (d["date"], f, esc(d["data"]["label"])) for d in ds)
+    return html_
+
+
+def end_text(issue):
+    return "내일 아침 7시에 또 올라와요" if issue["type"] == "daily" else "다음 주 월요일에 또 올라와요"
+
+
+def sec_head(i, s):
+    sub = '<p>%s</p>' % rich(s["subtitle"]) if s.get("subtitle") else ""
+    return ('<div class="sec-head"><div class="row"><span class="no">%02d</span>%s</div>'
+            '<h2>%s</h2>%s</div>' % (i + 1, tag_html(s["tag"]), rich(s["title"]), sub))
+
+
+def kicker(issue):
+    return "일간" if issue["type"] == "daily" else "주간"
+
+
+def cover_meta(issue):
+    d = issue["data"]
+    pre = "다룬 날" if issue["type"] == "daily" else "다룬 기간"
+    return "%s · %s" % (pre, esc(d["covers"]))
+
+
+def build_pc(issue, site):
+    d, cx = issue["data"], Ctx()
+    secs = d["sections"]
+    slides = []
+    titles = ["표지", "목차"]
+    slides.append(
+        '<section class="slide" id="s1" aria-label="표지"><div class="slide-in cover">'
+        '<div class="kicker">AI 현황 · %s</div><h1>%s</h1><div class="meta">%s · %s</div>'
+        '<p class="intro">%s</p><div class="actions"><button type="button" class="btn primary" data-go="2">목차 보기</button></div>'
+        '</div></section>' % (kicker(issue), rich(d["theme"]), esc(d["label"]), cover_meta(issue), rich(d["intro"])))
+    toc = "".join(
+        '<button type="button" class="toc-card" data-go="%d"><span class="no">%02d</span>%s<b>%s</b>%s</button>'
+        % (i + 3, i + 1, tag_html(s["tag"]), rich(s["title"]),
+           '<span class="sub">%s</span>' % rich(s["subtitle"]) if s.get("subtitle") else "")
+        for i, s in enumerate(secs))
+    slides.append('<section class="slide" id="s2" aria-label="목차"><div class="slide-in"><h2 class="slide-title">목차</h2>'
+                  '<div class="toc-grid">%s</div></div></section>' % toc)
+    for i, s in enumerate(secs):
+        titles.append("%02d %s" % (i + 1, s["title"]))
+        slides.append('<section class="slide" id="s%d" aria-label="%s"><div class="slide-in">%s<div class="blocks">%s</div></div></section>'
+                      % (i + 3, esc(s["title"]), sec_head(i, s), render_blocks(s, cx)))
+    titles.append("끝")
+    n = len(secs) + 3
+    toc_btn = '<button type="button" class="btn grow" data-go="2">목차로</button>'
+    slides.append(
+        '<section class="slide" id="s%d" aria-label="끝"><div class="slide-in endwrap"><h2>%s</h2>'
+        '<p>%s · 읽어 주셔서 고마워요.</p>%s<div class="upd">%s</div></div></section>'
+        % (n, end_text(issue), esc(d["label"]), end_nav(issue, site, "pc", toc_btn), fmt_updated(d.get("updated"))))
+    dots = "".join('<button type="button" class="dot" aria-label="%d번째 장: %s"></button>' % (k + 1, esc(t))
+                   for k, t in enumerate(titles))
+    body = (
+        '<header class="top"><a href="../../index.html">목록</a><span class="brand">AI 현황 · %s</span>'
+        '<a href="phone.html">폰으로 보기</a></header>\n'
+        '<main class="deck" id="deck">%s</main>\n'
+        '<button type="button" id="prev" class="side-btn l" aria-label="이전 장">‹</button>'
+        '<button type="button" id="next" class="side-btn r" aria-label="다음 장">›</button>\n'
+        '<footer class="foot"><nav class="dots" aria-label="장 이동">%s</nav><span id="counter" aria-live="polite"></span></footer>'
+        % (esc(d["label"]), "\n".join(slides), dots))
+    return shell("AI 현황 · %s (컴퓨터판)" % d["label"], "pc", CSS_BASE + CSS_PC, body, JS_COMMON + JS_PC)
+
+
+def build_phone(issue, site):
+    d, cx = issue["data"], Ctx()
+    secs = d["sections"]
+    toc_items = "".join(
+        '<li><a href="#%s"><span class="no">%02d</span><span class="t">%s</span>%s</a></li>'
+        % (esc(s["id"]), i + 1, rich(s["title"]), dot_html(s["tag"])) for i, s in enumerate(secs))
+    sheet_items = "".join(
+        '<li><a href="#%s"><span class="no">%02d</span><span>%s</span></a></li>'
+        % (esc(s["id"]), i + 1, rich(s["title"])) for i, s in enumerate(secs))
+    secs_html = "\n".join(
+        '<section class="sec" id="%s" aria-labelledby="%s-h">%s<div class="blocks">%s</div></section>'
+        % (esc(s["id"]), esc(s["id"]), sec_head(i, s).replace("<h2>", '<h2 id="%s-h">' % esc(s["id"])),
+           render_blocks(s, cx)) for i, s in enumerate(secs))
+    body = (
+        '<div class="bar"><div class="bar-in"><a class="bar-back" href="../../index.html" aria-label="목록">‹</a>'
+        '<span class="bar-title">AI 현황 · %s</span>'
+        '<button type="button" class="bar-toc" id="tocBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">목차</button></div></div>\n'
+        '<dialog id="sheet" aria-label="목차"><div class="sheet-in"><div class="sheet-head"><h2>목차</h2>'
+        '<button type="button" class="sheet-close" aria-label="닫기">×</button></div><ol>%s</ol></div></dialog>\n'
+        '<main class="wrap">\n'
+        '<header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a>'
+        '<a class="btn" href="pc.html">컴퓨터로 보기</a></div>'
+        '<div class="kicker">AI 현황 · %s</div><h1>%s</h1><div class="meta">%s · %s</div><p class="intro">%s</p></header>\n'
+        '<nav class="toc" id="toc" aria-label="목차"><h2>목차</h2><ol>%s</ol></nav>\n%s\n'
+        '<footer class="end"><h2>%s</h2><p>%s · 읽어 주셔서 고마워요.</p>%s<div class="upd">%s</div></footer>\n</main>'
+        % (esc(d["label"]), sheet_items, kicker(issue), rich(d["theme"]), esc(d["label"]), cover_meta(issue),
+           rich(d["intro"]), toc_items, secs_html, end_text(issue), esc(d["label"]),
+           end_nav(issue, site, "phone", '<a class="btn grow" href="pc.html">컴퓨터로 보기</a>'),
+           fmt_updated(d.get("updated"))))
+    return shell("AI 현황 · %s (폰판)" % d["label"], "phone", CSS_BASE + CSS_PHONE, body, JS_COMMON + JS_PHONE)
+
+
+def card_link(issue, text, cls="stretch"):
+    base = "%s/%s/" % (issue["kind"], issue["date"])
+    return '<a class="%s" href="%spc.html" data-pc="%spc.html" data-phone="%sphone.html">%s</a>' % (
+        cls, base, base, base, text)
+
+
+def small_links(issue):
+    base = "%s/%s/" % (issue["kind"], issue["date"])
+    return ('<span class="small-links"><a href="%sphone.html">폰으로</a><a href="%spc.html">컴퓨터로</a></span>'
+            % (base, base))
+
+
+def build_index(site):
+    o = []
+    left = []
+    left.append('<h2 class="sh">오늘</h2>')
+    if site.days:
+        t = site.days[-1]
+        d = t["data"]
+        lis = "".join("<li>%s<span>%s</span></li>" % (dot_html(s["tag"]), rich(s["title"])) for s in d["sections"])
+        left.append('<div class="cardx today"><div class="lab">%s · %s 소식</div>%s<ul class="mini">%s</ul>%s</div>'
+                    % (esc(d["label"]), esc(d["covers"]), card_link(t, rich(d["theme"])), lis, small_links(t)))
+        left.append('<h2 class="sh">최근 일간</h2><ul class="rows">')
+        recent = list(reversed(site.days))
+        for k, it in enumerate(recent):
+            extra = ' data-extra hidden' if k >= 14 else ""
+            dd = it["data"]
+            left.append('<li class="rowx"%s>%s%s</li>' % (
+                extra, card_link(it, '<span class="d">%s</span><span class="th">%s</span>' % (esc(dd["label"]), rich(dd["theme"]))),
+                small_links(it)))
+        left.append("</ul>")
+        if len(recent) > 14:
+            left.append('<button type="button" class="btn more" id="more">더 보기 (%d개)</button>' % (len(recent) - 14))
+    else:
+        left.append('<p class="empty">아직 올라온 일간이 없어요.</p>')
+    right = ['<h2 class="sh">주간 정리</h2>']
+    if site.weeks:
+        for k, w in enumerate(reversed(site.weeks)):
+            d = w["data"]
+            lis = "".join("<li>%s<span>%s</span></li>" % (dot_html(s["tag"]), rich(s["title"])) for s in d["sections"])
+            badge = '<span class="badge">최신</span>' if k == 0 else ""
+            right.append('<div class="cardx wk"><div class="top"><span class="tag" style="--tc:#2E5BFF"><i></i>%s</span>%s</div>'
+                         '%s<div class="cov">%s</div><ul class="mini">%s</ul>%s</div>'
+                         % (esc(d["label"]), badge, card_link(w, rich(d["theme"])), esc(d["covers"]), lis, small_links(w)))
+    else:
+        right.append('<p class="empty">아직 올라온 주간 정리가 없어요.</p>')
+    body = ('<div class="wrap"><header class="hero"><h1>AI 현황</h1><p>매일 아침 7시 어제 AI 소식, 월요일엔 주간 정리</p></header>'
+            '<div class="cols"><div class="left">%s</div><aside class="right">%s</aside></div>'
+            '<p class="foot-note">홈 화면에 추가해 두면 매일 아침 새 소식이 올라와요.</p></div>'
+            % ("\n".join(left), "\n".join(right)))
+    return shell("AI 현황", "index", CSS_BASE + CSS_INDEX, body, JS_INDEX)
+
+
+def write(path, text):
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="AI 현황 사이트 생성")
+    ap.add_argument("--root", default=str(Path(__file__).resolve().parent), help="사이트 루트 (기본: build.py 위치)")
+    args = ap.parse_args(argv)
+    root = Path(args.root).resolve()
+    if not root.is_dir():
+        print("오류: 루트 폴더가 없습니다: %s" % root, file=sys.stderr)
+        return 1
+    issues, errors = load_issues(root)
+    for w in WARNINGS:
+        print("경고: " + w, file=sys.stderr)
+    if errors:
+        print("오류 %d건:" % len(errors), file=sys.stderr)
+        for m in errors:
+            print("  - " + m, file=sys.stderr)
+        return 1
+    site = Site(issues)
+    for it in issues:
+        write(it["dir"] / "pc.html", build_pc(it, site))
+        write(it["dir"] / "phone.html", build_phone(it, site))
+    write(root / "index.html", build_index(site))
+    print("완료: 일간 %d개, 주간 %d개 -> %s" % (len(site.days), len(site.weeks), root))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

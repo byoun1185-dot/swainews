@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI 현황 · 12월 2주 (컴퓨터판)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#F7F7F4;--surface:#fff;--text:#1D1F23;--muted:#5F6670;--line:#E3E3DE;--accent:#2E5BFF;--accent-soft:#E8EEFF;
+--on-accent:#fff;--gray:#EFEFEB;--warn-bg:#FFF8E1;--warn-line:#D9A400;--warn-text:#4A3A00;--r:12px;
+--font:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--surface:#1B1D21;--text:#ECEDEF;--muted:#A0A6AF;--line:#2A2D33;
+--accent:#7C9BFF;--accent-soft:#1F2740;--on-accent:#0E1220;--gray:#24272C;--warn-bg:#2B2512;--warn-line:#C9A227;--warn-text:#F1E3B0}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:1rem;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4,h5,p,ul,ol,pre{margin:0}
+ul,ol{padding:0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+strong{font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:600;color:var(--muted);background:var(--gray);border-radius:999px;padding:2px 10px 2px 8px}
+.tag i,.tdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tc);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;font-weight:600}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{color:var(--on-accent);filter:brightness(1.08)}
+/* blocks */
+.blocks{display:flex;flex-direction:column;gap:22px}
+.b-title{font-size:1.0625rem;margin-bottom:10px}
+.b-text{font-size:1.0625rem}
+.b-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.b-list li{position:relative;padding-left:20px}
+.b-list li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.b-cards{display:grid;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.card h4{font-size:1.0625rem}
+.card p{color:var(--muted)}
+.chips{display:flex;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;white-space:nowrap;flex:none}
+.chip .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gray);font-size:.8125rem}
+.chip[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip[aria-selected=true] .n{background:rgba(255,255,255,.25);color:inherit}
+.step-panel{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:16px 18px}
+.step-panel h5{font-size:1.0625rem;margin-bottom:4px}
+.b-numbers{display:grid;gap:12px}
+.num{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column}
+.num b{font-size:2.25rem;line-height:1.15;color:var(--accent);letter-spacing:-.02em}
+.num span{font-weight:600}
+.num small{color:var(--muted);font-size:.875rem}
+.cmp{display:grid;gap:14px}
+.cmp .side{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.cmp .bar{background:var(--muted);border-radius:6px}
+.cmp .after .bar{background:var(--accent)}
+.cl{display:flex;flex-direction:column}
+.cl b{font-size:1.5rem;line-height:1.2}
+.cl span{color:var(--muted);font-size:.9375rem}
+.cmp-note{color:var(--muted);margin-top:8px;font-size:.9375rem}
+.hint{color:var(--muted);font-size:.875rem;margin:-4px 0 8px}
+.flip-grid{display:grid;gap:12px}
+.flip{padding:0;border:0;background:none;text-align:left;perspective:900px;min-height:120px;display:block;border-radius:var(--r)}
+.flip-in{display:grid;position:relative;height:100%;min-height:120px;transform-style:preserve-3d;transition:transform .5s}
+.flip.is-flipped .flip-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:flex;align-items:center;padding:16px 18px;border-radius:var(--r);border:1px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:1.0625rem}
+.front{background:var(--surface)}
+.back{background:var(--accent-soft);border-color:var(--accent);transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){
+ .flip-in{transition:none}
+ .flip.is-flipped .flip-in{transform:none}
+ .back{transform:none;display:none}
+ .flip.is-flipped .back{display:flex}
+ .flip.is-flipped .front{display:none}
+}
+details.dt,details.rk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px;overflow:hidden}
+summary{list-style:none;cursor:pointer;min-height:44px;padding:8px 44px 8px 16px;font-weight:600;position:relative;display:flex;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+@media (prefers-reduced-motion:reduce){summary::after{transition:none}}
+.dt-body{padding:0 16px 14px;color:var(--muted)}
+details.rk summary{display:grid;grid-template-columns:2rem 1fr minmax(60px,34%) auto;gap:4px 12px;align-items:center}
+.rk .no{color:var(--accent);font-weight:700}
+.rk .bw{height:10px;background:var(--gray);border-radius:5px;overflow:hidden}
+.rk .bar{display:block;height:100%;width:calc(var(--p)*1%);background:var(--accent);border-radius:5px}
+.rk .val{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600;min-width:3em;text-align:right}
+.b-limits{background:var(--gray);border-radius:var(--r);padding:16px 18px}
+.b-limits ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.b-limits li{position:relative;padding-left:22px}
+.b-limits li::before{content:"–";position:absolute;left:4px;color:var(--muted)}
+.b-note{display:flex;gap:12px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-line);border-left-width:5px;border-radius:var(--r);padding:14px 16px;color:var(--warn-text)}
+.ni{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--warn-line);color:#fff;font-weight:800;font-size:.8125rem;margin-top:2px}
+.prompt{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.ph h5{font-size:1rem}
+.copy{min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.copy:hover{background:var(--accent);color:var(--on-accent)}
+.prompt pre{padding:14px 16px;white-space:pre-wrap;font-family:var(--font);font-size:.9375rem;background:var(--bg);margin:0}
+.prompt code{font-family:inherit}
+.b-sources{font-size:.875rem;color:var(--muted)}
+.b-sources h4{font-size:.8125rem;text-transform:none;margin-bottom:4px}
+.b-sources ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+.b-sources li::before{content:"↗ ";color:var(--muted)}
+.sec-head{margin-bottom:22px}
+.sec-head .row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sec-head .no{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
+.sec-head h2{font-size:1.75rem;line-height:1.3;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin-top:6px;font-size:1.0625rem}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.endnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.endnav .grow{flex:1 1 220px}
+.endlist{margin-top:18px;color:var(--muted);font-size:.9375rem}
+.endlist ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+.endlist a{display:inline-block;min-height:32px;line-height:32px}
+.upd{color:var(--muted);font-size:.8125rem;margin-top:16px}
+
+html,body{height:100%}
+body.pc{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.top{flex:none;height:52px;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid var(--line);background:var(--surface)}
+.top .brand{font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top a{text-decoration:none;font-weight:600;font-size:.9375rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.top a:hover{border-color:var(--accent)}
+.deck{flex:1;min-height:0;position:relative}
+.slide{height:100%;overflow-y:auto;overscroll-behavior:contain}
+.slide[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.slide:not([hidden]){animation:fadein .25s ease}}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.slide-in{max-width:1200px;margin:0 auto;padding:36px 96px 48px}
+.cover{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.cover .kicker{color:var(--accent);font-weight:700}
+.cover h1{font-size:3.25rem;line-height:1.2;letter-spacing:-.02em;max-width:18ch}
+.cover .meta{color:var(--muted);font-size:1.125rem}
+.cover .intro{font-size:1.25rem;max-width:44em}
+.cover .actions{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
+.slide-title{font-size:2rem;margin-bottom:22px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.toc-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.toc-card:hover{border-color:var(--accent);background:var(--accent-soft)}
+.toc-card .tag{align-self:flex-start}
+.toc-card .no{color:var(--accent);font-weight:800;font-size:1.25rem}
+.toc-card b{font-size:1.1875rem;line-height:1.4}
+.toc-card span.sub{color:var(--muted);font-size:.9375rem}
+.endwrap{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.endwrap h2{font-size:2.25rem;margin-bottom:10px}
+.endwrap p{color:var(--muted);font-size:1.125rem}
+.b-cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.chips{flex-wrap:wrap}
+.b-numbers{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.num b{font-size:2.75rem}
+.cmp{grid-template-columns:1fr 1fr}
+.cmp .barbox{height:150px;display:flex;align-items:flex-end;margin-bottom:10px;background:var(--gray);border-radius:8px;padding:0 24%}
+.cmp .bar{width:100%;height:calc(var(--p)*1%)}
+.flip-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.foot{flex:none;height:60px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid var(--line);background:var(--surface)}
+.dots{display:flex;gap:2px;align-items:center}
+.dot{width:24px;height:24px;border:0;background:none;display:grid;place-items:center;padding:0}
+.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
+.dot:hover::before{background:var(--muted)}
+.dot[aria-current=true]::before{background:var(--accent);transform:scale(1.3)}
+#counter{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.875rem;min-width:4.5em;text-align:center}
+.side-btn{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.5rem;line-height:1;display:grid;place-items:center;z-index:10;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.side-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.side-btn:disabled{opacity:.3;cursor:default}
+.side-btn.l{left:24px}.side-btn.r{right:24px}
+@media (max-width:1000px){.slide-in{padding:28px 24px 40px}.side-btn{display:none}.cover h1{font-size:2.4rem}.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="pc">
+<header class="top"><a href="../../index.html">목록</a><span class="brand">AI 현황 · 12월 2주</span><a href="phone.html">폰으로 보기</a></header>
+<main class="deck" id="deck"><section class="slide" id="s1" aria-label="표지"><div class="slide-in cover"><div class="kicker">AI 현황 · 주간</div><h1>일을 먼저 시작하는 AI, 그리고 안전 규칙 이야기</h1><div class="meta">12월 2주 · 다룬 기간 · 12/7 ~ 12/12</div><p class="intro">이번 주는 AI가 시키기 전에 먼저 움직이는 이야기가 많았어요. Claude Duet이 열렸고, Google은 Gemini agent를 전 세계로 넓혔어요. OpenAI는 GPT-6.3 Astra를 냈고, 한쪽에서는 Microsoft와 Anthropic이 안전 규칙을 이야기했어요. 아직 한 주가 끝나지 않아서(12/12까지), 월요일 자동 작성에서 더 채워질 수 있어요.</p><div class="actions"><button type="button" class="btn primary" data-go="2">목차 보기</button></div></div></section>
+<section class="slide" id="s2" aria-label="목차"><div class="slide-in"><h2 class="slide-title">목차</h2><div class="toc-grid"><button type="button" class="toc-card" data-go="3"><span class="no">01</span><span class="tag" style="--tc:#C2703D"><i></i>Anthropic</span><b>Claude Duet을 써 볼 차례예요</b><span class="sub">12월 10일 연구 미리보기가 끝났어요</span></button><button type="button" class="toc-card" data-go="4"><span class="no">02</span><span class="tag" style="--tc:#2F9E7A"><i></i>OpenAI</span><b>GPT-6.3 Astra, 쓸 수 있는 양이 늘었어요</b><span class="sub">12월 11일 새 주력 모델이 나왔어요</span></button><button type="button" class="toc-card" data-go="5"><span class="no">03</span><span class="tag" style="--tc:#3B82C4"><i></i>Google</span><b>Gemini agent가 전 세계로 나가요</b><span class="sub">12월 9일 Google Cloud가 단계적 출시를 알렸어요</span></button><button type="button" class="toc-card" data-go="6"><span class="no">04</span><span class="tag" style="--tc:#B8892B"><i></i>정책</span><b>AI 안전법 요청과 암호 해독 제한</b><span class="sub">Microsoft는 법을, Anthropic은 사용 정책을 내놓았어요</span></button><button type="button" class="toc-card" data-go="7"><span class="no">05</span><span class="tag" style="--tc:#2E5BFF"><i></i>활용</span><b>Slack에서 @Claude를 불러 일을 맡겨 보세요</b><span class="sub">Claude Tag in Slack이 12월 8일 정식으로 열렸어요</span></button></div></div></section>
+<section class="slide" id="s3" aria-label="Claude Duet을 써 볼 차례예요"><div class="slide-in"><div class="sec-head"><div class="row"><span class="no">01</span><span class="tag" style="--tc:#C2703D"><i></i>Anthropic</span></div><h2>Claude Duet을 써 볼 차례예요</h2><p>12월 10일 연구 미리보기가 끝났어요</p></div><div class="blocks"><p class="b-text">Claude Duet은 연결해 둔 메일과 캘린더를 하루 종일 살피고, 시키지 않아도 일을 먼저 시작하는 업무용 에이전트예요. 10월 연구 미리보기로 시작했고, 12월 10일(미국 시간)에 대기 명단 없이 열렸어요. 기본 모델은 Claude Opus 5.5예요.</p>
+<div class="b-numbers"><div class="num"><b>150+</b><span>쓸 수 있는 나라</span><small>EEA·영국·스위스는 준비 중</small></div><div class="num"><b>약 1/3</b><span>먼저 묻는 횟수 감소</span><small>메일·일정·문서 작업 시작 전, 미리보기 대비</small></div><div class="num"><b>15,000+</b><span>연결 가능한 커넥터·플러그인</span><small>Claude Marketplace</small></div><div class="num"><b>12월 17일</b><span>Team 요금제에 켜지는 날</span><small>소유자는 더 일찍 켜거나 끌 수 있어요</small></div></div>
+<div class="b-details"><h4 class="b-title">화면에서 알아 둘 것</h4><details class="dt"><summary>아침 브리프</summary><div class="dt-body"><p>우선순위, 밤사이 변화, 회의 준비를 매일 요약해 줘요. 급한 것과 미뤄도 되는 것을 나눠 알려 줘요.</p></div></details><details class="dt"><summary>Tasks 탭</summary><div class="dt-body"><p>진행 중, 저장한 일, 지난 일을 한곳에서 봐요. 대화는 Channels, 할 일 관리는 Tasks예요.</p></div></details><details class="dt"><summary>브라우저 직접 보기</summary><div class="dt-body"><p>Duet이 쓰는 원격 브라우저를 지켜보다가 언제든 넘겨받고, 로그인이나 결제 뒤에 다시 넘길 수 있어요.</p></div></details><details class="dt"><summary>Claude와 연결</summary><div class="dt-body"><p>Duet 앱에서 Claude 프로젝트나 Claude Code 세션을 시작할 수 있어요. Auto mode가 각 동작을 점검해요.</p></div></details></div>
+<div class="b-limits"><h4 class="b-title">아직 못 하는 것</h4><ul><li>결제나 삭제 같은 위험한 일은 계속 승인을 받아요.</li><li>Enterprise는 비공개 베타예요.</li><li>사용량은 Claude, Claude Code와 같은 한도예요.</li><li>컴퓨터 사용(computer use)은 Mac에서 직접 켠 사람만 써요.</li></ul></div>
+<div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>한국이 지원 국가에 들어가는지, 요금제별 크레딧 같은 혜택이 있는지는 공식 글에서 확인하지 못했어요. 확인 안 됨.</p></div>
+<div class="b-sources"><h4>출처</h4><ul><li><a href="https://claude.com/changelog/claude-duet-out-of-research-preview" target="_blank" rel="noopener noreferrer">Claude Duet is out of research preview (Claude changelog)</a></li><li><a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted" target="_blank" rel="noopener noreferrer">Work has a new rhythm with Claude Duet (Claude)</a></li><li><a href="https://siliconangle.com/2026/12/10/anthropics-claude-duet-ai-agent-for-work-leaves-research-preview-and-drops-its-waitlist/" target="_blank" rel="noopener noreferrer">SiliconANGLE: Claude Duet leaves research preview</a></li></ul></div></div></div></section>
+<section class="slide" id="s4" aria-label="GPT-6.3 Astra, 쓸 수 있는 양이 늘었어요"><div class="slide-in"><div class="sec-head"><div class="row"><span class="no">02</span><span class="tag" style="--tc:#2F9E7A"><i></i>OpenAI</span></div><h2>GPT-6.3 Astra, 쓸 수 있는 양이 늘었어요</h2><p>12월 11일 새 주력 모델이 나왔어요</p></div><div class="blocks"><p class="b-text">OpenAI가 12월 11일(미국 시간) GPT-6.3 Astra를 냈어요. ChatGPT와 Codex에서 Plus, Pro, Business, Edu, Enterprise 사용자에게 차례로 열리고 API에서는 `gpt-6.3-astra`예요. 직전 GPT-6.2 Astra는 평이 좋지 않았고, 올트먼 CEO도 이를 인정했어요.</p>
+<div class="b-compare"><div class="cmp"><div class="side before"><div class="barbox"><div class="bar" style="--p:33"></div></div><div class="cl"><b>1배</b><span>GPT-6.2 Astra 사용량</span></div></div><div class="side after"><div class="barbox"><div class="bar" style="--p:100"></div></div><div class="cl"><b>3배</b><span>GPT-6.3 Astra 사용량</span></div></div></div><p class="cmp-note">Plus, Pro, Business 구독자는 추가 비용 없이 3배를 받아요. API 가격은 6.2와 같아요(입력 $8, 캐시 입력 $0.40, 출력 $40 / 100만 토큰).</p></div>
+<div class="b-cards"><div class="card"><span class="tag" style="--tc:#8A8F98"><i></i>새 기능</span><h4>소리·영상 이해</h4><p>OpenAI 모델 중 처음으로 오디오와 화면 속 사용자 동작을 맥락으로 써요.</p></div><div class="card"><span class="tag" style="--tc:#8A8F98"><i></i>새 기능</span><h4>Persistent mode</h4><p>Codex 설정과 Responses API에서 한 문제를 최대 24시간 붙들고 풀어요.</p></div><div class="card"><span class="tag" style="--tc:#8A8F98"><i></i>API</span><h4>속도</h4><p>API 표준·빠른 모드가 모두 25% 빨라졌어요.</p></div><div class="card"><span class="tag" style="--tc:#8A8F98"><i></i>OpenAI 자료</span><h4>웹사이트 만들기</h4><p>웹사이트 프롬프트 855개에서 평가자가 6.2보다 Astra 결과를 거의 5번 중 4번 골랐다고 해요.</p></div></div>
+<div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>비교표와 선호도 수치는 모두 OpenAI가 직접 낸 자료예요. Vals Index v2.3에서는 Astra가 앞서지만 AA Intelligence Index(Fable 5.2 64.8 대 Astra 64.0)와 FrontierCode-AA 2.0에서는 Fable 5.2가 조금 앞서요. 독립 검증 결과는 아직 없어요.</p></div>
+<div class="b-sources"><h4>출처</h4><ul><li><a href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener noreferrer">OpenAI: Introducing GPT-6.3 Astra</a></li><li><a href="https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/" target="_blank" rel="noopener noreferrer">Fortune: OpenAI launches new flagship model GPT-6.3</a></li></ul></div></div></div></section>
+<section class="slide" id="s5" aria-label="Gemini agent가 전 세계로 나가요"><div class="slide-in"><div class="sec-head"><div class="row"><span class="no">03</span><span class="tag" style="--tc:#3B82C4"><i></i>Google</span></div><h2>Gemini agent가 전 세계로 나가요</h2><p>12월 9일 Google Cloud가 단계적 출시를 알렸어요</p></div><div class="blocks"><p class="b-text">Google Cloud의 토머스 쿠리안 CEO가 12월 9일 Gemini agent를 전 세계에 단계적으로 내놓는다고 밝혔어요. 10월 Gemini at Work 2026에서 소개한 업무용 에이전트예요. 웹과 모바일부터 열고 데스크톱 앱은 &#x27;곧&#x27; 나와요.</p>
+<div class="b-steps" data-steps><h4 class="b-title">열리는 순서</h4><div class="chips" role="tablist" aria-label="열리는 순서"><button type="button" class="chip" role="tab" id="st1-t0" aria-controls="st1-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. 새 셀프서비스 Workspace 고객</span></button><button type="button" class="chip" role="tab" id="st1-t1" aria-controls="st1-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 기존 Workspace 고객</span></button><button type="button" class="chip" role="tab" id="st1-t2" aria-controls="st1-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. minis</span></button><button type="button" class="chip" role="tab" id="st1-t3" aria-controls="st1-p3" aria-selected="false" tabindex="-1"><span class="n">4</span><span>4. 규제 업종 기능</span></button></div><div class="step-panel" role="tabpanel" id="st1-p0" aria-labelledby="st1-t0"><h5>1. 새 셀프서비스 Workspace 고객</h5><p>가장 먼저 쓸 수 있어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p1" aria-labelledby="st1-t1" hidden><h5>2. 기존 Workspace 고객</h5><p>이후 몇 주에 걸쳐 열려요. Gemini Beta 프로그램은 더 빨라요.</p></div><div class="step-panel" role="tabpanel" id="st1-p2" aria-labelledby="st1-t2" hidden><h5>3. minis</h5><p>개인용·팀용 mini(특정 일을 맡는 작은 에이전트)는 미리보기이고 앞으로 10일 안에 나가요.</p></div><div class="step-panel" role="tabpanel" id="st1-p3" aria-labelledby="st1-t3" hidden><h5>4. 규제 업종 기능</h5><p>데이터 거주지와 규정 준수 관리는 2027년 초에 넓어져요.</p></div></div>
+<div class="b-details"><h4 class="b-title">눈여겨볼 점</h4><details class="dt"><summary>다른 회사 모델도 고를 수 있어요</summary><div class="dt-body"><p>관리자가 Claude Opus 5.5와 Sonnet 5.5를 지금 켤 수 있고, OpenAI 모델은 다음 주 미리보기로 들어와요.</p></div></details><details class="dt"><summary>Google 자체 모델 역할</summary><div class="dt-body"><p>어려운 추론은 Gemini 4 Neon, 반복적인 많은 단계는 Gemini 4 Argon과 Hydrogen이 맡아요.</p></div></details><details class="dt"><summary>요금제</summary><div class="dt-body"><p>Team Standard(최대 5석 30일 무료 체험), Team Premium(사용량 5배), Enterprise, 종량제예요. 가격과 한도는 공개되지 않았어요.</p></div></details><details class="dt"><summary>team minis</summary><div class="dt-body"><p>회사 신원, @agents 이메일, Workspace 계정을 받고 자기에게 공유된 폴더·스레드·Chat 공간만 봐요. Microsoft Entra ID 지원은 &#x27;곧&#x27;이에요.</p></div></details></div>
+<div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>정확도 4배, 지연 최대 33% 감소, 토큰 최대 75% 감소는 Google 자체 벤치마크 수치예요. 이 섹션은 Futurum 분석 기사를 기준으로 정리했어요.</p></div>
+<div class="b-sources"><h4>출처</h4><ul><li><a href="https://futurumgroup.com/insights/google-gemini-agent-goes-global-can-it-win-outside-workspace/" target="_blank" rel="noopener noreferrer">Futurum: Google Gemini Agent Goes Global</a></li></ul></div></div></div></section>
+<section class="slide" id="s6" aria-label="AI 안전법 요청과 암호 해독 제한"><div class="slide-in"><div class="sec-head"><div class="row"><span class="no">04</span><span class="tag" style="--tc:#B8892B"><i></i>정책</span></div><h2>AI 안전법 요청과 암호 해독 제한</h2><p>Microsoft는 법을, Anthropic은 사용 정책을 내놓았어요</p></div><div class="blocks"><p class="b-text">12월 8일 Microsoft의 브래드 스미스 부회장이 백서 &#x27;AI Safety Can&#x27;t Wait&#x27;를 내고, 의회가 2027년 상반기까지 AI 안전법을 통과시켜 달라고 했어요. 같은 날 Anthropic은 Claude로 널리 쓰이는 암호를 깨는 방법을 연구하는 것을 사용 정책으로 막았어요.</p>
+<div class="b-steps" data-steps><h4 class="b-title">Microsoft가 요청한 5가지</h4><div class="chips" role="tablist" aria-label="Microsoft가 요청한 5가지"><button type="button" class="chip" role="tab" id="st2-t0" aria-controls="st2-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. 위험한 능력에 법적 한계</span></button><button type="button" class="chip" role="tab" id="st2-t1" aria-controls="st2-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 출시 전 정부 시험</span></button><button type="button" class="chip" role="tab" id="st2-t2" aria-controls="st2-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. 오용 막기</span></button><button type="button" class="chip" role="tab" id="st2-t3" aria-controls="st2-p3" aria-selected="false" tabindex="-1"><span class="n">4</span><span>4. 사고 대응</span></button><button type="button" class="chip" role="tab" id="st2-t4" aria-controls="st2-p4" aria-selected="false" tabindex="-1"><span class="n">5</span><span>5. 국제 협력</span></button></div><div class="step-panel" role="tabpanel" id="st2-p0" aria-labelledby="st2-t0"><h5>1. 위험한 능력에 법적 한계</h5><p>암호를 깨려고 만든 AI, 한계 없는 자율 재귀 자기개선 같은 것은 민간에 금지하자는 제안이에요.</p></div><div class="step-panel" role="tabpanel" id="st2-p1" aria-labelledby="st2-t1" hidden><h5>2. 출시 전 정부 시험</h5><p>최첨단 모델은 출시 전에 시험하고, 너무 위험하면 출시를 멈추거나 미룰 권한을 정부에 주자는 거예요. 오픈 웨이트 모델은 제외예요.</p></div><div class="step-panel" role="tabpanel" id="st2-p2" aria-labelledby="st2-t2" hidden><h5>3. 오용 막기</h5><p>클라우드 업체가 은행의 자금세탁 방지처럼 고객 확인(KYC)을 하고, AI 에이전트에는 각자의 신원과 제한된 권한을 주자는 거예요.</p></div><div class="step-panel" role="tabpanel" id="st2-p3" aria-labelledby="st2-t3" hidden><h5>4. 사고 대응</h5><p>취약점을 빨리 고치고, 심각한 AI 사고는 정부 기관에 보고해요. 보고 기한은 72시간으로 소개됐어요.</p></div><div class="step-panel" role="tabpanel" id="st2-p4" aria-labelledby="st2-t4" hidden><h5>5. 국제 협력</h5><p>공통 안전 기준과 공통 KYC 기준을 만들자는 제안이에요.</p></div></div>
+<div class="b-details"><h4 class="b-title">Anthropic 쪽 움직임</h4><details class="dt"><summary>사용 정책 변경 (12/8)</summary><div class="dt-body"><p>&#x27;널리 쓰이는 암호를 깨는 새롭거나 개선된 방법&#x27;을 개발하는 데 Claude를 쓰는 것을 금지해요. Claude Opus 5.5, Fable 5.2, Mythos 5.2에 안전장치가 켜졌고, Opus 세션의 0.006% 미만에 영향을 줄 것으로 봐요.</p></div></details><details class="dt"><summary>막지 않는 것</summary><div class="dt-body"><p>앱에 암호화를 넣기, 암호 코드의 버그 찾기, 오래된 암호 설정이나 약한 난수 시드 고치기는 대상이 아니에요. 정상 작업이 잘못 걸리면 Claude Code에서 /feedback으로 알려요.</p></div></details><details class="dt"><summary>Anthropic·OpenAI 공동 성명 (12/5)</summary><div class="dt-body"><p>두 회사가 따로 일부 암호의 수학적 약점을 찾았다고 밝혔어요. 즉각 위협은 아니고 NIST 양자 내성 표준에는 영향이 없대요. 두 회사는 2027년 상반기에 자기 시스템을 양자 내성 암호로 옮겨요. 이 성명은 이번 주(12/7) 이전이라 배경으로만 적었어요.</p></div></details><details class="dt"><summary>위험 평가 갱신 (12/10)</summary><div class="dt-body"><p>Anthropic이 8월 위험 보고서를 고쳤어요. 정렬 위험은 8월에도 예방 차원에서 &#x27;낮음&#x27;으로 매겼지만 증거로는 &#x27;매우 낮음&#x27;이었는데, 이번엔 증거로도 &#x27;낮음&#x27;이고 8월보다 높아졌다고 했어요. 자동화된 AI 연구개발 위험은 &#x27;낮음&#x27;에서 &#x27;불확실&#x27;로 바뀌었어요. 보안을 강화하는 동안 다음 최첨단 모델 사전학습을 1월까지 미루고, 진척이 부족하면 더 미룬다고 했어요.</p></div></details></div>
+<div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>Microsoft 제안은 백서이고 법안이 아니에요. 기사에 따르면 현 미국 행정부는 AI 규제에 반대해서 통과 가능성은 불확실해요.</p></div>
+<div class="b-sources"><h4>출처</h4><ul><li><a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noopener noreferrer">Microsoft On the Issues: AI safety can&#x27;t wait (12/8)</a></li><li><a href="https://thenextweb.com/news/microsoft-ai-safety-law-halt-frontier-models-brad-smith" target="_blank" rel="noopener noreferrer">The Next Web: Microsoft asks Congress for power to halt dangerous AI model releases</a></li><li><a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank" rel="noopener noreferrer">Claude changelog: Updates to our Usage Policy and cyber safeguards for cryptanalysis</a></li><li><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer">Anthropic: Joint statement with OpenAI on recent advances in cryptography</a></li><li><a href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener noreferrer">Anthropic: Updating the alignment and AI R&amp;D risk assessments</a></li></ul></div></div></div></section>
+<section class="slide" id="s7" aria-label="Slack에서 @Claude를 불러 일을 맡겨 보세요"><div class="slide-in"><div class="sec-head"><div class="row"><span class="no">05</span><span class="tag" style="--tc:#2E5BFF"><i></i>활용</span></div><h2>Slack에서 @Claude를 불러 일을 맡겨 보세요</h2><p>Claude Tag in Slack이 12월 8일 정식으로 열렸어요</p></div><div class="blocks"><p class="b-text">Claude Tag in Slack이 공개 베타를 끝내고 Team과 Enterprise 요금제에서 정식으로 열렸어요. Claude가 추가된 채널의 스레드에 @Claude로 요청을 남기면, Claude가 그 스레드에 체크리스트를 올리고 진행에 맞춰 고치면서 결과를 같은 곳에 공유해요.</p>
+<div class="b-steps" data-steps><h4 class="b-title">써 보는 4단계</h4><div class="chips" role="tablist" aria-label="써 보는 4단계"><button type="button" class="chip" role="tab" id="st3-t0" aria-controls="st3-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. 소유자가 설정</span></button><button type="button" class="chip" role="tab" id="st3-t1" aria-controls="st3-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 채널에 Claude 추가</span></button><button type="button" class="chip" role="tab" id="st3-t2" aria-controls="st3-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. 스레드에서 @Claude</span></button><button type="button" class="chip" role="tab" id="st3-t3" aria-controls="st3-p3" aria-selected="false" tabindex="-1"><span class="n">4</span><span>4. 체크리스트 확인</span></button></div><div class="step-panel" role="tabpanel" id="st3-p0" aria-labelledby="st3-t0"><h5>1. 소유자가 설정</h5><p>Claude 조직의 Owner가 Claude Tag를 설정해요. 일반 사용자는 못 해요.</p></div><div class="step-panel" role="tabpanel" id="st3-p1" aria-labelledby="st3-t1" hidden><h5>2. 채널에 Claude 추가</h5><p>Claude가 추가된 채널에서만 불러낼 수 있어요.</p></div><div class="step-panel" role="tabpanel" id="st3-p2" aria-labelledby="st3-t2" hidden><h5>3. 스레드에서 @Claude</h5><p>일이 오가는 스레드에 요청을 남겨요. 대화 맥락이 그 스레드에 이미 있어서 설명이 짧아도 돼요.</p></div><div class="step-panel" role="tabpanel" id="st3-p3" aria-labelledby="st3-t3" hidden><h5>4. 체크리스트 확인</h5><p>Claude가 올린 체크리스트를 보면서 빠진 것을 같은 스레드에서 바로잡아요.</p></div></div>
+<div class="b-flip"><h4 class="b-title">예전 습관 ↔ 바꾼 방법</h4><p class="hint">눌러서 뒤집어 보세요</p><div class="flip-grid"><button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face front">대화 내용을 복사해서 Claude 앱에 붙여 넣는다</span><span class="face back" aria-hidden="true">그 스레드에서 바로 @Claude를 부른다</span></span></button><button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face front">누가 어디까지 했는지 물어보고 다닌다</span><span class="face back" aria-hidden="true">Claude가 올리는 체크리스트로 진행을 본다</span></span></button></div></div>
+<div class="b-prompts"><div class="prompt"><div class="ph"><h5>스레드 정리</h5><button type="button" class="copy">복사</button></div><pre><code>@Claude 이 스레드를 읽고 (1) 결정된 것 (2) 아직 열려 있는 질문 (3) 담당자별 할 일을 나눠서 정리해 줘. 누가 언제까지인지 모르는 항목은 &#x27;미정&#x27;이라고 적어 줘.</code></pre></div><div class="prompt"><div class="ph"><h5>회의록 → 후속 메시지</h5><button type="button" class="copy">복사</button></div><pre><code>@Claude 위에 붙인 회의 메모를 바탕으로, 참석하지 못한 팀원에게 보낼 3줄 요약과 확인이 필요한 질문 2개를 써 줘.</code></pre></div><div class="prompt"><div class="ph"><h5>작업 체크리스트</h5><button type="button" class="copy">복사</button></div><pre><code>@Claude 이 요청을 끝내려면 필요한 단계를 체크리스트로 먼저 올려 줘. 내가 확인한 뒤 &#x27;진행&#x27;이라고 답하면 시작해 줘.</code></pre></div></div>
+<div class="b-limits"><h4 class="b-title">알아 둘 점</h4><ul><li>Team과 Enterprise 요금제에서만 쓸 수 있어요.</li><li>요금, 사용량 한도, 데이터 처리 조건은 changelog에 없어요. 연결된 관리자 문서를 확인하세요.</li><li>Claude는 추가된 채널에서만 일해요. 비공개 채널에 넣을 때는 공개 범위를 한번 생각해 보세요.</li></ul></div>
+<div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>프롬프트는 공식 설명(스레드에서 @Claude로 부르면 체크리스트를 올린다)을 바탕으로 만든 예시예요. 실제 응답 형태는 조직 설정에 따라 다를 수 있어요.</p></div>
+<div class="b-sources"><h4>출처</h4><ul><li><a href="https://claude.com/changelog/claude-tag-in-slack-is-generally-available" target="_blank" rel="noopener noreferrer">Claude Tag in Slack is now generally available (Claude changelog, 12/8)</a></li><li><a href="https://claude.com/changelog" target="_blank" rel="noopener noreferrer">Claude changelog (12월 8일~11일)</a></li></ul></div></div></div></section>
+<section class="slide" id="s8" aria-label="끝"><div class="slide-in endwrap"><h2>다음 주 월요일에 또 올라와요</h2><p>12월 2주 · 읽어 주셔서 고마워요.</p><div class="endnav"><button type="button" class="btn grow" data-go="2">목차로</button><a class="btn grow" href="../../index.html">목록으로</a></div><div class="endlist">이 주의 일간<ul><li><a href="../../days/2026-12-12/pc.html">12월 12일 (토)</a></li></ul></div><div class="upd">2026-12-12 07:00 업데이트</div></div></section></main>
+<button type="button" id="prev" class="side-btn l" aria-label="이전 장">‹</button><button type="button" id="next" class="side-btn r" aria-label="다음 장">›</button>
+<footer class="foot"><nav class="dots" aria-label="장 이동"><button type="button" class="dot" aria-label="1번째 장: 표지"></button><button type="button" class="dot" aria-label="2번째 장: 목차"></button><button type="button" class="dot" aria-label="3번째 장: 01 Claude Duet을 써 볼 차례예요"></button><button type="button" class="dot" aria-label="4번째 장: 02 GPT-6.3 Astra, 쓸 수 있는 양이 늘었어요"></button><button type="button" class="dot" aria-label="5번째 장: 03 Gemini agent가 전 세계로 나가요"></button><button type="button" class="dot" aria-label="6번째 장: 04 AI 안전법 요청과 암호 해독 제한"></button><button type="button" class="dot" aria-label="7번째 장: 05 Slack에서 @Claude를 불러 일을 맡겨 보세요"></button><button type="button" class="dot" aria-label="8번째 장: 끝"></button></nav><span id="counter" aria-live="polite"></span></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+/* 단계 */
+qa('[data-steps]').forEach(function(box){
+  var tabs=qa('[role=tab]',box),panels=qa('[role=tabpanel]',box);
+  function sel(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    var c=tabs[i].parentNode;
+    if(c.scrollWidth>c.clientWidth){var l=tabs[i].offsetLeft-(c.clientWidth-tabs[i].offsetWidth)/2;c.scrollTo({left:l,behavior:reduce.matches?'auto':'smooth'});}
+  }
+  tabs.forEach(function(t,k){
+    t.addEventListener('click',function(){sel(k,false);});
+    t.addEventListener('keydown',function(e){
+      var n=k,L=tabs.length;
+      if(e.key==='ArrowRight')n=(k+1)%L;else if(e.key==='ArrowLeft')n=(k-1+L)%L;
+      else if(e.key==='Home')n=0;else if(e.key==='End')n=L-1;else return;
+      e.preventDefault();e.stopPropagation();sel(n,true);
+    });
+  });
+});
+/* 뒤집기 카드 */
+qa('.flip').forEach(function(b){
+  b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.classList.toggle('is-flipped',on);
+    b.querySelector('.front').setAttribute('aria-hidden',on?'true':'false');
+    b.querySelector('.back').setAttribute('aria-hidden',on?'false':'true');
+  });
+});
+/* 복사 */
+var toast=document.getElementById('toast'),tt;
+function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},1800);}
+function fallbackCopy(t){
+  var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);
+  var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);return ok;
+}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(t).then(function(){return true;},function(){return fallbackCopy(t);});
+  }
+  return Promise.resolve(fallbackCopy(t));
+}
+qa('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.closest('.prompt').querySelector('code').textContent;
+    copyText(t).then(function(ok){
+      if(ok){say('복사했어요');b.textContent='복사됨';setTimeout(function(){b.textContent='복사';},1500);}
+      else say('복사하지 못했어요. 글을 길게 눌러 직접 복사해 주세요');
+    });
+  });
+});
+})();
+
+(function(){
+var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+var dots=Array.prototype.slice.call(document.querySelectorAll('.dot'));
+var prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter');
+var cur=-1;
+function fromHash(){var n=parseInt((location.hash||'').slice(1),10);return(n>=1&&n<=slides.length)?n-1:0;}
+function show(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  if(i===cur)return;cur=i;
+  slides.forEach(function(s,k){s.hidden=k!==i;});
+  dots.forEach(function(d,k){if(k===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});
+  slides[i].scrollTop=0;
+  counter.textContent=(i+1)+' / '+slides.length;
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+  try{history.replaceState(null,'','#'+(i+1));}catch(e){location.hash='#'+(i+1);}
+}
+prev.addEventListener('click',function(){show(cur-1);});
+next.addEventListener('click',function(){show(cur+1);});
+dots.forEach(function(d,k){d.addEventListener('click',function(){show(k);});});
+Array.prototype.forEach.call(document.querySelectorAll('[data-go]'),function(b){
+  b.addEventListener('click',function(){show(parseInt(b.getAttribute('data-go'),10)-1);});
+});
+window.addEventListener('hashchange',function(){show(fromHash());});
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;
+  var t=e.target,tn=t&&t.tagName;
+  if(tn==='INPUT'||tn==='TEXTAREA'||tn==='SELECT'||(t&&t.isContentEditable))return;
+  var k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(k===' '||k==='Spacebar'){
+    if(tn==='BUTTON'||tn==='A'||tn==='SUMMARY')return;
+    e.preventDefault();show(e.shiftKey?cur-1:cur+1);
+  }
+});
+show(fromHash());
+})();
+</script>
+</body>
+</html>
