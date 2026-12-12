@@ -169,9 +169,17 @@ body.pc{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .side-btn.l{left:24px}.side-btn.r{right:24px}
 @media (max-width:1000px){.slide-in{padding:28px 24px 40px}.side-btn{display:none}.cover h1{font-size:2.4rem}.cmp{grid-template-columns:1fr}}
 </style>
+<script>function swaiPhone(){
+var p=null;try{p=localStorage.getItem('swai.view');}catch(e){}
+if(p==='phone')return true;if(p==='pc')return false;
+try{if(navigator.userAgentData&&navigator.userAgentData.mobile===true)return true;}catch(e){}
+if(/Android|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent||''))return true;
+try{return window.matchMedia('(max-width: 767px)').matches;}catch(e){return false;}
+}
+try{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}</script>
 </head>
 <body class="pc">
-<header class="top"><a href="../../index.html">목록</a><span class="brand">AI 현황 · 12월 2주</span><a href="phone.html">폰으로 보기</a></header>
+<header class="top"><a href="../../index.html">목록</a><span class="brand">AI 현황 · 12월 2주</span><a href="phone.html" data-view="phone">폰으로 보기</a><a href="index.html" data-auto>자동으로 보기</a></header>
 <main class="deck" id="deck"><section class="slide" id="s1" aria-label="표지"><div class="slide-in cover"><div class="kicker">AI 현황 · 주간</div><h1>예시: 한 주를 돌아보며 (예시 데이터입니다)</h1><div class="meta">12월 2주 · 다룬 기간 · 12/7 ~ 12/13</div><p class="intro">이 페이지는 <strong>예시</strong> 주간판입니다. 모든 블록 종류가 한 번씩 들어 있어요.</p><div class="actions"><button type="button" class="btn primary" data-go="2">목차 보기</button></div></div></section>
 <section class="slide" id="s2" aria-label="목차"><div class="slide-in"><h2 class="slide-title">목차</h2><div class="toc-grid"><button type="button" class="toc-card" data-go="3"><span class="no">01</span><span class="tag" style="--tc:#C2703D"><i></i>Anthropic</span><b>예시: 설정을 4단계로 끝내요</b><span class="sub">단계 버튼을 눌러 보세요</span></button><button type="button" class="toc-card" data-go="4"><span class="no">02</span><span class="tag" style="--tc:#2F9E7A"><i></i>OpenAI</span><b>예시: 카드로 보는 새 기능</b><span class="sub">카드 소개</span></button><button type="button" class="toc-card" data-go="5"><span class="no">03</span><span class="tag" style="--tc:#3B82C4"><i></i>Google</span><b>예시: 뒤집어 보는 습관</b><span class="sub">탭해서 뒤집기</span></button><button type="button" class="toc-card" data-go="6"><span class="no">04</span><span class="tag" style="--tc:#7C9A2E"><i></i>오픈소스</span><b>예시: 설치 순위</b><span class="sub">펼침과 순위</span></button><button type="button" class="toc-card" data-go="7"><span class="no">05</span><span class="tag" style="--tc:#2E5BFF"><i></i>활용</span><b>예시: 이번 주 프롬프트 모음</b><span class="sub">복사해서 써요</span></button></div></div></section>
 <section class="slide" id="s3" aria-label="예시: 설정을 4단계로 끝내요"><div class="slide-in"><div class="sec-head"><div class="row"><span class="no">01</span><span class="tag" style="--tc:#C2703D"><i></i>Anthropic</span></div><h2>예시: 설정을 4단계로 끝내요</h2><p>단계 버튼을 눌러 보세요</p></div><div class="blocks"><p class="b-text">예시 설명 문단.</p>
@@ -294,6 +302,15 @@ document.addEventListener('keydown',function(e){
   }
 });
 show(fromHash());
+})();
+
+(function(){
+Array.prototype.forEach.call(document.querySelectorAll('a[data-view]'),function(a){
+  a.addEventListener('click',function(){try{localStorage.setItem('swai.view',a.getAttribute('data-view'));}catch(e){}});
+});
+Array.prototype.forEach.call(document.querySelectorAll('a[data-auto]'),function(a){
+  a.addEventListener('click',function(){try{localStorage.removeItem('swai.view');}catch(e){}});
+});
 })();
 </script>
 </body>

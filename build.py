@@ -4,7 +4,7 @@
 
 사용법:  py build.py [--root PATH]
   root/days/*/issue.json, root/weeks/*/issue.json 을 읽어
-  각 폴더에 pc.html, phone.html 을, root 에 index.html 을 만든다.
+  각 폴더에 index.html(자동 연결), pc.html, phone.html 을, root 에 index.html 을 만든다.
 """
 import argparse
 import datetime as dt
@@ -759,16 +759,30 @@ sheet.addEventListener('click',function(e){
 })();
 """
 
+DETECT_JS = r"""function swaiPhone(){
+var p=null;try{p=localStorage.getItem('swai.view');}catch(e){}
+if(p==='phone')return true;if(p==='pc')return false;
+try{if(navigator.userAgentData&&navigator.userAgentData.mobile===true)return true;}catch(e){}
+if(/Android|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent||''))return true;
+try{return window.matchMedia('(max-width: 767px)').matches;}catch(e){return false;}
+}"""
+
+HEAD_PC = DETECT_JS + "\ntry{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}"
+HEAD_PHONE = DETECT_JS + "\ntry{if(!swaiPhone())location.replace('pc.html'+location.hash);}catch(e){}"
+
+JS_VIEW = r"""
+(function(){
+Array.prototype.forEach.call(document.querySelectorAll('a[data-view]'),function(a){
+  a.addEventListener('click',function(){try{localStorage.setItem('swai.view',a.getAttribute('data-view'));}catch(e){}});
+});
+Array.prototype.forEach.call(document.querySelectorAll('a[data-auto]'),function(a){
+  a.addEventListener('click',function(){try{localStorage.removeItem('swai.view');}catch(e){}});
+});
+})();
+"""
+
 JS_INDEX = r"""
 (function(){
-var mq=window.matchMedia('(max-width: 767.98px)');
-function apply(){
-  Array.prototype.forEach.call(document.querySelectorAll('a[data-pc]'),function(a){
-    a.setAttribute('href',mq.matches?a.getAttribute('data-phone'):a.getAttribute('data-pc'));
-  });
-}
-apply();
-if(mq.addEventListener)mq.addEventListener('change',apply);else mq.addListener(apply);
 var more=document.getElementById('more');
 if(more){more.addEventListener('click',function(){
   Array.prototype.forEach.call(document.querySelectorAll('li[data-extra]'),function(li){li.hidden=false;});
@@ -781,17 +795,17 @@ if(more){more.addEventListener('click',function(){
 # ----------------------------------------------------------------------------
 # 페이지 조립
 # ----------------------------------------------------------------------------
-def shell(title, body_class, css, body, js):
+def shell(title, body_class, css, body, js, head=""):
     return ("<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
             "<meta name=\"color-scheme\" content=\"light dark\">\n"
             "<title>%s</title>\n"
             "<link rel=\"preconnect\" href=\"https://cdn.jsdelivr.net\" crossorigin>\n"
             "<link rel=\"stylesheet\" href=\"%s\">\n"
-            "<style>%s</style>\n</head>\n<body class=\"%s\">\n%s\n"
+            "<style>%s</style>\n%s</head>\n<body class=\"%s\">\n%s\n"
             "<div id=\"toast\" class=\"toast\" role=\"status\" aria-live=\"polite\"></div>\n"
             "<script>%s</script>\n</body>\n</html>\n"
-            % (esc(title), FONT_URL, css, body_class, body, js))
+            % (esc(title), FONT_URL, css, "<script>%s</script>\n" % head if head else "", body_class, body, js))
 
 
 def week_range(wdate):
@@ -901,13 +915,14 @@ def build_pc(issue, site):
                    for k, t in enumerate(titles))
     body = (
         '<header class="top"><a href="../../index.html">목록</a><span class="brand">AI 현황 · %s</span>'
-        '<a href="phone.html">폰으로 보기</a></header>\n'
+        '<a href="phone.html" data-view="phone">폰으로 보기</a>'
+        '<a href="index.html" data-auto>자동으로 보기</a></header>\n'
         '<main class="deck" id="deck">%s</main>\n'
         '<button type="button" id="prev" class="side-btn l" aria-label="이전 장">‹</button>'
         '<button type="button" id="next" class="side-btn r" aria-label="다음 장">›</button>\n'
         '<footer class="foot"><nav class="dots" aria-label="장 이동">%s</nav><span id="counter" aria-live="polite"></span></footer>'
         % (esc(d["label"]), "\n".join(slides), dots))
-    return shell("AI 현황 · %s (컴퓨터판)" % d["label"], "pc", CSS_BASE + CSS_PC, body, JS_COMMON + JS_PC)
+    return shell("AI 현황 · %s (컴퓨터판)" % d["label"], "pc", CSS_BASE + CSS_PC, body, JS_COMMON + JS_PC + JS_VIEW, HEAD_PC)
 
 
 def build_phone(issue, site):
@@ -931,27 +946,33 @@ def build_phone(issue, site):
         '<button type="button" class="sheet-close" aria-label="닫기">×</button></div><ol>%s</ol></div></dialog>\n'
         '<main class="wrap">\n'
         '<header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a>'
-        '<a class="btn" href="pc.html">컴퓨터로 보기</a></div>'
+        '<a class="btn" href="pc.html" data-view="pc">컴퓨터로 보기</a>'
+        '<a class="btn" href="index.html" data-auto>자동으로 보기</a></div>'
         '<div class="kicker">AI 현황 · %s</div><h1>%s</h1><div class="meta">%s · %s</div><p class="intro">%s</p></header>\n'
         '<nav class="toc" id="toc" aria-label="목차"><h2>목차</h2><ol>%s</ol></nav>\n%s\n'
         '<footer class="end"><h2>%s</h2><p>%s · 읽어 주셔서 고마워요.</p>%s<div class="upd">%s</div></footer>\n</main>'
         % (esc(d["label"]), sheet_items, kicker(issue), rich(d["theme"]), esc(d["label"]), cover_meta(issue),
            rich(d["intro"]), toc_items, secs_html, end_text(issue), esc(d["label"]),
-           end_nav(issue, site, "phone", '<a class="btn grow" href="pc.html">컴퓨터로 보기</a>'),
+           end_nav(issue, site, "phone", '<a class="btn grow" href="pc.html" data-view="pc">컴퓨터로 보기</a>'),
            fmt_updated(d.get("updated"))))
-    return shell("AI 현황 · %s (폰판)" % d["label"], "phone", CSS_BASE + CSS_PHONE, body, JS_COMMON + JS_PHONE)
+    return shell("AI 현황 · %s (폰판)" % d["label"], "phone", CSS_BASE + CSS_PHONE, body, JS_COMMON + JS_PHONE + JS_VIEW, HEAD_PHONE)
 
 
 def card_link(issue, text, cls="stretch"):
-    base = "%s/%s/" % (issue["kind"], issue["date"])
-    return '<a class="%s" href="%spc.html" data-pc="%spc.html" data-phone="%sphone.html">%s</a>' % (
-        cls, base, base, base, text)
+    return '<a class="%s" href="%s/%s/index.html">%s</a>' % (cls, issue["kind"], issue["date"], text)
 
 
-def small_links(issue):
-    base = "%s/%s/" % (issue["kind"], issue["date"])
-    return ('<span class="small-links"><a href="%sphone.html">폰으로</a><a href="%spc.html">컴퓨터로</a></span>'
-            % (base, base))
+def build_router(issue):
+    d = issue["data"]
+    body = (
+        '<main style="max-width:480px;margin:20vh auto 0;padding:0 20px;text-align:center">'
+        '<h1 style="font-size:1.25rem">AI 현황 · %s</h1>'
+        '<p style="color:var(--muted)">알맞은 화면으로 이동하는 중이에요…</p>'
+        '<p>이동하지 않으면 직접 고르세요: <a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p>'
+        '<noscript><p><a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p></noscript>'
+        '</main>' % esc(d["label"]))
+    head = DETECT_JS + "\ntry{location.replace((swaiPhone()?'phone.html':'pc.html')+location.hash);}catch(e){}"
+    return shell("AI 현황 · %s" % d["label"], "router", CSS_BASE, body, "", head)
 
 
 def build_index(site):
@@ -962,16 +983,15 @@ def build_index(site):
         t = site.days[-1]
         d = t["data"]
         lis = "".join("<li>%s<span>%s</span></li>" % (dot_html(s["tag"]), rich(s["title"])) for s in d["sections"])
-        left.append('<div class="cardx today"><div class="lab">%s · %s 소식</div>%s<ul class="mini">%s</ul>%s</div>'
-                    % (esc(d["label"]), esc(d["covers"]), card_link(t, rich(d["theme"])), lis, small_links(t)))
+        left.append('<div class="cardx today"><div class="lab">%s · %s 소식</div>%s<ul class="mini">%s</ul></div>'
+                    % (esc(d["label"]), esc(d["covers"]), card_link(t, rich(d["theme"])), lis))
         left.append('<h2 class="sh">최근 일간</h2><ul class="rows">')
         recent = list(reversed(site.days))
         for k, it in enumerate(recent):
             extra = ' data-extra hidden' if k >= 14 else ""
             dd = it["data"]
-            left.append('<li class="rowx"%s>%s%s</li>' % (
-                extra, card_link(it, '<span class="d">%s</span><span class="th">%s</span>' % (esc(dd["label"]), rich(dd["theme"]))),
-                small_links(it)))
+            left.append('<li class="rowx"%s>%s</li>' % (
+                extra, card_link(it, '<span class="d">%s</span><span class="th">%s</span>' % (esc(dd["label"]), rich(dd["theme"])))))
         left.append("</ul>")
         if len(recent) > 14:
             left.append('<button type="button" class="btn more" id="more">더 보기 (%d개)</button>' % (len(recent) - 14))
@@ -984,8 +1004,8 @@ def build_index(site):
             lis = "".join("<li>%s<span>%s</span></li>" % (dot_html(s["tag"]), rich(s["title"])) for s in d["sections"])
             badge = '<span class="badge">최신</span>' if k == 0 else ""
             right.append('<div class="cardx wk"><div class="top"><span class="tag" style="--tc:#2E5BFF"><i></i>%s</span>%s</div>'
-                         '%s<div class="cov">%s</div><ul class="mini">%s</ul>%s</div>'
-                         % (esc(d["label"]), badge, card_link(w, rich(d["theme"])), esc(d["covers"]), lis, small_links(w)))
+                         '%s<div class="cov">%s</div><ul class="mini">%s</ul></div>'
+                         % (esc(d["label"]), badge, card_link(w, rich(d["theme"])), esc(d["covers"]), lis))
     else:
         right.append('<p class="empty">아직 올라온 주간 정리가 없어요.</p>')
     body = ('<div class="wrap"><header class="hero"><h1>AI 현황</h1><p>매일 아침 7시 어제 AI 소식, 월요일엔 주간 정리</p></header>'
@@ -1019,6 +1039,7 @@ def main(argv=None):
     for it in issues:
         write(it["dir"] / "pc.html", build_pc(it, site))
         write(it["dir"] / "phone.html", build_phone(it, site))
+        write(it["dir"] / "index.html", build_router(it))
     write(root / "index.html", build_index(site))
     print("완료: 일간 %d개, 주간 %d개 -> %s" % (len(site.days), len(site.weeks), root))
     return 0

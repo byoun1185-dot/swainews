@@ -175,12 +175,20 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .toast{bottom:20px}
 </style>
+<script>function swaiPhone(){
+var p=null;try{p=localStorage.getItem('swai.view');}catch(e){}
+if(p==='phone')return true;if(p==='pc')return false;
+try{if(navigator.userAgentData&&navigator.userAgentData.mobile===true)return true;}catch(e){}
+if(/Android|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent||''))return true;
+try{return window.matchMedia('(max-width: 767px)').matches;}catch(e){return false;}
+}
+try{if(!swaiPhone())location.replace('pc.html'+location.hash);}catch(e){}</script>
 </head>
 <body class="phone">
 <div class="bar"><div class="bar-in"><a class="bar-back" href="../../index.html" aria-label="목록">‹</a><span class="bar-title">AI 현황 · 12월 2주</span><button type="button" class="bar-toc" id="tocBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">목차</button></div></div>
 <dialog id="sheet" aria-label="목차"><div class="sheet-in"><div class="sheet-head"><h2>목차</h2><button type="button" class="sheet-close" aria-label="닫기">×</button></div><ol><li><a href="#t01"><span class="no">01</span><span>Claude Duet을 써 볼 차례예요</span></a></li><li><a href="#t02"><span class="no">02</span><span>GPT-6.3 Astra, 쓸 수 있는 양이 늘었어요</span></a></li><li><a href="#t03"><span class="no">03</span><span>Gemini agent가 전 세계로 나가요</span></a></li><li><a href="#t04"><span class="no">04</span><span>AI 안전법 요청과 암호 해독 제한</span></a></li><li><a href="#t05"><span class="no">05</span><span>Slack에서 @Claude를 불러 일을 맡겨 보세요</span></a></li></ol></div></dialog>
 <main class="wrap">
-<header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a><a class="btn" href="pc.html">컴퓨터로 보기</a></div><div class="kicker">AI 현황 · 주간</div><h1>일을 먼저 시작하는 AI, 그리고 안전 규칙 이야기</h1><div class="meta">12월 2주 · 다룬 기간 · 12/7 ~ 12/12</div><p class="intro">이번 주는 AI가 시키기 전에 먼저 움직이는 이야기가 많았어요. Claude Duet이 열렸고, Google은 Gemini agent를 전 세계로 넓혔어요. OpenAI는 GPT-6.3 Astra를 냈고, 한쪽에서는 Microsoft와 Anthropic이 안전 규칙을 이야기했어요. 아직 한 주가 끝나지 않아서(12/12까지), 월요일 자동 작성에서 더 채워질 수 있어요.</p></header>
+<header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a><a class="btn" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn" href="index.html" data-auto>자동으로 보기</a></div><div class="kicker">AI 현황 · 주간</div><h1>일을 먼저 시작하는 AI, 그리고 안전 규칙 이야기</h1><div class="meta">12월 2주 · 다룬 기간 · 12/7 ~ 12/12</div><p class="intro">이번 주는 AI가 시키기 전에 먼저 움직이는 이야기가 많았어요. Claude Duet이 열렸고, Google은 Gemini agent를 전 세계로 넓혔어요. OpenAI는 GPT-6.3 Astra를 냈고, 한쪽에서는 Microsoft와 Anthropic이 안전 규칙을 이야기했어요. 아직 한 주가 끝나지 않아서(12/12까지), 월요일 자동 작성에서 더 채워질 수 있어요.</p></header>
 <nav class="toc" id="toc" aria-label="목차"><h2>목차</h2><ol><li><a href="#t01"><span class="no">01</span><span class="t">Claude Duet을 써 볼 차례예요</span><i class="tdot" style="--tc:#C2703D" aria-hidden="true"></i></a></li><li><a href="#t02"><span class="no">02</span><span class="t">GPT-6.3 Astra, 쓸 수 있는 양이 늘었어요</span><i class="tdot" style="--tc:#2F9E7A" aria-hidden="true"></i></a></li><li><a href="#t03"><span class="no">03</span><span class="t">Gemini agent가 전 세계로 나가요</span><i class="tdot" style="--tc:#3B82C4" aria-hidden="true"></i></a></li><li><a href="#t04"><span class="no">04</span><span class="t">AI 안전법 요청과 암호 해독 제한</span><i class="tdot" style="--tc:#B8892B" aria-hidden="true"></i></a></li><li><a href="#t05"><span class="no">05</span><span class="t">Slack에서 @Claude를 불러 일을 맡겨 보세요</span><i class="tdot" style="--tc:#2E5BFF" aria-hidden="true"></i></a></li></ol></nav>
 <section class="sec" id="t01" aria-labelledby="t01-h"><div class="sec-head"><div class="row"><span class="no">01</span><span class="tag" style="--tc:#C2703D"><i></i>Anthropic</span></div><h2 id="t01-h">Claude Duet을 써 볼 차례예요</h2><p>12월 10일 연구 미리보기가 끝났어요</p></div><div class="blocks"><p class="b-text">Claude Duet은 연결해 둔 메일과 캘린더를 하루 종일 살피고, 시키지 않아도 일을 먼저 시작하는 업무용 에이전트예요. 10월 연구 미리보기로 시작했고, 12월 10일(미국 시간)에 대기 명단 없이 열렸어요. 기본 모델은 Claude Opus 5.5예요.</p>
 <div class="b-numbers"><div class="num"><b>150+</b><span>쓸 수 있는 나라</span><small>EEA·영국·스위스는 준비 중</small></div><div class="num"><b>약 1/3</b><span>먼저 묻는 횟수 감소</span><small>메일·일정·문서 작업 시작 전, 미리보기 대비</small></div><div class="num"><b>15,000+</b><span>연결 가능한 커넥터·플러그인</span><small>Claude Marketplace</small></div><div class="num"><b>12월 17일</b><span>Team 요금제에 켜지는 날</span><small>소유자는 더 일찍 켜거나 끌 수 있어요</small></div></div>
@@ -210,7 +218,7 @@ html{scroll-behavior:smooth}
 <div class="b-limits"><h4 class="b-title">알아 둘 점</h4><ul><li>Team과 Enterprise 요금제에서만 쓸 수 있어요.</li><li>요금, 사용량 한도, 데이터 처리 조건은 changelog에 없어요. 연결된 관리자 문서를 확인하세요.</li><li>Claude는 추가된 채널에서만 일해요. 비공개 채널에 넣을 때는 공개 범위를 한번 생각해 보세요.</li></ul></div>
 <div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>프롬프트는 공식 설명(스레드에서 @Claude로 부르면 체크리스트를 올린다)을 바탕으로 만든 예시예요. 실제 응답 형태는 조직 설정에 따라 다를 수 있어요.</p></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://claude.com/changelog/claude-tag-in-slack-is-generally-available" target="_blank" rel="noopener noreferrer">Claude Tag in Slack is now generally available (Claude changelog, 12/8)</a></li><li><a href="https://claude.com/changelog" target="_blank" rel="noopener noreferrer">Claude changelog (12월 8일~11일)</a></li></ul></div></div></section>
-<footer class="end"><h2>다음 주 월요일에 또 올라와요</h2><p>12월 2주 · 읽어 주셔서 고마워요.</p><div class="endnav"><a class="btn grow" href="pc.html">컴퓨터로 보기</a><a class="btn grow" href="../../index.html">목록으로</a></div><div class="endlist">이 주의 일간<ul><li><a href="../../days/2026-12-12/phone.html">12월 12일 (토)</a></li></ul></div><div class="upd">2026-12-12 07:00 업데이트</div></footer>
+<footer class="end"><h2>다음 주 월요일에 또 올라와요</h2><p>12월 2주 · 읽어 주셔서 고마워요.</p><div class="endnav"><a class="btn grow" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn grow" href="../../index.html">목록으로</a></div><div class="endlist">이 주의 일간<ul><li><a href="../../days/2026-12-12/phone.html">12월 12일 (토)</a></li></ul></div><div class="upd">2026-12-12 07:00 업데이트</div></footer>
 </main>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
@@ -283,6 +291,15 @@ btn.addEventListener('click',function(){
 sheet.addEventListener('close',function(){btn.setAttribute('aria-expanded','false');});
 sheet.addEventListener('click',function(e){
   if(e.target===sheet||e.target.closest('.sheet-close')||e.target.closest('a'))sheet.close();
+});
+})();
+
+(function(){
+Array.prototype.forEach.call(document.querySelectorAll('a[data-view]'),function(a){
+  a.addEventListener('click',function(){try{localStorage.setItem('swai.view',a.getAttribute('data-view'));}catch(e){}});
+});
+Array.prototype.forEach.call(document.querySelectorAll('a[data-auto]'),function(a){
+  a.addEventListener('click',function(){try{localStorage.removeItem('swai.view');}catch(e){}});
 });
 })();
 </script>

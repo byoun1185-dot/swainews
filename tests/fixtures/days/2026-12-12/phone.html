@@ -175,12 +175,20 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .toast{bottom:20px}
 </style>
+<script>function swaiPhone(){
+var p=null;try{p=localStorage.getItem('swai.view');}catch(e){}
+if(p==='phone')return true;if(p==='pc')return false;
+try{if(navigator.userAgentData&&navigator.userAgentData.mobile===true)return true;}catch(e){}
+if(/Android|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent||''))return true;
+try{return window.matchMedia('(max-width: 767px)').matches;}catch(e){return false;}
+}
+try{if(!swaiPhone())location.replace('pc.html'+location.hash);}catch(e){}</script>
 </head>
 <body class="phone">
 <div class="bar"><div class="bar-in"><a class="bar-back" href="../../index.html" aria-label="목록">‹</a><span class="bar-title">AI 현황 · 12월 12일 (토)</span><button type="button" class="bar-toc" id="tocBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">목차</button></div></div>
 <dialog id="sheet" aria-label="목차"><div class="sheet-in"><div class="sheet-head"><h2>목차</h2><button type="button" class="sheet-close" aria-label="닫기">×</button></div><ol><li><a href="#t01"><span class="no">01</span><span>예시: 예전 습관, 이렇게 바꿔요</span></a></li><li><a href="#t02"><span class="no">02</span><span>예시: 설치 순위 10개 중 5개</span></a></li></ol></div></dialog>
 <main class="wrap">
-<header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a><a class="btn" href="pc.html">컴퓨터로 보기</a></div><div class="kicker">AI 현황 · 일간</div><h1>예시: 습관을 바꾸는 작은 요령 (예시 데이터입니다)</h1><div class="meta">12월 12일 (토) · 다룬 날 · 12/11</div><p class="intro">이 페이지도 <strong>예시</strong>입니다. 뒤집기 카드와 순위, 펼침 목록을 확인해요.</p></header>
+<header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a><a class="btn" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn" href="index.html" data-auto>자동으로 보기</a></div><div class="kicker">AI 현황 · 일간</div><h1>예시: 습관을 바꾸는 작은 요령 (예시 데이터입니다)</h1><div class="meta">12월 12일 (토) · 다룬 날 · 12/11</div><p class="intro">이 페이지도 <strong>예시</strong>입니다. 뒤집기 카드와 순위, 펼침 목록을 확인해요.</p></header>
 <nav class="toc" id="toc" aria-label="목차"><h2>목차</h2><ol><li><a href="#t01"><span class="no">01</span><span class="t">예시: 예전 습관, 이렇게 바꿔요</span><i class="tdot" style="--tc:#8A63C9" aria-hidden="true"></i></a></li><li><a href="#t02"><span class="no">02</span><span class="t">예시: 설치 순위 10개 중 5개</span><i class="tdot" style="--tc:#7C9A2E" aria-hidden="true"></i></a></li></ol></nav>
 <section class="sec" id="t01" aria-labelledby="t01-h"><div class="sec-head"><div class="row"><span class="no">01</span><span class="tag" style="--tc:#8A63C9"><i></i>도구</span></div><h2 id="t01-h">예시: 예전 습관, 이렇게 바꿔요</h2><p>탭해서 뒤집어 보세요 (예시 데이터입니다)</p></div><div class="blocks"><div class="b-flip"><h4 class="b-title">예전 습관 ↔ 바꾼 방법</h4><p class="hint">눌러서 뒤집어 보세요</p><div class="flip-grid"><button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face front">한 번에 길게 써서 부탁한다</span><span class="face back" aria-hidden="true">목표, 자료, 형식을 나눠서 말한다</span></span></button><button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face front">결과가 틀리면 처음부터 다시</span><span class="face back" aria-hidden="true">틀린 부분만 짚어서 고쳐 달라고 한다</span></span></button><button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face front">파일을 일일이 열어 본다</span><span class="face back" aria-hidden="true">폴더를 연결해 한 번에 읽게 한다</span></span></button></div></div>
 <div class="b-details"><h4 class="b-title">언제 쓰면 좋나 (예시)</h4><details class="dt"><summary>반복되는 보고서를 쓸 때</summary><div class="dt-body"><p>예시: 형식이 같은 문서에 잘 맞습니다.</p></div></details><details class="dt"><summary>자료가 흩어져 있을 때</summary><div class="dt-body"><p>예시: 여러 파일을 모아 요약할 때 편합니다.</p></div></details></div>
@@ -189,7 +197,7 @@ html{scroll-behavior:smooth}
 <section class="sec" id="t02" aria-labelledby="t02-h"><div class="sec-head"><div class="row"><span class="no">02</span><span class="tag" style="--tc:#7C9A2E"><i></i>오픈소스</span></div><h2 id="t02-h">예시: 설치 순위 10개 중 5개</h2><p>눌러서 설명을 펼쳐요 (예시 데이터입니다)</p></div><div class="blocks"><div class="b-rank"><h4 class="b-title">예시 설치 순위</h4><details class="rk"><summary><span class="no">1</span><span class="nm">예시 도구 A</span><span class="bw"><span class="bar" style="--p:100"></span></span><span class="val">12,400</span></summary><div class="dt-body"><p>예시 설명 A입니다.</p></div></details><details class="rk"><summary><span class="no">2</span><span class="nm">예시 도구 B</span><span class="bw"><span class="bar" style="--p:79"></span></span><span class="val">9,800</span></summary><div class="dt-body"><p>예시 설명 B입니다.</p></div></details><details class="rk"><summary><span class="no">3</span><span class="nm">예시 도구 C</span><span class="bw"><span class="bar" style="--p:58"></span></span><span class="val">7,150</span></summary><div class="dt-body"><p>예시 설명 C입니다.</p></div></details><details class="rk"><summary><span class="no">4</span><span class="nm">예시 도구 D</span><span class="bw"><span class="bar" style="--p:24"></span></span><span class="val">3,020</span></summary><div class="dt-body"><p>예시 설명 D입니다.</p></div></details><details class="rk"><summary><span class="no">5</span><span class="nm">예시 도구 E</span><span class="bw"><span class="bar" style="--p:8"></span></span><span class="val">980</span></summary><div class="dt-body"><p>예시 설명 E입니다.</p></div></details></div>
 <p class="b-text">위 순위는 모두 <strong>예시 숫자</strong>입니다.</p>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://example.com/a" target="_blank" rel="noopener noreferrer">예시 출처 1 (공식 발표 예시)</a></li><li><a href="https://example.com/b" target="_blank" rel="noopener noreferrer">예시 출처 2</a></li></ul></div></div></section>
-<footer class="end"><h2>내일 아침 7시에 또 올라와요</h2><p>12월 12일 (토) · 읽어 주셔서 고마워요.</p><div class="endnav"><a class="btn grow" href="../2026-12-11/phone.html">← 전날 · 12월 11일 (금)</a><a class="btn grow" href="../../weeks/2026-12-07/phone.html">이 주의 주간 정리 · 12월 2주</a><a class="btn grow" href="pc.html">컴퓨터로 보기</a><a class="btn grow" href="../../index.html">목록으로</a></div><div class="upd">2026-12-12 07:00 업데이트</div></footer>
+<footer class="end"><h2>내일 아침 7시에 또 올라와요</h2><p>12월 12일 (토) · 읽어 주셔서 고마워요.</p><div class="endnav"><a class="btn grow" href="../2026-12-11/phone.html">← 전날 · 12월 11일 (금)</a><a class="btn grow" href="../../weeks/2026-12-07/phone.html">이 주의 주간 정리 · 12월 2주</a><a class="btn grow" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn grow" href="../../index.html">목록으로</a></div><div class="upd">2026-12-12 07:00 업데이트</div></footer>
 </main>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
@@ -262,6 +270,15 @@ btn.addEventListener('click',function(){
 sheet.addEventListener('close',function(){btn.setAttribute('aria-expanded','false');});
 sheet.addEventListener('click',function(e){
   if(e.target===sheet||e.target.closest('.sheet-close')||e.target.closest('a'))sheet.close();
+});
+})();
+
+(function(){
+Array.prototype.forEach.call(document.querySelectorAll('a[data-view]'),function(a){
+  a.addEventListener('click',function(){try{localStorage.setItem('swai.view',a.getAttribute('data-view'));}catch(e){}});
+});
+Array.prototype.forEach.call(document.querySelectorAll('a[data-auto]'),function(a){
+  a.addEventListener('click',function(){try{localStorage.removeItem('swai.view');}catch(e){}});
 });
 })();
 </script>
