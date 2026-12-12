@@ -1,6 +1,6 @@
 # AI 현황
 
-매일 아침 7시(KST)에 전날 AI 소식을, 월요일에는 지난주 정리를 올리는 정적 사이트입니다. GitHub Pages에 그대로 올리면 되고(`/ai-weekly/` 하위 경로 가능), 파일로 열어도 동작합니다.
+매일 아침 7시(KST)에 전날 AI 소식을, 월요일에는 지난주 정리를 올리는 정적 사이트입니다. GitHub Pages에 그대로 올리면 되고(`/swainews/` 하위 경로 가능), 파일로 열어도 동작합니다.
 같은 글을 컴퓨터용(`pc.html`, 장표)과 폰용(`phone.html`, 세로 한 장)으로 따로 만듭니다.
 
 ## 만드는 법
@@ -17,7 +17,7 @@ py build.py --root 다른\폴더      # 다른 폴더 대상 (예: tests\fixture
 ## 폴더 구조
 
 ```
-ai-weekly/
+swainews/
 ├ index.html        첫 화면 (build.py가 만듦)
 ├ build.py
 ├ days/YYYY-MM-DD/  issue.json (직접 씀) + pc.html, phone.html (자동)

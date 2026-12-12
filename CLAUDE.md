@@ -1,6 +1,6 @@
 # AI 현황 — 매일 작성 절차
 
-이 저장소는 GitHub Pages로 공개되는 "AI 현황" 사이트다(https://byoun1185-dot.github.io/ai-weekly/).
+이 저장소는 GitHub Pages로 공개되는 "AI 현황" 사이트다(https://byoun1185-dot.github.io/swainews/).
 매일 아침 클라우드 예약 작업이 이 문서대로 일간을 만들고, 월요일이면 주간도 만든다.
 형식·화면·작성 규칙의 기준은 `docs/SPEC.md` (특히 2장 issue.json, 4장 내용 규칙). 반드시 먼저 읽는다.
 

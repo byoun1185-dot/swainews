@@ -6,12 +6,12 @@
 - **일간**: 매일 아침 7시(KST, 주말 포함). 전날(00:00~24:00 KST) AI 소식 중 2~3개 주제를 골라 "무슨 일 + 어떻게 쓰나 + 프롬프트"로.
 - **주간**: 매주 월요일. 지난주(월~일) 일간들을 바탕으로 큰 주제 5개를 골라 다시 정리.
 - 일간·주간 모두 **PC판(pc.html, 장표)** 과 **폰판(phone.html, 세로)** 을 따로 만든다. 원본은 같은 json 하나.
-- GitHub Pages(공개) 정적 사이트. 저장소: `byoun1185-dot/ai-weekly`.
+- GitHub Pages(공개) 정적 사이트. 저장소: `byoun1185-dot/swainews`.
 - 클라우드 예약 작업은 매일 하나: 일간을 만들고, 월요일이면 주간도 만든다.
 
 ## 1. 폴더 구조
 ```
-ai-weekly/
+swainews/
 ├ index.html              ← build.py 생성. 첫 화면(반응형 한 장): 오늘 일간 + 최근 일간 + 주간 목록
 ├ build.py                ← issues/**/issue.json → 각 pc.html, phone.html + index.html
 ├ days/2026-12-12/        ← 폴더 이름 = 올린 날짜 (내용은 전날 소식)
