@@ -21,7 +21,7 @@ TAG_COLORS = {
     "Anthropic": "#C2703D", "OpenAI": "#2F9E7A", "Google": "#3B82C4",
     "Meta": "#5B6CE0", "Microsoft": "#0E8FB0", "xAI": "#6B7280",
     "국내": "#D14B6A", "오픈소스": "#7C9A2E", "도구": "#8A63C9",
-    "정책": "#B8892B", "활용": "#2E5BFF",
+    "정책": "#B8892B", "활용": "#2E5BFF", "GitHub": "#57606A",
 }
 DEFAULT_TAG_COLOR = "#8A8F98"
 BLOCK_TYPES = ("text", "list", "cards", "steps", "numbers", "compare", "flip",
@@ -120,7 +120,16 @@ def validate_block(e, b, field):
     elif t == "flip":
         validate_items(e, need_list(e, b, "items", field), field + ".items", ("front", "back"))
     elif t == "rank":
-        validate_items(e, need_list(e, b, "items", field), field + ".items", ("name", "value", "body"))
+        items = need_list(e, b, "items", field)
+        validate_items(e, items, field + ".items", ("name", "value", "body"))
+        for k, it in enumerate(items or []):
+            if not isinstance(it, dict):
+                continue
+            for opt in ("url", "prompt", "prompt_title"):
+                if opt in it and not isinstance(it[opt], str):
+                    e.add("%s.items[%d].%s" % (field, k, opt), "문자열이어야 합니다")
+            if isinstance(it.get("url"), str) and not it["url"].strip().startswith(("http://", "https://")):
+                e.add("%s.items[%d].url" % (field, k), "http(s) 주소여야 합니다")
     elif t == "prompts":
         validate_items(e, need_list(e, b, "items", field), field + ".items", ("title", "text"))
     elif t == "sources":
@@ -197,7 +206,7 @@ def load_issues(root):
             if not jp.is_file():
                 continue
             try:
-                data = json.loads(jp.read_text(encoding="utf-8"))
+                data = json.loads(jp.read_text(encoding="utf-8-sig"))  # BOM 있어도 허용
             except json.JSONDecodeError as ex:
                 errors.append("%s :: (json 문법) : %d행 %d열 - %s" % (jp, ex.lineno, ex.colno, ex.msg))
                 continue
@@ -344,10 +353,19 @@ def render_block(b, cx):
         o.append('<div class="b-rank">' + block_title(b))
         for i, it in enumerate(b["items"]):
             p = max(5, round(nums[i] / max(nums) * 100)) if ok else max(8, round(100 - i * (80 / max(cnt, 1))))
+            extra = ""
+            if it.get("prompt"):  # 선택: 복사용 설치 프롬프트
+                extra += ('<div class="prompt"><div class="ph"><h5>%s</h5>'
+                          '<button type="button" class="copy">복사</button></div>'
+                          '<pre><code>%s</code></pre></div>'
+                          % (rich(it.get("prompt_title") or "설치 프롬프트"), esc(it["prompt"])))
+            if it.get("url"):  # 선택: 저장소 링크
+                extra += ('<p class="rk-link"><a href="%s" target="_blank" rel="noopener noreferrer">GitHub에서 보기 ↗</a></p>'
+                          % esc(it["url"].strip()))
             o.append('<details class="rk"><summary><span class="no">%d</span><span class="nm">%s</span>'
                      '<span class="bw"><span class="bar" style="--p:%d"></span></span>'
-                     '<span class="val">%s</span></summary><div class="dt-body"><p>%s</p></div></details>'
-                     % (i + 1, rich(it["name"]), p, rich(it["value"]), rich(it["body"])))
+                     '<span class="val">%s</span></summary><div class="dt-body"><p>%s</p>%s</div></details>'
+                     % (i + 1, rich(it["name"]).replace("/", "/<wbr>"), p, rich(it["value"]), rich(it["body"]), extra))
         o.append("</div>")
     elif t == "limits":
         o.append('<div class="b-limits"><h4 class="b-title">%s</h4><ul>%s</ul></div>' % (
@@ -467,6 +485,7 @@ details.rk summary{display:grid;grid-template-columns:2rem 1fr minmax(60px,34%) 
 .ph h5{font-size:1rem}
 .copy{min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
 .copy:hover{background:var(--accent);color:var(--on-accent)}
+.rk .prompt{margin-top:12px}.rk-link{margin-top:10px;font-size:14px}.rk-link a{color:var(--accent)}
 .prompt pre{padding:14px 16px;white-space:pre-wrap;font-family:var(--font);font-size:.9375rem;background:var(--bg);margin:0}
 .prompt code{font-family:inherit}
 .b-sources{font-size:.875rem;color:var(--muted)}

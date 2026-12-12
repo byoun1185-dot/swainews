@@ -20,6 +20,7 @@
 5. 지난주 월~일(KST)의 주간을 `weeks/<지난주 월요일>/issue.json`에 만든다.
    - 폴더가 이미 있으면(주 중간에 만든 판) `covers`를 "M/D ~ M/D"(월~일 전체)로 고치고 다시 정리한다.
    - 그 주 일간들을 바탕으로 큰 주제 5개를 골라 다시 정리(복사 나열 금지), 하나 이상 `활용`. 일간에서 빠진 큰 소식은 추가.
+   - 맨 끝에 **GitHub 주간 순위** 섹션을 넣는다(`docs/SPEC.md` 5장): https://github.com/trending?since=weekly 에서 AI 관련 저장소 최대 10개, 각 README를 열어 쉬운 설명 + 복사용 설치 프롬프트 + 링크.
 
 ## 마무리
 6. `python build.py` (또는 `py build.py`) 실행. 오류가 나면 json을 고쳐 다시 실행한다. **build.py·docs·CLAUDE.md는 고치지 않는다.**
