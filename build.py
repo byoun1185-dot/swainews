@@ -1183,7 +1183,7 @@ def end_nav(issue, site, mode, other_btn=""):
 
 
 def end_text(issue):
-    return "내일 아침 7시에 또 만나요 👋" if issue["type"] == "daily" else "다음 주 월요일에 또 몰아서 정리해 올게요 👋"
+    return "내일 아침 7시에 또 근황 들고 옴 👋" if issue["type"] == "daily" else "다음 주 월요일에 한 주 결산 들고 옴 👋"
 
 
 def sec_head(i, s):
@@ -1307,7 +1307,7 @@ def build_index(site):
                  % (esc(d["label"]), esc(d["covers"]), card_link(t, rich(d["theme"])), lis))
     else:
         today = '<p class="empty">아직 올라온 일간이 없어요.</p>'
-    secs.append('<section class="blk" id="today" aria-labelledby="h-today"><h2 class="sh" id="h-today"><span class="n">01</span>오늘의 픽</h2>%s</section>' % today)
+    secs.append('<section class="blk" id="today" aria-labelledby="h-today"><h2 class="sh" id="h-today"><span class="n">01</span>오늘 뭐 터짐</h2>%s</section>' % today)
     # 02 최근 일간
     rows = []
     recent = list(reversed(site.days))
@@ -1320,10 +1320,10 @@ def build_index(site):
     daily = ('<ul class="rows">%s</ul>' % "".join(rows)) if rows else '<p class="empty">아직 올라온 일간이 없어요.</p>'
     if len(recent) > 14:
         daily += '<button type="button" class="btn more" id="more">더 보기 (%d개)</button>' % (len(recent) - 14)
-    secs.append('<section class="blk" id="daily" aria-labelledby="h-daily"><h2 class="sh" id="h-daily"><span class="n">02</span>지난 소식</h2>%s</section>' % daily)
+    secs.append('<section class="blk" id="daily" aria-labelledby="h-daily"><h2 class="sh" id="h-daily"><span class="n">02</span>지난 근황</h2>%s</section>' % daily)
     # 03 GitHub
     gh = gh_index_card(site.gh) if site.gh else '<p class="empty">%s</p>' % esc(GH_EMPTY)
-    secs.append('<section class="blk" id="github" aria-labelledby="h-github"><h2 class="sh" id="h-github"><span class="n">03</span>지금 뜨는 깃허브 AI</h2>%s</section>' % gh)
+    secs.append('<section class="blk" id="github" aria-labelledby="h-github"><h2 class="sh" id="h-github"><span class="n">03</span>깃허브 떡상 AI</h2>%s</section>' % gh)
     # 04 주간
     wk = []
     for k, w in enumerate(reversed(site.weeks)):
@@ -1334,7 +1334,7 @@ def build_index(site):
                   '%s<div class="cov">%s</div><ul class="mini">%s</ul></div>'
                   % (esc(d["label"]), badge, card_link(w, rich(d["theme"])), esc(d["covers"]), lis))
     weekly = ('<div class="wkgrid">%s</div>' % "".join(wk)) if wk else '<p class="empty">아직 올라온 주간 정리가 없어요.</p>'
-    secs.append('<section class="blk" id="weekly" aria-labelledby="h-weekly"><h2 class="sh" id="h-weekly"><span class="n">04</span>주간 몰아보기</h2>%s</section>' % weekly)
+    secs.append('<section class="blk" id="weekly" aria-labelledby="h-weekly"><h2 class="sh" id="h-weekly"><span class="n">04</span>한 주 결산</h2>%s</section>' % weekly)
 
     def nav_item(sid, n, long_, short, count=None):
         c = '<span class="c">%d</span>' % count if count else ""
@@ -1342,22 +1342,22 @@ def build_index(site):
                 % (sid, n, long_, short, c))
     nav = ('<nav class="snav" aria-label="바로가기">'
            '<a class="snav-logo" href="#today"><span class="lg-dot" aria-hidden="true"></span>SwAI<b>NEWS</b></a><ul>'
-           + nav_item("today", "01", "오늘의 픽", "오늘")
-           + nav_item("daily", "02", "지난 소식", "지난 소식", len(site.days))
-           + nav_item("github", "03", "깃허브 핫 AI", "깃허브")
-           + nav_item("weekly", "04", "주간 몰아보기", "주간", len(site.weeks))
-           + '</ul><div class="snav-set">%s<p class="snav-upd">매일 아침 7시, 따끈하게 업데이트</p></div></nav>' % SW)
+           + nav_item("today", "01", "오늘 뭐 터짐", "오늘")
+           + nav_item("daily", "02", "지난 근황", "지난 근황", len(site.days))
+           + nav_item("github", "03", "깃허브 떡상 AI", "깃허브")
+           + nav_item("weekly", "04", "한 주 결산", "주간", len(site.weeks))
+           + '</ul><div class="snav-set">%s<p class="snav-upd">매일 아침 7시, 따끈하게 올라옴</p></div></nav>' % SW)
     body = ('<section class="zoom" aria-labelledby="zt"><div class="zstage"><div class="zring" aria-hidden="true"></div><div class="zcopy">'
             '<div class="logo"><span class="lg-dot" aria-hidden="true"></span>SwAI<b>NEWS</b></div>'
-            '<h1 id="zt">어제의 AI,<br><em class="shine">아침 7시</em>에 한 장으로</h1>'
-            '<p>출근길에 훑기 좋게, 어제 AI 소식만 쏙쏙 골라 왔어요</p>'
-            '<a class="btn primary zgo" href="#today">오늘 거 바로 보기 ↓</a></div>'
-            '<div class="zhint" aria-hidden="true"><span></span>내려서 입장하기</div></div></section>'
+            '<h1 id="zt">AI판 어제도<br><em class="shine">난리자베스</em>였음</h1>'
+            '<p>밤새 터진 거 대신 다 봐 둠. 아침 7시에 요약.txt로 던져 줌</p>'
+            '<a class="btn primary zgo" href="#today">오늘 근황 바로 보기 ↓</a></div>'
+            '<div class="zhint" aria-hidden="true"><span></span>내리면 시작함</div></div></section>'
             '<div class="shell" id="main">%s<main class="smain">%s'
             '<div class="fset">%s</div>'
-            '<p class="foot-note">홈 화면에 추가해 두면 아침마다 새 소식이 도착해 있어요 ☕</p></main></div>'
+            '<p class="foot-note">홈 화면에 박제해 두면 아침마다 알아서 와 있음 ☕</p></main></div>'
             % (nav, "\n".join(secs), SW))
-    return shell("SwAI NEWS · 어제의 AI, 아침 7시에 한 장으로", "index", CSS_BASE + CSS_INDEX, body, DETECT_JS + JS_INDEX)
+    return shell("SwAI NEWS · AI판 근황 요약.txt", "index", CSS_BASE + CSS_INDEX, body, DETECT_JS + JS_INDEX)
 
 
 # ----------------------------------------------------------------------------
@@ -1525,7 +1525,7 @@ def gh_side(items, repos):
     lis = "".join('<li><b>%s</b><span>%s</span></li>'
                   % (esc(it["name"]).replace("/", "/<wbr>"), rich(first_sentence(repos[it["name"]]["body"])))
                   for it in top)
-    return '<aside class="gh-side"><h3>처음이면 이것부터</h3><p class="gh-sub">순위 맨 위 세 개, 찍먹용으로 딱이에요.</p><ol>%s</ol></aside>' % lis
+    return '<aside class="gh-side"><h3>처음이면 이거부터</h3><p class="gh-sub">맨 위 세 개만 찍먹해 봐도 충분함</p><ol>%s</ol></aside>' % lis
 
 
 def gh_month_block(m, repos, cx):
@@ -1657,10 +1657,10 @@ def build_gh_pc(gh):
         '<div class="gtop"><a class="gback" href="../index.html">← 목록</a>'
         '<span class="sw"><a href="phone.html" data-view="phone">폰 화면으로 보기</a>'
         '<a href="index.html" data-auto>자동으로 보기</a></span></div>\n'
-        '<main class="gpage"><header class="ghead"><h1>지금 뜨는 깃허브 AI</h1><p>%s 업데이트</p></header>\n'
+        '<main class="gpage"><header class="ghead"><h1>요즘 깃허브에서 떡상한 AI</h1><p>%s 업데이트</p></header>\n'
         '<div class="gtabs" role="tablist" aria-label="순위 기간">%s</div>\n%s</main>'
         % (esc(gh["rank"]["updated"]), gh_tabs_html(), gh_panels(gh, "pc")))
-    return shell("SwAI NEWS · 지금 뜨는 깃허브 AI (컴퓨터판)", "pc ghpc", CSS_BASE + CSS_GH + CSS_GH_PC, body,
+    return shell("SwAI NEWS · 깃허브 떡상 AI (컴퓨터판)", "pc ghpc", CSS_BASE + CSS_GH + CSS_GH_PC, body,
                  JS_COMMON + JS_GH + JS_VIEW, HEAD_PC)
 
 
@@ -1668,26 +1668,26 @@ def build_gh_phone(gh):
     body = (
         '<div class="gwrap"><div class="gbar"><a class="gback" href="../index.html" aria-label="목록">‹</a>'
         '<span class="ttl">SwAI · 깃허브</span></div>\n'
-        '<header class="ghead"><h1>지금 뜨는 깃허브 AI</h1><p>%s 업데이트</p></header>\n'
+        '<header class="ghead"><h1>요즘 깃허브에서 떡상한 AI</h1><p>%s 업데이트</p></header>\n'
         '<div class="gsw"><a class="btn" href="../index.html">목록</a>'
         '<a class="btn" href="pc.html" data-view="pc">PC 화면으로 보기</a>'
         '<a class="btn" href="index.html" data-auto>자동으로 보기</a></div>\n'
         '<div class="gtabs" role="tablist" aria-label="순위 기간">%s</div>\n<main>%s</main></div>'
         % (esc(gh["rank"]["updated"]), gh_tabs_html(), gh_panels(gh, "phone")))
-    return shell("SwAI NEWS · 지금 뜨는 깃허브 AI (폰판)", "phone ghphone", CSS_BASE + CSS_GH + CSS_GH_PHONE, body,
+    return shell("SwAI NEWS · 깃허브 떡상 AI (폰판)", "phone ghphone", CSS_BASE + CSS_GH + CSS_GH_PHONE, body,
                  JS_COMMON + JS_GH + JS_VIEW, HEAD_PHONE)
 
 
 def build_gh_router():
     body = (
         '<main style="max-width:480px;margin:20vh auto 0;padding:0 20px;text-align:center">'
-        '<h1 style="font-size:1.25rem">SwAI NEWS · 지금 뜨는 깃허브 AI</h1>'
+        '<h1 style="font-size:1.25rem">SwAI NEWS · 깃허브 떡상 AI</h1>'
         '<p style="color:var(--muted)">알맞은 화면으로 이동하는 중이에요…</p>'
         '<p>이동하지 않으면 직접 고르세요: <a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p>'
         '<noscript><p><a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p></noscript>'
         '</main>')
     head = DETECT_JS + "\ntry{location.replace((swaiPhone()?'phone.html':'pc.html')+location.hash);}catch(e){}"
-    return shell("SwAI NEWS · 지금 뜨는 깃허브 AI", "router", CSS_BASE, body, "", head)
+    return shell("SwAI NEWS · 깃허브 떡상 AI", "router", CSS_BASE, body, "", head)
 
 
 def gh_index_card(gh):
@@ -1697,8 +1697,8 @@ def gh_index_card(gh):
         mini = '<ul class="mini ghmini">%s</ul>' % lis
     else:
         mini = '<p class="empty">%s</p>' % esc(GH_EMPTY)
-    return ('<div class="cardx gh"><div class="lab">깃허브에서 지금 뜨는 AI · 오늘 TOP 3</div>%s'
-            '<a class="stretch ghgo" href="github/index.html">순위 전체 구경하기 →</a></div>' % mini)
+    return ('<div class="cardx gh"><div class="lab">깃허브에서 지금 떡상 중 · 오늘 TOP 3</div>%s'
+            '<a class="stretch ghgo" href="github/index.html">순위 전체 구경 ㄱㄱ →</a></div>' % mini)
 
 
 def write(path, text):
