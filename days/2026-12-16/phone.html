@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI 현황 · 12월 16일 (수) (폰판)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#F7F7F4;--surface:#fff;--text:#1D1F23;--muted:#5F6670;--line:#E3E3DE;--accent:#2E5BFF;--accent-soft:#E8EEFF;
+--on-accent:#fff;--gray:#EFEFEB;--warn-bg:#FFF8E1;--warn-line:#D9A400;--warn-text:#4A3A00;--r:12px;
+--font:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--surface:#1B1D21;--text:#ECEDEF;--muted:#A0A6AF;--line:#2A2D33;
+--accent:#7C9BFF;--accent-soft:#1F2740;--on-accent:#0E1220;--gray:#24272C;--warn-bg:#2B2512;--warn-line:#C9A227;--warn-text:#F1E3B0}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:1rem;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4,h5,p,ul,ol,pre{margin:0}
+ul,ol{padding:0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+strong{font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:600;color:var(--muted);background:var(--gray);border-radius:999px;padding:2px 10px 2px 8px}
+.tag i,.tdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tc);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;font-weight:600}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{color:var(--on-accent);filter:brightness(1.08)}
+/* blocks */
+.blocks{display:flex;flex-direction:column;gap:22px}
+.b-title{font-size:1.0625rem;margin-bottom:10px}
+.b-text{font-size:1.0625rem}
+.b-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.b-list li{position:relative;padding-left:20px}
+.b-list li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.b-cards{display:grid;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.card h4{font-size:1.0625rem}
+.card p{color:var(--muted)}
+.chips{display:flex;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;white-space:nowrap;flex:none}
+.chip .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gray);font-size:.8125rem}
+.chip[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip[aria-selected=true] .n{background:rgba(255,255,255,.25);color:inherit}
+.step-panel{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:16px 18px}
+.step-panel h5{font-size:1.0625rem;margin-bottom:4px}
+.b-numbers{display:grid;gap:12px}
+.num{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column}
+.num b{font-size:2.25rem;line-height:1.15;color:var(--accent);letter-spacing:-.02em}
+.num span{font-weight:600}
+.num small{color:var(--muted);font-size:.875rem}
+.cmp{display:grid;gap:14px}
+.cmp .side{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.cmp .bar{background:var(--muted);border-radius:6px}
+.cmp .after .bar{background:var(--accent)}
+.cl{display:flex;flex-direction:column}
+.cl b{font-size:1.5rem;line-height:1.2}
+.cl span{color:var(--muted);font-size:.9375rem}
+.cmp-note{color:var(--muted);margin-top:8px;font-size:.9375rem}
+.hint{color:var(--muted);font-size:.875rem;margin:-4px 0 8px}
+.flip-grid{display:grid;gap:12px}
+.flip{padding:0;border:0;background:none;text-align:left;perspective:900px;min-height:120px;display:block;border-radius:var(--r)}
+.flip-in{display:grid;position:relative;height:100%;min-height:120px;transform-style:preserve-3d;transition:transform .5s}
+.flip.is-flipped .flip-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:flex;align-items:center;padding:16px 18px;border-radius:var(--r);border:1px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:1.0625rem}
+.front{background:var(--surface)}
+.back{background:var(--accent-soft);border-color:var(--accent);transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){
+ .flip-in{transition:none}
+ .flip.is-flipped .flip-in{transform:none}
+ .back{transform:none;display:none}
+ .flip.is-flipped .back{display:flex}
+ .flip.is-flipped .front{display:none}
+}
+details.dt,details.rk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px;overflow:hidden}
+summary{list-style:none;cursor:pointer;min-height:44px;padding:8px 44px 8px 16px;font-weight:600;position:relative;display:flex;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+@media (prefers-reduced-motion:reduce){summary::after{transition:none}}
+.dt-body{padding:0 16px 14px;color:var(--muted)}
+details.rk summary{display:grid;grid-template-columns:2rem 1fr minmax(60px,34%) auto;gap:4px 12px;align-items:center}
+.rk .no{color:var(--accent);font-weight:700}
+.rk .bw{height:10px;background:var(--gray);border-radius:5px;overflow:hidden}
+.rk .bar{display:block;height:100%;width:calc(var(--p)*1%);background:var(--accent);border-radius:5px}
+.rk .val{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600;min-width:3em;text-align:right}
+.b-limits{background:var(--gray);border-radius:var(--r);padding:16px 18px}
+.b-limits ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.b-limits li{position:relative;padding-left:22px}
+.b-limits li::before{content:"–";position:absolute;left:4px;color:var(--muted)}
+.b-note{display:flex;gap:12px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-line);border-left-width:5px;border-radius:var(--r);padding:14px 16px;color:var(--warn-text)}
+.ni{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--warn-line);color:#fff;font-weight:800;font-size:.8125rem;margin-top:2px}
+.prompt{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.ph h5{font-size:1rem}
+.copy{min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.copy:hover{background:var(--accent);color:var(--on-accent)}
+.rk .prompt{margin-top:12px}.rk-link{margin-top:10px;font-size:14px}.rk-link a{color:var(--accent)}
+.prompt pre{padding:14px 16px;white-space:pre-wrap;font-family:var(--font);font-size:.9375rem;background:var(--bg);margin:0}
+.prompt code{font-family:inherit}
+.b-sources{font-size:.875rem;color:var(--muted)}
+.b-sources h4{font-size:.8125rem;text-transform:none;margin-bottom:4px}
+.b-sources ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+.b-sources li::before{content:"↗ ";color:var(--muted)}
+.sec-head{margin-bottom:22px}
+.sec-head .row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sec-head .no{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
+.sec-head h2{font-size:1.75rem;line-height:1.3;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin-top:6px;font-size:1.0625rem}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.endnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.endnav .grow{flex:1 1 220px}
+.endlist{margin-top:18px;color:var(--muted);font-size:.9375rem}
+.endlist ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+.endlist a{display:inline-block;min-height:32px;line-height:32px}
+.upd{color:var(--muted);font-size:.8125rem;margin-top:16px}
+
+body.phone{font-size:1rem}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.bar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:680px;margin:0 auto;padding:0 8px;height:52px;display:flex;align-items:center;gap:4px}
+.bar-back{width:44px;height:44px;display:grid;place-items:center;text-decoration:none;font-size:1.5rem;color:var(--text);border-radius:50%}
+.bar-title{flex:1;font-weight:800;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-toc{min-height:44px;min-width:60px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.cover{padding:28px 0 8px}
+.cover .links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.cover .kicker{color:var(--accent);font-weight:700}
+.cover h1{font-size:1.875rem;line-height:1.3;letter-spacing:-.02em;margin:6px 0 10px}
+.cover .meta{color:var(--muted)}
+.cover .intro{margin-top:14px;font-size:1.0625rem}
+.toc{margin:26px 0 8px}
+.toc h2{font-size:1.125rem;margin-bottom:10px}
+.toc ol{list-style:none;display:flex;flex-direction:column;gap:8px}
+.toc a{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);font-weight:600}
+.toc .no{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:.875rem}
+.toc a span.t{flex:1;line-height:1.4}
+section.sec{padding:40px 0 8px;scroll-margin-top:60px;border-top:1px solid var(--line);margin-top:32px}
+.sec-head .no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9375rem}
+.sec-head h2{font-size:1.5rem}
+.b-cards{grid-template-columns:1fr}
+.chips{overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.chip{scroll-snap-align:start}
+.b-numbers{grid-template-columns:1fr 1fr}
+.num b{font-size:2rem}
+.cmp{grid-template-columns:1fr}
+.cmp .barbox{height:16px;background:var(--gray);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.cmp .bar{height:100%;width:calc(var(--p)*1%)}
+.flip-grid{grid-template-columns:1fr}
+@media (min-width:480px){.flip-grid{grid-template-columns:1fr 1fr}}
+.flip{min-height:130px}
+.copy{min-height:44px;min-width:76px}
+.ph{padding:6px 6px 6px 16px}
+summary{min-height:48px}
+details.rk summary{grid-template-columns:1.6rem 1fr auto;grid-template-areas:"no nm val" "bar bar bar";padding-right:40px}
+.rk .no{grid-area:no}.rk .nm{grid-area:nm}.rk .val{grid-area:val}.rk .bw{grid-area:bar}
+.end{padding:40px 0 64px;margin-top:32px;border-top:1px solid var(--line)}
+.end h2{font-size:1.5rem;margin-bottom:6px}
+.end p{color:var(--muted)}
+.endnav .btn{flex:1 1 140px}
+dialog#sheet{margin:auto auto 0;width:100%;max-width:680px;border:0;border-radius:18px 18px 0 0;padding:0;background:var(--surface);color:var(--text);max-height:80dvh}
+dialog#sheet::backdrop{background:rgba(0,0,0,.45)}
+.sheet-in{padding:8px 16px 24px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;min-height:52px}
+.sheet-head h2{font-size:1.125rem}
+.sheet-close{min-width:44px;min-height:44px;border:0;background:none;font-size:1.5rem}
+.sheet-in ol{list-style:none;display:flex;flex-direction:column;gap:6px}
+.sheet-in a{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 10px;border-radius:var(--r);text-decoration:none;color:var(--text);font-weight:600}
+.sheet-in a:hover{background:var(--accent-soft)}
+.sheet-in .no{color:var(--accent);font-weight:800;min-width:1.6em}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.toast{bottom:20px}
+</style>
+<script>function swaiPhone(){
+var p=null;try{p=localStorage.getItem('swai.view');}catch(e){}
+if(p==='phone')return true;if(p==='pc')return false;
+try{if(navigator.userAgentData&&navigator.userAgentData.mobile===true)return true;}catch(e){}
+if(/Android|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent||''))return true;
+try{return window.matchMedia('(max-width: 767px)').matches;}catch(e){return false;}
+}
+try{if(!swaiPhone())location.replace('pc.html'+location.hash);}catch(e){}</script>
+</head>
+<body class="phone">
+<div class="bar"><div class="bar-in"><a class="bar-back" href="../../index.html" aria-label="목록">‹</a><span class="bar-title">AI 현황 · 12월 16일 (수)</span><button type="button" class="bar-toc" id="tocBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">목차</button></div></div>
+<dialog id="sheet" aria-label="목차"><div class="sheet-in"><div class="sheet-head"><h2>목차</h2><button type="button" class="sheet-close" aria-label="닫기">×</button></div><ol><li><a href="#t01"><span class="no">01</span><span>AI 회사 안에 &#x27;독립 평가자&#x27;를 두자는 7가지 원칙</span></a></li><li><a href="#t02"><span class="no">02</span><span>Claude를 러시아 전쟁 인력 모집에 쓴 조직을 막았어요</span></a></li><li><a href="#t03"><span class="no">03</span><span>Claude Code가 이벤트를 듣고 먼저 움직이게 해 보세요</span></a></li></ol></div></dialog>
+<main class="wrap">
+<header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a><a class="btn" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn" href="index.html" data-auto>자동으로 보기</a></div><div class="kicker">AI 현황 · 일간</div><h1>AI 회사에 독립 평가자를 두자는 제안, 그리고 Claude Code가 이벤트에 반응해요</h1><div class="meta">12월 16일 (수) · 다룬 날 · 12/15</div><p class="intro">어제는 Anthropic이 안전 관련 글 두 편을 냈고, Claude Code에는 MCP 이벤트 베타와 SSH 세션 정식 출시가 있었어요. 오늘은 이 세 가지를 쉬운 말로 정리했어요.</p></header>
+<nav class="toc" id="toc" aria-label="목차"><h2>목차</h2><ol><li><a href="#t01"><span class="no">01</span><span class="t">AI 회사 안에 &#x27;독립 평가자&#x27;를 두자는 7가지 원칙</span><i class="tdot" style="--tc:#B8892B" aria-hidden="true"></i></a></li><li><a href="#t02"><span class="no">02</span><span class="t">Claude를 러시아 전쟁 인력 모집에 쓴 조직을 막았어요</span><i class="tdot" style="--tc:#C2703D" aria-hidden="true"></i></a></li><li><a href="#t03"><span class="no">03</span><span class="t">Claude Code가 이벤트를 듣고 먼저 움직이게 해 보세요</span><i class="tdot" style="--tc:#2E5BFF" aria-hidden="true"></i></a></li></ol></nav>
+<section class="sec" id="t01" aria-labelledby="t01-h"><div class="sec-head"><div class="row"><span class="no">01</span><span class="tag" style="--tc:#B8892B"><i></i>정책</span></div><h2 id="t01-h">AI 회사 안에 &#x27;독립 평가자&#x27;를 두자는 7가지 원칙</h2><p>Anthropic이 법을 만들 때 참고하라고 내놓은 제안이에요</p></div><div class="blocks"><p class="b-text">12월 15일 Anthropic이 최고 성능 AI를 만드는 회사 안에 독립 검증 기관(IVO)을 두는 법을 만들 때 담았으면 하는 원칙 7가지를 공개했어요. 글에서는 &quot;공개 대중이 개발사의 말만 믿어서는 안 된다&quot;는 취지로 필요성을 설명해요.</p>
+<div class="b-steps" data-steps><h4 class="b-title">7가지 원칙</h4><div class="chips" role="tablist" aria-label="7가지 원칙"><button type="button" class="chip" role="tab" id="st1-t0" aria-controls="st1-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. 위험 범위</span></button><button type="button" class="chip" role="tab" id="st1-t1" aria-controls="st1-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 실무 점검</span></button><button type="button" class="chip" role="tab" id="st1-t2" aria-controls="st1-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. 정부의 대응</span></button><button type="button" class="chip" role="tab" id="st1-t3" aria-controls="st1-p3" aria-selected="false" tabindex="-1"><span class="n">4</span><span>4. 접근 권한</span></button><button type="button" class="chip" role="tab" id="st1-t4" aria-controls="st1-p4" aria-selected="false" tabindex="-1"><span class="n">5</span><span>5. 보고서 공개</span></button><button type="button" class="chip" role="tab" id="st1-t5" aria-controls="st1-p5" aria-selected="false" tabindex="-1"><span class="n">6</span><span>6. 독립성</span></button><button type="button" class="chip" role="tab" id="st1-t6" aria-controls="st1-p6" aria-selected="false" tabindex="-1"><span class="n">7</span><span>7. 평가자 늘리기</span></button></div><div class="step-panel" role="tabpanel" id="st1-p0" aria-labelledby="st1-t0"><h5>1. 위험 범위</h5><p>통제 상실, AI 연구 자동화, 생물무기, 공격적 사이버 작전, 모델 가중치 보안 등 정해진 큰 위험에 집중해요. 통제 상실과 AI 연구 자동화를 먼저 보고, 가장 앞선 개발사부터 시작해요.</p></div><div class="step-panel" role="tabpanel" id="st1-p1" aria-labelledby="st1-t1" hidden><h5>2. 실무 점검</h5><p>개발사가 자기 안전 정책을 지키는지, 그 정책이 위험을 얼마나 줄이는지 평가자가 독립적으로 판단해요.</p></div><div class="step-panel" role="tabpanel" id="st1-p2" aria-labelledby="st1-t2" hidden><h5>3. 정부의 대응</h5><p>평가자는 조언만 해요. 개발사가 먼저 고칠 기회를 갖고, 그래도 안 되면 정부가 벌금이나 법원 명령을 구할 수 있어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p3" aria-labelledby="st1-t3" hidden><h5>4. 접근 권한</h5><p>내부 안전 담당자에 준하는 접근(내부 모델, 충분한 컴퓨팅·시간, 기록)을 주되, 고객 데이터 등 좁은 범위는 개발사가 제외할 수 있어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p4" aria-labelledby="st1-t4" hidden><h5>5. 보고서 공개</h5><p>불리한 결과도 포함해 공개하고, 개발사는 오류 검토와 공개 답변만 할 수 있어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p5" aria-labelledby="st1-t5" hidden><h5>6. 독립성</h5><p>가능하면 개발사와 독립적으로 비용을 대고 평가자를 배정해요. 개발사가 직접 낼 땐 보수가 결과에 좌우되지 않게 해요.</p></div><div class="step-panel" role="tabpanel" id="st1-p6" aria-labelledby="st1-t6" hidden><h5>7. 평가자 늘리기</h5><p>위험별 면허, 시범 도입부터 단계적 확대, 선의의 발견에 대한 보호 등으로 평가 기관을 늘려요.</p></div></div>
+<div class="b-limits"><h4 class="b-title">글이 스스로 밝힌 한계</h4><ul><li>내장형 평가는 아직 실험적이라고 해요.</li><li>적용 기준(매출·AI 지출, 10^25 FLOP 초과 학습)은 &quot;불완전한 지표&quot;라고 인정해요.</li><li>정렬(alignment) 평가는 합의된 기준이 없어 더 주관적일 수 있어요.</li><li>이 원칙은 현재 시점의 견해라서 크게 바뀔 수 있다고 해요.</li></ul></div>
+<div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>법안이 아니라 Anthropic이 낸 원칙 제안이에요. 실제 제도로 이어진다는 뜻은 아니에요.</p></div>
+<div class="b-sources"><h4>출처</h4><ul><li><a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators" target="_blank" rel="noopener noreferrer">Anthropic 뉴스: Policy principles for embedding independent evaluators in frontier AI companies</a></li><li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener noreferrer">Anthropic 뉴스 목록</a></li></ul></div></div></section>
+<section class="sec" id="t02" aria-labelledby="t02-h"><div class="sec-head"><div class="row"><span class="no">02</span><span class="tag" style="--tc:#C2703D"><i></i>Anthropic</span></div><h2 id="t02-h">Claude를 러시아 전쟁 인력 모집에 쓴 조직을 막았어요</h2><p>Anthropic이 오용 사례와 대응을 보고서로 공개했어요</p></div><div class="blocks"><p class="b-text">Anthropic은 2026년 9월 자동 탐지로 계정 하나를 막았고, 조사 결과 최소 12개 계정으로 이뤄진 조직(GTG-23003)의 일부였다고 밝혔어요. 이 조직은 외국인을 1년짜리 러시아군 계약으로 모집했고, 최소 52명이 모스크바의 Skala Technologies LLC 소속으로 일했다고 해요.</p>
+<div class="b-numbers"><div class="num"><b>최소 12개</b><span>확인된 계정</span><small>조직 전체 중 일부</small></div><div class="num"><b>1,153건</b><span>하루 광고 $390로 얻은 잠재 지원자</span><small>2026년 8월 27일, 건당 $0.34</small></div><div class="num"><b>약 190명</b><span>9월 모집 과정에 들어온 사람</span><small>최소 61명 비자 처리, 최소 15명 러시아 도착, 1명 입대 기록</small></div></div>
+<ul class="b-list"><li>Claude는 고객 관리 시스템(CRM), 영어·프랑스어·스페인어 모집 문구, 급여 표, 보고서 같은 &#x27;사무 업무&#x27;에 쓰였어요.</li><li>Android 앱 제작에도 쓰였고, 보고서는 이 앱을 감시 도구로 설명해요.</li><li>Claude는 은행 명세서 위조, 바우처 복제 등 일부 요청은 거절했어요.</li></ul>
+<p class="b-text">Anthropic은 계정을 막고, 전담 정책·탐지·검토 절차를 만들었으며, 다른 플랫폼과 당국에 지표를 공유했다고 밝혔어요. Meta도 이 조직 네트워크를 정책 위반으로 삭제했다고 보고서는 전해요.</p>
+<div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>위 내용은 모두 Anthropic 보고서 기준이에요. 피해자 수치(입대 1명 등)는 기록된 범위만이에요.</p></div>
+<div class="b-sources"><h4>출처</h4><ul><li><a href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia" target="_blank" rel="noopener noreferrer">Anthropic 뉴스: Disrupting the use of Claude in a deceptive recruitment operation</a></li></ul></div></div></section>
+<section class="sec" id="t03" aria-labelledby="t03-h"><div class="sec-head"><div class="row"><span class="no">03</span><span class="tag" style="--tc:#2E5BFF"><i></i>활용</span></div><h2 id="t03-h">Claude Code가 이벤트를 듣고 먼저 움직이게 해 보세요</h2><p>MCP events 베타와 SSH 세션 정식 출시 정리</p></div><div class="blocks"><p class="b-text">12월 15일 Claude Code에 MCP events가 베타로 들어왔어요. 이벤트를 내보내는 MCP 서버가 있으면 Claude Code가 구독해서, 예를 들어 빌드가 끝났을 때 반응할 수 있어요. Pro, Max, Ultra 요금제에서 직접 켜야 하는 옵트인 베타예요.</p>
+<div class="b-steps" data-steps><h4 class="b-title">켜는 법 3단계</h4><div class="chips" role="tablist" aria-label="켜는 법 3단계"><button type="button" class="chip" role="tab" id="st2-t0" aria-controls="st2-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. 버전 확인</span></button><button type="button" class="chip" role="tab" id="st2-t1" aria-controls="st2-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 환경 변수</span></button><button type="button" class="chip" role="tab" id="st2-t2" aria-controls="st2-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. 로컬 터미널에서 실행</span></button></div><div class="step-panel" role="tabpanel" id="st2-p0" aria-labelledby="st2-t0"><h5>1. 버전 확인</h5><p>Claude Code v2.1.345 이상이 필요해요.</p></div><div class="step-panel" role="tabpanel" id="st2-p1" aria-labelledby="st2-t1" hidden><h5>2. 환경 변수</h5><p>CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 을 설정해요.</p></div><div class="step-panel" role="tabpanel" id="st2-p2" aria-labelledby="st2-t2" hidden><h5>3. 로컬 터미널에서 실행</h5><p>로컬 터미널에서 Claude Code를 시작해요. 이벤트를 내보내는 MCP 서버가 따로 필요해요.</p></div></div>
+<p class="b-text">같은 날 Claude Desktop의 Code 탭 SSH 세션이 정식 출시됐어요. 환경 선택기에서 &quot;Add SSH connection&quot;으로 내가 관리하는 원격 컴퓨터(Linux, macOS, Windows)를 골라 Claude Code를 돌릴 수 있고, Pro·Max·Ultra·Team·Enterprise에서 쓸 수 있어요.</p>
+<div class="b-limits"><h4 class="b-title">주의</h4><ul><li>MCP events는 베타라서 피드백에 따라 바뀔 수 있어요.</li><li>어떤 MCP 서버가 이벤트를 지원하는지, 이벤트 종류는 공지에 없어요(확인 안 됨).</li><li>SSH 세션은 원격 컴퓨터에서 내 계정 권한으로 명령을 실행하니 믿을 수 있는 컴퓨터에서만 쓰세요.</li></ul></div>
+<div class="b-prompts"><div class="prompt"><div class="ph"><h5>MCP 서버 이벤트 지원 확인</h5><button type="button" class="copy">복사</button></div><pre><code>내가 연결해 둔 MCP 서버 목록을 보고, 각각이 이벤트를 내보내는지 공식 문서(code.claude.com/docs/en/mcp#mcp-events) 기준으로 확인해 줘. 지원하는 것이 있으면 어떤 상황에 쓸 수 있을지 쉬운 말로 알려 주고, 설정을 바꾸기 전에 나에게 확인받아 줘.</code></pre></div><div class="prompt"><div class="ph"><h5>원격 컴퓨터 쓰기 전 점검</h5><button type="button" class="copy">복사</button></div><pre><code>Claude Desktop의 SSH 세션으로 원격 컴퓨터에서 Claude Code를 쓰려고 해. 그 컴퓨터에서 Claude가 내 계정 권한으로 실행할 수 있는 일과 주의할 점을 체크리스트로 정리해 줘.</code></pre></div></div>
+<div class="b-sources"><h4>출처</h4><ul><li><a href="https://claude.com/changelog/mcp-event-subscriptions-in-claude-code" target="_blank" rel="noopener noreferrer">Claude Changelog: MCP events are now in beta in Claude Code</a></li><li><a href="https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available" target="_blank" rel="noopener noreferrer">Claude Changelog: SSH sessions in Claude Desktop are now generally available</a></li></ul></div></div></section>
+<footer class="end"><h2>내일 아침 7시에 또 올라와요</h2><p>12월 16일 (수) · 읽어 주셔서 고마워요.</p><div class="endnav"><a class="btn grow" href="../2026-12-15/phone.html">← 전날 · 12월 15일 (화)</a><a class="btn grow" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn grow" href="../../index.html">목록으로</a></div><div class="upd">2026-12-16 07:00 업데이트</div></footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+/* 단계 */
+qa('[data-steps]').forEach(function(box){
+  var tabs=qa('[role=tab]',box),panels=qa('[role=tabpanel]',box);
+  function sel(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    var c=tabs[i].parentNode;
+    if(c.scrollWidth>c.clientWidth){var l=tabs[i].offsetLeft-(c.clientWidth-tabs[i].offsetWidth)/2;c.scrollTo({left:l,behavior:reduce.matches?'auto':'smooth'});}
+  }
+  tabs.forEach(function(t,k){
+    t.addEventListener('click',function(){sel(k,false);});
+    t.addEventListener('keydown',function(e){
+      var n=k,L=tabs.length;
+      if(e.key==='ArrowRight')n=(k+1)%L;else if(e.key==='ArrowLeft')n=(k-1+L)%L;
+      else if(e.key==='Home')n=0;else if(e.key==='End')n=L-1;else return;
+      e.preventDefault();e.stopPropagation();sel(n,true);
+    });
+  });
+});
+/* 뒤집기 카드 */
+qa('.flip').forEach(function(b){
+  b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.classList.toggle('is-flipped',on);
+    b.querySelector('.front').setAttribute('aria-hidden',on?'true':'false');
+    b.querySelector('.back').setAttribute('aria-hidden',on?'false':'true');
+  });
+});
+/* 복사 */
+var toast=document.getElementById('toast'),tt;
+function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},1800);}
+function fallbackCopy(t){
+  var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);
+  var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);return ok;
+}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(t).then(function(){return true;},function(){return fallbackCopy(t);});
+  }
+  return Promise.resolve(fallbackCopy(t));
+}
+qa('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.closest('.prompt').querySelector('code').textContent;
+    copyText(t).then(function(ok){
+      if(ok){say('복사했어요');b.textContent='복사됨';setTimeout(function(){b.textContent='복사';},1500);}
+      else say('복사하지 못했어요. 글을 길게 눌러 직접 복사해 주세요');
+    });
+  });
+});
+})();
+
+(function(){
+var sheet=document.getElementById('sheet'),btn=document.getElementById('tocBtn');
+if(!sheet||!btn)return;
+btn.addEventListener('click',function(){
+  if(sheet.showModal){sheet.showModal();btn.setAttribute('aria-expanded','true');}
+  else{location.hash='#toc';}
+});
+sheet.addEventListener('close',function(){btn.setAttribute('aria-expanded','false');});
+sheet.addEventListener('click',function(e){
+  if(e.target===sheet||e.target.closest('.sheet-close')||e.target.closest('a'))sheet.close();
+});
+})();
+
+(function(){
+Array.prototype.forEach.call(document.querySelectorAll('a[data-view]'),function(a){
+  a.addEventListener('click',function(){try{localStorage.setItem('swai.view',a.getAttribute('data-view'));}catch(e){}});
+});
+Array.prototype.forEach.call(document.querySelectorAll('a[data-auto]'),function(a){
+  a.addEventListener('click',function(){try{localStorage.removeItem('swai.view');}catch(e){}});
+});
+})();
+</script>
+</body>
+</html>

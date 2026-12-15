@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "daily": {
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "items": [
       {
         "name": "heygen-com/hyperframes",
@@ -24,17 +24,17 @@
         "value": "589★"
       },
       {
-        "name": "shiyu-coder/Kronos",
-        "value": "321★"
+        "name": "openai/plugins",
+        "value": "232★"
       },
       {
-        "name": "openai/plugins",
-        "value": "62★"
+        "name": "shiyu-coder/Kronos",
+        "value": "109★"
       }
     ]
   },
   "weekly": {
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "items": [
       {
         "name": "stablyai/orca",
@@ -79,7 +79,7 @@
     ]
   },
   "monthly": {
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "items": [
       {
         "name": "stablyai/orca",
