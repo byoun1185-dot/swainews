@@ -226,7 +226,8 @@ body.phone .gtab[aria-selected=true]{background:var(--accent);color:var(--on-acc
 .gh-side li b{color:var(--accent)}
 .gh-month h3{font-family:var(--disp);letter-spacing:.01em}
 </style>
-<script>function swaiPhone(){
+<script>try{if(localStorage.getItem('swai.still')==='1')document.documentElement.classList.add('still');}catch(e){}
+function swaiPhone(){
 var p=null;try{p=localStorage.getItem('swai.view');}catch(e){}
 if(p==='phone')return true;if(p==='pc')return false;
 try{if(navigator.userAgentData&&navigator.userAgentData.mobile===true)return true;}catch(e){}

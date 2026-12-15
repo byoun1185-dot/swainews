@@ -771,6 +771,102 @@ body.phone .gtab[aria-selected=true]{background:var(--accent);color:var(--on-acc
 .gh-month h3{font-family:var(--disp);letter-spacing:.01em}
 """
 
+STILL_JS = "try{if(localStorage.getItem('swai.still')==='1')document.documentElement.classList.add('still');}catch(e){}"
+
+SPOT_JS = r"""
+(function(){try{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;}catch(e){return;}
+var sel='.cardx,.rowx,.toc-card,.card,details.rk,details.dt,.toc a,.prompt,.num';
+document.addEventListener('pointermove',function(e){var t=e.target;if(!t||!t.closest)return;var el=t.closest(sel);if(!el)return;
+var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');},{passive:true});
+})();
+"""
+
+CSS_FX = r"""
+/* ===== motion layer: 오로라 배경·입자감·줌 인트로·스크롤 등장·포인터 빛·페이지 전환 ===== */
+html{background:radial-gradient(900px 600px at 0% -10%,rgba(139,124,255,.16),transparent 60%),radial-gradient(800px 600px at 110% 110%,rgba(198,255,61,.08),transparent 60%),var(--bg);background-attachment:fixed}
+body{background:transparent}
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
+ background:radial-gradient(30% 26% at 22% 28%,rgba(139,124,255,.30),transparent 70%),radial-gradient(26% 24% at 78% 68%,rgba(198,255,61,.15),transparent 70%),
+ radial-gradient(24% 26% at 62% 18%,rgba(76,182,255,.15),transparent 70%),radial-gradient(22% 20% at 30% 82%,rgba(255,92,138,.10),transparent 70%);filter:blur(30px)}
+body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:no-preference){html:not(.still) body::before{animation:aurora 28s ease-in-out infinite alternate}}
+@keyframes aurora{0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}50%{transform:translate3d(4%,-3%,0) rotate(8deg) scale(1.08)}100%{transform:translate3d(-4%,3%,0) rotate(-6deg) scale(1.02)}}
+/* 빛이 지나가는 글자 */
+.shine{background:linear-gradient(100deg,var(--accent) 0 38%,#FBFFE8 48%,var(--accent) 58% 100%);background-size:300% 100%;background-position:100% 0;
+ -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:normal;filter:drop-shadow(0 0 26px rgba(198,255,61,.35))}
+@media (prefers-reduced-motion:no-preference){html:not(.still) .shine{animation:shine 5s cubic-bezier(.6,0,.4,1) infinite}}
+@keyframes shine{0%,30%{background-position:100% 0}100%{background-position:0% 0}}
+/* 포인터를 따라가는 빛 */
+@media (hover:hover){
+ .cardx:hover,.rowx:hover,.toc-card:hover,.toc a:hover,details.rk:hover,details.dt:hover,.card:hover,.prompt:hover,.num:hover{
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(198,255,61,.11),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),var(--surface)}
+}
+/* 오늘 카드: 테두리를 도는 빛 */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.cardx.today,.cardx.today:hover{border:1px solid transparent;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012)) padding-box,linear-gradient(var(--surface),var(--surface)) padding-box,
+ conic-gradient(from var(--ang),rgba(198,255,61,.22),rgba(139,124,255,.3) 25%,#C6FF3D 40%,rgba(139,124,255,.3) 55%,rgba(198,255,61,.22)) border-box}
+@media (prefers-reduced-motion:no-preference){html:not(.still) .cardx.today{animation:spin-ang 6s linear infinite}}
+@keyframes spin-ang{to{--ang:360deg}}
+/* 첫 화면 줌 인트로 */
+.zoom{position:relative}
+.zstage{position:relative;min-height:78svh;display:grid;place-items:center;text-align:center;padding:56px 20px 32px;overflow:hidden}
+.zcopy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.zcopy h1{font-size:clamp(2.5rem,7.2vw,6.5rem);line-height:1.04;letter-spacing:-.045em;font-weight:800}
+.zcopy p{color:var(--muted);font-size:clamp(1rem,1.6vw,1.25rem);margin-top:18px}
+.zgo{margin-top:28px}
+.zring{position:absolute;left:50%;top:50%;width:min(72vmin,640px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;
+ border:1px solid rgba(198,255,61,.35);box-shadow:0 0 70px rgba(198,255,61,.14),inset 0 0 90px rgba(139,124,255,.2)}
+.zring::before{content:"";position:absolute;inset:13%;border-radius:50%;border:1px solid rgba(139,124,255,.35)}
+.zring::after{content:"";position:absolute;inset:30%;border-radius:50%;border:1px dashed rgba(255,255,255,.12)}
+.zhint{display:none}
+@media (prefers-reduced-motion:no-preference){
+ @supports ((animation-timeline:scroll()) and (animation-range:0% 100%)){
+  .zoom{height:200svh}
+  #main{position:relative;z-index:2;margin-top:-100svh}
+  .zstage{position:sticky;top:0;height:100svh;min-height:0}
+  .zcopy{animation:z-copy linear both;animation-timeline:scroll(root);animation-range:0 65svh}
+  .zring{animation:z-ring linear both;animation-timeline:scroll(root);animation-range:0 85svh}
+  .zhint{display:flex;align-items:center;gap:10px;position:absolute;left:50%;bottom:28px;translate:-50% 0;color:var(--muted);font-size:.875rem;
+   animation:z-hint linear both;animation-timeline:scroll(root);animation-range:0 15svh}
+  .zhint span{position:relative;width:22px;height:34px;border:1.5px solid var(--muted);border-radius:12px}
+  .zhint span::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--accent);translate:-50% 0;animation:wheel 1.6s ease-in-out infinite}
+ }
+}
+@keyframes z-copy{0%{scale:1;opacity:1;filter:blur(0)}35%{opacity:1}100%{scale:6;opacity:0;filter:blur(10px)}}
+@keyframes z-ring{0%{scale:1;opacity:1}100%{scale:9;opacity:0}}
+@keyframes z-hint{to{opacity:0}}
+@keyframes wheel{0%{opacity:0;translate:-50% 0}30%{opacity:1}100%{opacity:0;translate:-50% 11px}}
+.still-btn{margin-top:12px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:0 14px;font-size:.8125rem;min-height:36px}
+.still-btn:hover{color:var(--accent);border-color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.still-btn{display:none}}
+/* 스크롤하면 떠오르는 카드 */
+@media (prefers-reduced-motion:no-preference){
+ @supports ((animation-timeline:view()) and (animation-range:entry)){
+  .cardx,.rowx,.toc a,.toc-card,.card,.num,.cmp .side,details.rk,details.dt,.prompt,.flip,.b-limits,.b-note,.step-panel,.gh-side,.sec-head,h2.sh{
+   animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+ }
+}
+@keyframes rise{from{opacity:0;translate:0 32px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+/* PC 장표 넘김: 안쪽으로 빨려 들어가듯 */
+@media (prefers-reduced-motion:no-preference){body.pc .slide:not([hidden]){animation:slide-in .6s cubic-bezier(.16,1,.3,1)}}
+@keyframes slide-in{from{opacity:0;scale:1.035;filter:blur(8px)}to{opacity:1;scale:1;filter:blur(0)}}
+/* 폰 읽기 진행 막대 */
+@supports ((animation-timeline:scroll()) and (animation-range:0% 100%)){
+ body.phone div.bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--violet),var(--accent));transform-origin:0 50%;scale:0 1;
+  animation:prog linear both;animation-timeline:scroll(root)}
+}
+@keyframes prog{to{scale:1 1}}
+/* 페이지 이동: 지금 화면은 다가오며 사라지고, 새 화면은 멀리서 다가옴 */
+@media (prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root){animation:.38s cubic-bezier(.5,0,.75,0) both vt-out}
+ ::view-transition-new(root){animation:.6s cubic-bezier(.16,1,.3,1) both vt-in}
+}
+@keyframes vt-out{to{opacity:0;scale:1.12;filter:blur(10px)}}
+@keyframes vt-in{from{opacity:0;scale:.92;filter:blur(8px)}}
+"""
+
 JS_COMMON = r"""
 (function(){
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -916,6 +1012,10 @@ if(more){more.addEventListener('click',function(){
   Array.prototype.forEach.call(document.querySelectorAll('li[data-extra]'),function(li){li.hidden=false;});
   more.hidden=true;
 });}
+var still=document.getElementById('still');
+function lab(){still.textContent=document.documentElement.classList.contains('still')?'배경 움직임 켜기':'배경 움직임 끄기';}
+if(still){lab();still.addEventListener('click',function(){var on=document.documentElement.classList.toggle('still');try{localStorage.setItem('swai.still',on?'1':'0');}catch(e){}lab();});}
+try{var ph=swaiPhone();Array.prototype.forEach.call(document.querySelectorAll('a[href$="/index.html"]'),function(a){var h=a.getAttribute('href');if(/^(days|weeks|github)\//.test(h))a.setAttribute('href',h.replace(/index\.html$/,ph?'phone.html':'pc.html'));});}catch(e){}
 })();
 """
 
@@ -924,6 +1024,9 @@ if(more){more.addEventListener('click',function(){
 # 페이지 조립
 # ----------------------------------------------------------------------------
 def shell(title, body_class, css, body, js, head=""):
+    head = STILL_JS + ("\n" + head if head else "")
+    css = css + CSS_NEON + ("" if body_class == "router" else CSS_FX)
+    js = js + ("" if body_class == "router" else SPOT_JS)
     return ("<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
             "<meta name=\"color-scheme\" content=\"dark\">\n<meta name=\"theme-color\" content=\"#09090C\">\n"
@@ -936,7 +1039,7 @@ def shell(title, body_class, css, body, js, head=""):
             "<style>%s</style>\n%s</head>\n<body class=\"%s\">\n%s\n"
             "<div id=\"toast\" class=\"toast\" role=\"status\" aria-live=\"polite\"></div>\n"
             "<script>%s</script>\n</body>\n</html>\n"
-            % (esc(title), FONT_URL, DISP_FONT_URL, css + CSS_NEON, "<script>%s</script>\n" % head if head else "", body_class, body, js))
+            % (esc(title), FONT_URL, DISP_FONT_URL, css, "<script>%s</script>\n" % head if head else "", body_class, body, js))
 
 
 def week_range(wdate):
@@ -1141,11 +1244,16 @@ def build_index(site):
                          % (esc(d["label"]), badge, card_link(w, rich(d["theme"])), esc(d["covers"]), lis))
     else:
         right.append('<p class="empty">아직 올라온 주간 정리가 없어요.</p>')
-    body = ('<div class="wrap"><header class="hero"><div class="logo"><span class="lg-dot" aria-hidden="true"></span>SwAI<b>NEWS</b></div><h1>어제의 AI,<br><em>아침 7시</em>에 한 장으로</h1><p>매일 아침 어제 AI 소식, 월요일엔 주간 정리</p></header>'
-            '<div class="cols"><div class="left">%s</div><aside class="right">%s</aside></div>'
-            '<p class="foot-note">홈 화면에 추가해 두면 매일 아침 새 소식이 올라와요.</p></div>'
+    body = ('<section class="zoom" aria-labelledby="zt"><div class="zstage"><div class="zring" aria-hidden="true"></div><div class="zcopy">'
+            '<div class="logo"><span class="lg-dot" aria-hidden="true"></span>SwAI<b>NEWS</b></div>'
+            '<h1 id="zt">어제의 AI,<br><em class="shine">아침 7시</em>에 한 장으로</h1>'
+            '<p>매일 아침 어제 AI 소식, 월요일엔 주간 정리</p>'
+            '<a class="btn primary zgo" href="#main">오늘 소식 바로 보기 ↓</a></div>'
+            '<div class="zhint" aria-hidden="true"><span></span>스크롤하면 들어가요</div></div></section>'
+            '<div class="wrap" id="main"><div class="cols"><div class="left">%s</div><aside class="right">%s</aside></div>'
+            '<p class="foot-note">홈 화면에 추가해 두면 매일 아침 새 소식이 올라와요.<br><button type="button" class="still-btn" id="still">배경 움직임 끄기</button></p></div>'
             % ("\n".join(left), "\n".join(right)))
-    return shell("AI 현황", "index", CSS_BASE + CSS_INDEX, body, JS_INDEX)
+    return shell("AI 현황", "index", CSS_BASE + CSS_INDEX, body, DETECT_JS + JS_INDEX)
 
 
 # ----------------------------------------------------------------------------
