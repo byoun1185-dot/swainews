@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#09090C">
 <title>AI 현황 · 12월 14일 (월) (폰판)</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-:root{--bg:#F7F7F4;--surface:#fff;--text:#1D1F23;--muted:#5F6670;--line:#E3E3DE;--accent:#2E5BFF;--accent-soft:#E8EEFF;
---on-accent:#fff;--gray:#EFEFEB;--warn-bg:#FFF8E1;--warn-line:#D9A400;--warn-text:#4A3A00;--r:12px;
---font:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#121316;--surface:#1B1D21;--text:#ECEDEF;--muted:#A0A6AF;--line:#2A2D33;
---accent:#7C9BFF;--accent-soft:#1F2740;--on-accent:#0E1220;--gray:#24272C;--warn-bg:#2B2512;--warn-line:#C9A227;--warn-text:#F1E3B0}}
+:root{--bg:#09090C;--surface:#131318;--surface2:#1B1B22;--text:#F3F3F6;--muted:#9C9CA8;--line:rgba(255,255,255,.09);
+--accent:#C6FF3D;--accent-soft:rgba(198,255,61,.10);--on-accent:#0A0B05;--violet:#8B7CFF;--violet-soft:rgba(139,124,255,.14);
+--gray:#1E1E26;--warn-bg:rgba(255,210,61,.08);--warn-line:#FFD23D;--warn-text:#FFE89A;--r:18px;
+--glow:0 0 0 1px rgba(198,255,61,.55),0 10px 40px -10px rgba(198,255,61,.35);
+--font:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;
+--disp:"Space Grotesk","Pretendard Variable",Pretendard,system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:1rem;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
@@ -175,6 +180,107 @@ dialog#sheet::backdrop{background:rgba(0,0,0,.45)}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .toast{bottom:20px}
+
+/* ===== neon dark layer (마지막에 붙어 위 규칙을 덮어씀) ===== */
+html{background:var(--bg)}
+body{background:
+ radial-gradient(900px 600px at 0% -10%,rgba(139,124,255,.16),transparent 60%),
+ radial-gradient(800px 600px at 110% 110%,rgba(198,255,61,.08),transparent 60%),var(--bg);background-attachment:fixed;
+ font-feature-settings:"ss01","tnum" 0;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--on-accent)}
+*{scrollbar-color:#2A2A33 transparent}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{letter-spacing:-.03em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* surfaces */
+.card,.num,.cmp .side,.toc-card,details.dt,details.rk,.prompt,.cardx,.rowx,.gh-side,.step-panel,.toc a,.face.front{
+ background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),var(--surface);border-color:var(--line)}
+.card,.num,.toc-card,.cardx,.rowx,details.rk,details.dt,.toc a,.prompt{transition:border-color .2s,box-shadow .2s,transform .2s}
+.cardx:hover,.rowx:hover,.toc-card:hover,.toc a:hover,details.rk:hover,details.dt:hover{border-color:transparent;box-shadow:var(--glow);background:linear-gradient(180deg,rgba(198,255,61,.06),rgba(255,255,255,.012)),var(--surface)}
+@media (prefers-reduced-motion:no-preference){.cardx:hover,.toc-card:hover{transform:translateY(-2px)}}
+/* buttons & chips */
+.btn{background:rgba(255,255,255,.04);border-color:var(--line);font-weight:700}
+.btn:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 24px -6px rgba(198,255,61,.5)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 0 30px -8px rgba(198,255,61,.7)}
+.btn.primary:hover{color:var(--on-accent);filter:brightness(1.05);box-shadow:0 0 40px -6px rgba(198,255,61,.85)}
+.chip{background:rgba(255,255,255,.04)}
+.chip .n{background:rgba(255,255,255,.08);font-family:var(--disp)}
+.chip[aria-selected=true]{box-shadow:0 0 26px -8px rgba(198,255,61,.8)}
+.chip[aria-selected=true] .n{background:rgba(0,0,0,.18)}
+.copy{border-color:rgba(198,255,61,.5);background:var(--accent-soft);color:var(--accent)}
+.copy:hover{background:var(--accent);color:var(--on-accent);box-shadow:0 0 24px -6px rgba(198,255,61,.8)}
+/* tags: glowing dot */
+.tag{background:rgba(255,255,255,.06);color:#D6D6DE;border:1px solid var(--line);letter-spacing:.01em}
+.tag i,.tdot{box-shadow:0 0 10px var(--tc),0 0 2px var(--tc)}
+/* type */
+.kicker,.today .lab,.gh .lab{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:.8125rem!important;color:var(--accent)}
+.num b,.cl b,.rk .val,.sec-head .no,.toc-card .no,.toc .no,.sheet-in .no,.rk .no,#counter{font-family:var(--disp)}
+.num b{color:var(--accent);text-shadow:0 0 24px rgba(198,255,61,.45);font-weight:700}
+.sec-head h2,.cover h1,.slide-title,.endwrap h2,.ghead h1,.hero h1{font-weight:800;letter-spacing:-.035em}
+.sec-head .no{color:var(--accent)}
+.step-panel{border-left:3px solid var(--accent)}
+.b-list li::before{box-shadow:0 0 8px var(--accent)}
+/* flip / compare / rank */
+.back{background:linear-gradient(135deg,var(--violet-soft),rgba(198,255,61,.07)),var(--surface);border-color:var(--violet)}
+.cmp .bar{background:#3A3A46}
+.cmp .after .bar,.rk .bar{background:linear-gradient(90deg,var(--violet),var(--accent));box-shadow:0 0 14px rgba(198,255,61,.35)}
+.rk .bw,.cmp .barbox{background:rgba(255,255,255,.06)}
+.b-limits{background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.ni{color:#141005}
+.prompt pre{background:rgba(0,0,0,.35);font-family:var(--font)}
+.ph{border-bottom-color:var(--line)}
+.toast{background:var(--accent);color:var(--on-accent);box-shadow:0 0 40px -6px rgba(198,255,61,.7)}
+.badge{box-shadow:0 0 18px -4px rgba(198,255,61,.8);font-family:var(--disp);letter-spacing:.04em}
+/* PC deck */
+body.pc .top,body.pc .foot{background:rgba(9,9,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+body.pc .top .brand{font-family:var(--disp);letter-spacing:.02em}
+body.pc .top a{background:rgba(255,255,255,.04);color:var(--text)}
+body.pc .top a:hover{border-color:var(--accent);color:var(--accent)}
+body.pc .cover h1{font-size:4rem;line-height:1.12;max-width:16ch;background:linear-gradient(180deg,#fff 30%,#C9C9D6);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.pc .cover .intro{color:#C9C9D3}
+.toc-card .no{font-size:1.5rem}
+.dot::before{background:#2E2E38}
+.dot[aria-current=true]::before{background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.side-btn{background:rgba(255,255,255,.05);backdrop-filter:blur(10px);border-color:var(--line);color:var(--text);box-shadow:none}
+.side-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);box-shadow:0 0 24px -6px rgba(198,255,61,.6)}
+/* phone */
+body.phone div.bar{background:rgba(9,9,12,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+body.phone .bar-title{font-family:var(--disp);letter-spacing:.02em}
+body.phone .bar-toc{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+body.phone .cover h1{font-size:2.125rem;line-height:1.22}
+body.phone .sec-head .no{background:var(--accent);color:var(--on-accent);box-shadow:0 0 18px -2px rgba(198,255,61,.6)}
+body.phone .toc .no{background:var(--accent-soft);color:var(--accent)}
+section.sec,.end{border-top-color:var(--line)}
+dialog#sheet{background:#121217;border-top:1px solid var(--line)}
+dialog#sheet::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.sheet-in a:hover{background:var(--accent-soft)}
+/* index */
+.hero{padding:48px 0 28px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;font-size:1rem;letter-spacing:.06em;padding:6px 14px 6px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);margin-bottom:18px}
+.logo b{color:var(--accent);font-weight:700}
+.lg-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+@media (prefers-reduced-motion:no-preference){.lg-dot{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:3.25rem;line-height:1.12}
+.hero h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 30px rgba(198,255,61,.35)}
+.hero p{margin-top:12px}
+@media (max-width:640px){.hero{padding:28px 0 12px}.hero h1{font-size:2.25rem}}
+h2.sh{font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-size:.8125rem;color:var(--muted)}
+.today{border-color:rgba(198,255,61,.35);box-shadow:0 0 0 1px rgba(198,255,61,.12),0 20px 60px -30px rgba(198,255,61,.4)}
+.today .stretch{font-size:1.625rem}
+.small-links a{background:rgba(255,255,255,.04);color:var(--text)}
+.small-links a:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.rowx .d{font-family:var(--disp);letter-spacing:.01em}
+.empty{border-color:var(--line)}
+/* GitHub page */
+.gtabs{border-color:var(--line)}
+body.phone .gtabs{background:rgba(19,19,24,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.gtab[aria-selected=true]{color:var(--accent)}
+body.phone .gtab[aria-selected=true]{background:var(--accent);color:var(--on-accent);box-shadow:0 0 22px -6px rgba(198,255,61,.8)}
+.gtop .gback,.gtop .sw a{background:rgba(255,255,255,.04);color:var(--text)}
+.gtop .gback:hover,.gtop .sw a:hover{border-color:var(--accent);color:var(--accent)}
+.gh-side li b{color:var(--accent)}
+.gh-month h3{font-family:var(--disp);letter-spacing:.01em}
 </style>
 <script>function swaiPhone(){
 var p=null;try{p=localStorage.getItem('swai.view');}catch(e){}
@@ -190,18 +296,18 @@ try{if(!swaiPhone())location.replace('pc.html'+location.hash);}catch(e){}</scrip
 <dialog id="sheet" aria-label="목차"><div class="sheet-in"><div class="sheet-head"><h2>목차</h2><button type="button" class="sheet-close" aria-label="닫기">×</button></div><ol><li><a href="#t01"><span class="no">01</span><span>GPT-6.3 Astra가 마이크로필름 스캐너를 배워서 돌렸어요</span></a></li><li><a href="#t02"><span class="no">02</span><span>Dario Amodei, 60 Minutes에서 &quot;AI는 예측하기 어려운 기술&quot;</span></a></li><li><a href="#t03"><span class="no">03</span><span>자주 시키는 일은 Claude Code 스킬로 남겨 두세요</span></a></li></ol></div></dialog>
 <main class="wrap">
 <header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a><a class="btn" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn" href="index.html" data-auto>자동으로 보기</a></div><div class="kicker">AI 현황 · 일간</div><h1>20분 만에 스캐너를 배운 AI, 반복 작업은 스킬로</h1><div class="meta">12월 14일 (월) · 다룬 날 · 12/13</div><p class="intro">일요일이라 조용한 하루였어요. 한 역사학자가 GPT-6.3 Astra에게 마이크로필름 스캐너를 맡긴 실험 후기가 나왔고, Anthropic의 Dario Amodei CEO는 60 Minutes 인터뷰에서 AI 안전을 이야기했어요. 오늘은 반복하는 일을 Claude Code 스킬로 남기는 방법을 함께 정리했어요.</p></header>
-<nav class="toc" id="toc" aria-label="목차"><h2>목차</h2><ol><li><a href="#t01"><span class="no">01</span><span class="t">GPT-6.3 Astra가 마이크로필름 스캐너를 배워서 돌렸어요</span><i class="tdot" style="--tc:#2F9E7A" aria-hidden="true"></i></a></li><li><a href="#t02"><span class="no">02</span><span class="t">Dario Amodei, 60 Minutes에서 &quot;AI는 예측하기 어려운 기술&quot;</span><i class="tdot" style="--tc:#C2703D" aria-hidden="true"></i></a></li><li><a href="#t03"><span class="no">03</span><span class="t">자주 시키는 일은 Claude Code 스킬로 남겨 두세요</span><i class="tdot" style="--tc:#2E5BFF" aria-hidden="true"></i></a></li></ol></nav>
-<section class="sec" id="t01" aria-labelledby="t01-h"><div class="sec-head"><div class="row"><span class="no">01</span><span class="tag" style="--tc:#2F9E7A"><i></i>OpenAI</span></div><h2 id="t01-h">GPT-6.3 Astra가 마이크로필름 스캐너를 배워서 돌렸어요</h2><p>역사학자 한 명의 실험 후기예요. 결과는 본인 보고 기준이에요</p></div><div class="blocks"><p class="b-text">역사학자 Mark Humphries가 OpenAI의 GPT-6.3 Astra로 ScanPro 3000 로봇 마이크로필름 스캐너를 다뤄 봤어요. 후기는 그의 Substack 글을 인용한 The Decoder 기사(12월 13일) 기준이에요. Astra는 Computer Use로 스캐너 소프트웨어를 쓰는 법을 약 20분 만에 익혔어요.</p>
+<nav class="toc" id="toc" aria-label="목차"><h2>목차</h2><ol><li><a href="#t01"><span class="no">01</span><span class="t">GPT-6.3 Astra가 마이크로필름 스캐너를 배워서 돌렸어요</span><i class="tdot" style="--tc:#3DFFB4" aria-hidden="true"></i></a></li><li><a href="#t02"><span class="no">02</span><span class="t">Dario Amodei, 60 Minutes에서 &quot;AI는 예측하기 어려운 기술&quot;</span><i class="tdot" style="--tc:#FF8A4C" aria-hidden="true"></i></a></li><li><a href="#t03"><span class="no">03</span><span class="t">자주 시키는 일은 Claude Code 스킬로 남겨 두세요</span><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></a></li></ol></nav>
+<section class="sec" id="t01" aria-labelledby="t01-h"><div class="sec-head"><div class="row"><span class="no">01</span><span class="tag" style="--tc:#3DFFB4"><i></i>OpenAI</span></div><h2 id="t01-h">GPT-6.3 Astra가 마이크로필름 스캐너를 배워서 돌렸어요</h2><p>역사학자 한 명의 실험 후기예요. 결과는 본인 보고 기준이에요</p></div><div class="blocks"><p class="b-text">역사학자 Mark Humphries가 OpenAI의 GPT-6.3 Astra로 ScanPro 3000 로봇 마이크로필름 스캐너를 다뤄 봤어요. 후기는 그의 Substack 글을 인용한 The Decoder 기사(12월 13일) 기준이에요. Astra는 Computer Use로 스캐너 소프트웨어를 쓰는 법을 약 20분 만에 익혔어요.</p>
 <div class="b-steps" data-steps><h4 class="b-title">Astra가 한 일</h4><div class="chips" role="tablist" aria-label="Astra가 한 일"><button type="button" class="chip" role="tab" id="st1-t0" aria-controls="st1-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. 조작 익히기</span></button><button type="button" class="chip" role="tab" id="st1-t1" aria-controls="st1-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 스크립트와 스킬 만들기</span></button><button type="button" class="chip" role="tab" id="st1-t2" aria-controls="st1-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. 스캔과 정리</span></button><button type="button" class="chip" role="tab" id="st1-t3" aria-controls="st1-p3" aria-selected="false" tabindex="-1"><span class="n">4</span><span>4. 사람에게 부탁</span></button></div><div class="step-panel" role="tabpanel" id="st1-p0" aria-labelledby="st1-t0"><h5>1. 조작 익히기</h5><p>스캐너 소프트웨어로 필름을 앞뒤로 감고, 초점·확대·밝기·대비를 조절했어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p1" aria-labelledby="st1-t1" hidden><h5>2. 스크립트와 스킬 만들기</h5><p>조작을 효율적으로 하려고 스스로 스크립트를 썼고, 다음 실행에서 배우는 단계를 건너뛰도록 재사용 가능한 &quot;skill&quot;도 만들었어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p2" aria-labelledby="st1-t2" hidden><h5>3. 스캔과 정리</h5><p>어려운 릴은 페이지당 약 3.7초로 스캔했고, 보통 릴 하나는 2시간 안에 끝났어요. 파일 이름을 의미 있게 붙여 내용에 맞는 폴더로 나눴어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p3" aria-labelledby="st1-t3" hidden><h5>4. 사람에게 부탁</h5><p>릴이 끝나면 필름을 안전하게 되감을 수 있도록 필름 캐리어를 뒤로 빼 달라고 Humphries에게 요청했어요.</p></div></div>
 <div class="b-numbers"><div class="num"><b>약 20분</b><span>스캐너 조작을 익힌 시간</span><small>Computer Use 사용</small></div><div class="num"><b>약 3.7초</b><span>어려운 릴의 페이지당 스캔 시간</span><small>보통 릴 하나 2시간 안</small></div><div class="num"><b>약 500만 토큰</b><span>릴 하나</span><small>Codex 기록 기준, 약 50센트(OpenAI 보조금이 들어간 구독 요금 기준)</small></div></div>
 <div class="b-limits"><h4 class="b-title">단서</h4><ul><li>한 역사학자의 한 번 실험이고 본인 설명이에요. Humphries는 모든 이미지의 초점과 조정이 맞고 오류가 없었다고 했어요.</li><li>비용은 보조금이 들어간 구독 요금 기준이에요. 월 100달러 요금제로 한 달에 약 200릴(약 20만 장)을 처리할 수 있다는 것은 그의 추정이에요.</li><li>기사는 Computer Use를 범용 인터페이스로 쓰면 개인정보·사이버 보안 우려가 새로 생긴다고 짚었어요.</li><li>Humphries는 과거를 해석하는 일에서는 사람 역사학자가 계속 중심이라고 강조했어요.</li></ul></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/" target="_blank" rel="noopener noreferrer">The Decoder: GPT-6.3 Astra learned to run a robotic microfilm scanner in 20 minutes</a></li></ul></div></div></section>
-<section class="sec" id="t02" aria-labelledby="t02-h"><div class="sec-head"><div class="row"><span class="no">02</span><span class="tag" style="--tc:#C2703D"><i></i>Anthropic</span></div><h2 id="t02-h">Dario Amodei, 60 Minutes에서 &quot;AI는 예측하기 어려운 기술&quot;</h2><p>방송 전 공개된 CNBC 미리보기 기사 기준이에요</p></div><div class="blocks"><p class="b-text">CNBC가 12월 13일(미국 동부 시간) 일요일 밤 방송될 CBS 60 Minutes 인터뷰 미리보기를 실었어요. Anthropic의 Dario Amodei CEO가 나온 녹화 인터뷰예요. 아래는 기사에 나온 내용이고, 방송 전체는 아니에요.</p>
+<section class="sec" id="t02" aria-labelledby="t02-h"><div class="sec-head"><div class="row"><span class="no">02</span><span class="tag" style="--tc:#FF8A4C"><i></i>Anthropic</span></div><h2 id="t02-h">Dario Amodei, 60 Minutes에서 &quot;AI는 예측하기 어려운 기술&quot;</h2><p>방송 전 공개된 CNBC 미리보기 기사 기준이에요</p></div><div class="blocks"><p class="b-text">CNBC가 12월 13일(미국 동부 시간) 일요일 밤 방송될 CBS 60 Minutes 인터뷰 미리보기를 실었어요. Anthropic의 Dario Amodei CEO가 나온 녹화 인터뷰예요. 아래는 기사에 나온 내용이고, 방송 전체는 아니에요.</p>
 <ul class="b-list"><li>일부 칩·소프트웨어 경영진이 AI 시스템이 얼마나 예측하기 어려운지 과소평가한다고 했어요.</li><li>AI를 &quot;더 복잡하고 예측하기 어려운 기술&quot;이라고 하며 기존 기술과 종류가 다르다고 했어요.</li><li>Nvidia의 Jensen Huang, Meta의 Mark Zuckerberg를 포함한 기술 지도자들에게 안전에 대한 깊은 관심과 올바른 방식으로 하겠다는 의지가 필요하다고 했어요.</li><li>Trump 대통령이 AI 안전 우려를 충분히 이해하느냐는 질문에는, 대통령이 &quot;superintelligence는 정말 대단할 것&quot;이라고 한 것이 맞지만 &quot;조금 너무 대단하다&quot;고 답했어요.</li></ul>
 <div class="b-details"><h4 class="b-title">기사에 함께 나온 배경</h4><details class="dt"><summary>암호 해독 제한</summary><div class="dt-body"><p>Anthropic은 최근 Claude가 &quot;실제 환경에 쓰이는 널리 쓰이는 암호를 깨는 데&quot; 쓰이지 못하게 사이버 안전장치를 넓혔다고 기사가 전했어요.</p></div></details><details class="dt"><summary>11월 30일 에세이</summary><div class="dt-body"><p>Amodei는 앞으로의 AI 입법을 위한 다섯 가지 원칙을 에세이로 냈어요. 상업 출시되는 모든 모델의 위험 평가, 안전 관행과 위험 통제가 설명대로 작동하는지 확인할 외부 평가자 등이 들어 있어요.</p></div></details></div>
 <div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>이 섹션은 방송 전 미리보기 기사만 근거로 해요. 방송에서 실제로 어떻게 나왔는지는 확인 안 됨.</p></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://www.cnbc.com/2026/12/13/anthropic-dario-amodei-ai-safety.html" target="_blank" rel="noopener noreferrer">CNBC: Anthropic CEO Dario Amodei on AI safety (60 Minutes 미리보기, 12/13)</a></li></ul></div></div></section>
-<section class="sec" id="t03" aria-labelledby="t03-h"><div class="sec-head"><div class="row"><span class="no">03</span><span class="tag" style="--tc:#2E5BFF"><i></i>활용</span></div><h2 id="t03-h">자주 시키는 일은 Claude Code 스킬로 남겨 두세요</h2><p>같은 설명을 매번 붙여 넣지 않아도 /이름 한 번이면 돼요</p></div><div class="blocks"><p class="b-text">위 실험에서 Astra는 배운 조작을 재사용 가능한 skill로 남겨 다음에는 배우는 단계를 건너뛰었어요. Claude Code에도 비슷한 도구가 있어요. 스킬은 `SKILL.md` 파일에 적어 둔 지침으로, 관련 있을 때 Claude가 쓰거나 `/스킬이름`으로 직접 불러요. 공식 문서는 같은 지침이나 여러 단계 절차를 대화에 계속 붙여 넣고 있다면 스킬로 만들 때라고 안내해요.</p>
+<section class="sec" id="t03" aria-labelledby="t03-h"><div class="sec-head"><div class="row"><span class="no">03</span><span class="tag" style="--tc:#C6FF3D"><i></i>활용</span></div><h2 id="t03-h">자주 시키는 일은 Claude Code 스킬로 남겨 두세요</h2><p>같은 설명을 매번 붙여 넣지 않아도 /이름 한 번이면 돼요</p></div><div class="blocks"><p class="b-text">위 실험에서 Astra는 배운 조작을 재사용 가능한 skill로 남겨 다음에는 배우는 단계를 건너뛰었어요. Claude Code에도 비슷한 도구가 있어요. 스킬은 `SKILL.md` 파일에 적어 둔 지침으로, 관련 있을 때 Claude가 쓰거나 `/스킬이름`으로 직접 불러요. 공식 문서는 같은 지침이나 여러 단계 절차를 대화에 계속 붙여 넣고 있다면 스킬로 만들 때라고 안내해요.</p>
 <div class="b-steps" data-steps><h4 class="b-title">만드는 순서</h4><div class="chips" role="tablist" aria-label="만드는 순서"><button type="button" class="chip" role="tab" id="st2-t0" aria-controls="st2-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. 반복하는 일 고르기</span></button><button type="button" class="chip" role="tab" id="st2-t1" aria-controls="st2-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 파일 만들기</span></button><button type="button" class="chip" role="tab" id="st2-t2" aria-controls="st2-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. 설명(description) 쓰기</span></button><button type="button" class="chip" role="tab" id="st2-t3" aria-controls="st2-p3" aria-selected="false" tabindex="-1"><span class="n">4</span><span>4. 불러 쓰기</span></button></div><div class="step-panel" role="tabpanel" id="st2-p0" aria-labelledby="st2-t0"><h5>1. 반복하는 일 고르기</h5><p>매번 같은 순서로 설명하는 일 하나를 골라요. 예: 회의 메모를 정해진 양식으로 정리하기.</p></div><div class="step-panel" role="tabpanel" id="st2-p1" aria-labelledby="st2-t1" hidden><h5>2. 파일 만들기</h5><p>내 모든 프로젝트에 쓰려면 ~/.claude/skills/&lt;이름&gt;/SKILL.md, 한 저장소에만 쓰려면 .claude/skills/&lt;이름&gt;/SKILL.md에 둬요. 저장소 쪽은 커밋하면 팀과 공유돼요.</p></div><div class="step-panel" role="tabpanel" id="st2-p2" aria-labelledby="st2-t2" hidden><h5>3. 설명(description) 쓰기</h5><p>파일 맨 위 --- 사이에 description을 적어요. Claude가 이 설명을 보고 언제 쓸지 정해요. 없으면 본문 첫 줄을 써요.</p></div><div class="step-panel" role="tabpanel" id="st2-p3" aria-labelledby="st2-t3" hidden><h5>4. 불러 쓰기</h5><p>메시지 맨 앞에 /스킬이름을 쓰면 직접 실행돼요. 새 스킬이 안 보이면 /reload-skills를 실행해요.</p></div></div>
 <div class="b-limits"><h4 class="b-title">알아 둘 점(공식 문서 기준)</h4><ul><li>커밋·배포처럼 부작용이 있는 일은 disable-model-invocation: true를 넣어 Claude가 혼자 실행하지 못하게 하세요.</li><li>SKILL.md는 500줄 이내로 두고, 참고 자료는 따로 파일로 빼는 것을 권해요. 한 번 불러오면 내용이 이후 대화에도 남아요.</li><li>~/.claude/skills/의 스킬은 Cowork나 클라우드 세션에서는 claude.ai 계정에서 켜거나 저장소에 커밋해야 써요.</li><li>저장소에서 받은 스킬은 실행 전에 내용을 확인하세요.</li></ul></div>
 <div class="b-prompts"><div class="prompt"><div class="ph"><h5>스킬 초안 만들기</h5><button type="button" class="copy">복사</button></div><pre><code>내가 자주 시키는 일을 Claude Code 스킬로 만들고 싶어. 먼저 나에게 (1) 어떤 일인지 (2) 보통 어떤 순서로 하는지 (3) 결과를 어떤 모양으로 받고 싶은지 물어봐 줘. 답을 들은 뒤 ~/.claude/skills/ 아래에 SKILL.md 초안을 만들고, description에는 언제 쓰는지가 드러나게 적어 줘. 파일을 쓰기 전에 내용을 먼저 보여 주고 확인받아 줘.</code></pre></div><div class="prompt"><div class="ph"><h5>지금 대화를 스킬로</h5><button type="button" class="copy">복사</button></div><pre><code>방금 우리가 한 작업 순서를 다음에도 쓸 수 있게 스킬로 정리해 줘. 이번에만 해당하는 값(파일 이름, 날짜 등)은 빼고 일반화한 SKILL.md 초안을 보여 줘. 저장 위치는 내가 정할 수 있게 개인용과 프로젝트용 중 어디가 나은지도 알려 줘.</code></pre></div><div class="prompt"><div class="ph"><h5>위험한 스킬 점검</h5><button type="button" class="copy">복사</button></div><pre><code>.claude/skills/ 폴더의 스킬들을 읽고, 파일 삭제·커밋·배포처럼 부작용이 있는 지시가 들어 있는 것을 찾아 줘. 그런 스킬에는 disable-model-invocation: true를 넣는 게 좋을지 하나씩 이유와 함께 알려 주되, 파일은 바꾸지 마.</code></pre></div></div>

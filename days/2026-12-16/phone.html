@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#09090C">
 <title>AI 현황 · 12월 16일 (수) (폰판)</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-:root{--bg:#F7F7F4;--surface:#fff;--text:#1D1F23;--muted:#5F6670;--line:#E3E3DE;--accent:#2E5BFF;--accent-soft:#E8EEFF;
---on-accent:#fff;--gray:#EFEFEB;--warn-bg:#FFF8E1;--warn-line:#D9A400;--warn-text:#4A3A00;--r:12px;
---font:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#121316;--surface:#1B1D21;--text:#ECEDEF;--muted:#A0A6AF;--line:#2A2D33;
---accent:#7C9BFF;--accent-soft:#1F2740;--on-accent:#0E1220;--gray:#24272C;--warn-bg:#2B2512;--warn-line:#C9A227;--warn-text:#F1E3B0}}
+:root{--bg:#09090C;--surface:#131318;--surface2:#1B1B22;--text:#F3F3F6;--muted:#9C9CA8;--line:rgba(255,255,255,.09);
+--accent:#C6FF3D;--accent-soft:rgba(198,255,61,.10);--on-accent:#0A0B05;--violet:#8B7CFF;--violet-soft:rgba(139,124,255,.14);
+--gray:#1E1E26;--warn-bg:rgba(255,210,61,.08);--warn-line:#FFD23D;--warn-text:#FFE89A;--r:18px;
+--glow:0 0 0 1px rgba(198,255,61,.55),0 10px 40px -10px rgba(198,255,61,.35);
+--font:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;
+--disp:"Space Grotesk","Pretendard Variable",Pretendard,system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:1rem;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
@@ -175,6 +180,107 @@ dialog#sheet::backdrop{background:rgba(0,0,0,.45)}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .toast{bottom:20px}
+
+/* ===== neon dark layer (마지막에 붙어 위 규칙을 덮어씀) ===== */
+html{background:var(--bg)}
+body{background:
+ radial-gradient(900px 600px at 0% -10%,rgba(139,124,255,.16),transparent 60%),
+ radial-gradient(800px 600px at 110% 110%,rgba(198,255,61,.08),transparent 60%),var(--bg);background-attachment:fixed;
+ font-feature-settings:"ss01","tnum" 0;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--on-accent)}
+*{scrollbar-color:#2A2A33 transparent}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{letter-spacing:-.03em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* surfaces */
+.card,.num,.cmp .side,.toc-card,details.dt,details.rk,.prompt,.cardx,.rowx,.gh-side,.step-panel,.toc a,.face.front{
+ background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),var(--surface);border-color:var(--line)}
+.card,.num,.toc-card,.cardx,.rowx,details.rk,details.dt,.toc a,.prompt{transition:border-color .2s,box-shadow .2s,transform .2s}
+.cardx:hover,.rowx:hover,.toc-card:hover,.toc a:hover,details.rk:hover,details.dt:hover{border-color:transparent;box-shadow:var(--glow);background:linear-gradient(180deg,rgba(198,255,61,.06),rgba(255,255,255,.012)),var(--surface)}
+@media (prefers-reduced-motion:no-preference){.cardx:hover,.toc-card:hover{transform:translateY(-2px)}}
+/* buttons & chips */
+.btn{background:rgba(255,255,255,.04);border-color:var(--line);font-weight:700}
+.btn:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 24px -6px rgba(198,255,61,.5)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 0 30px -8px rgba(198,255,61,.7)}
+.btn.primary:hover{color:var(--on-accent);filter:brightness(1.05);box-shadow:0 0 40px -6px rgba(198,255,61,.85)}
+.chip{background:rgba(255,255,255,.04)}
+.chip .n{background:rgba(255,255,255,.08);font-family:var(--disp)}
+.chip[aria-selected=true]{box-shadow:0 0 26px -8px rgba(198,255,61,.8)}
+.chip[aria-selected=true] .n{background:rgba(0,0,0,.18)}
+.copy{border-color:rgba(198,255,61,.5);background:var(--accent-soft);color:var(--accent)}
+.copy:hover{background:var(--accent);color:var(--on-accent);box-shadow:0 0 24px -6px rgba(198,255,61,.8)}
+/* tags: glowing dot */
+.tag{background:rgba(255,255,255,.06);color:#D6D6DE;border:1px solid var(--line);letter-spacing:.01em}
+.tag i,.tdot{box-shadow:0 0 10px var(--tc),0 0 2px var(--tc)}
+/* type */
+.kicker,.today .lab,.gh .lab{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:.8125rem!important;color:var(--accent)}
+.num b,.cl b,.rk .val,.sec-head .no,.toc-card .no,.toc .no,.sheet-in .no,.rk .no,#counter{font-family:var(--disp)}
+.num b{color:var(--accent);text-shadow:0 0 24px rgba(198,255,61,.45);font-weight:700}
+.sec-head h2,.cover h1,.slide-title,.endwrap h2,.ghead h1,.hero h1{font-weight:800;letter-spacing:-.035em}
+.sec-head .no{color:var(--accent)}
+.step-panel{border-left:3px solid var(--accent)}
+.b-list li::before{box-shadow:0 0 8px var(--accent)}
+/* flip / compare / rank */
+.back{background:linear-gradient(135deg,var(--violet-soft),rgba(198,255,61,.07)),var(--surface);border-color:var(--violet)}
+.cmp .bar{background:#3A3A46}
+.cmp .after .bar,.rk .bar{background:linear-gradient(90deg,var(--violet),var(--accent));box-shadow:0 0 14px rgba(198,255,61,.35)}
+.rk .bw,.cmp .barbox{background:rgba(255,255,255,.06)}
+.b-limits{background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.ni{color:#141005}
+.prompt pre{background:rgba(0,0,0,.35);font-family:var(--font)}
+.ph{border-bottom-color:var(--line)}
+.toast{background:var(--accent);color:var(--on-accent);box-shadow:0 0 40px -6px rgba(198,255,61,.7)}
+.badge{box-shadow:0 0 18px -4px rgba(198,255,61,.8);font-family:var(--disp);letter-spacing:.04em}
+/* PC deck */
+body.pc .top,body.pc .foot{background:rgba(9,9,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+body.pc .top .brand{font-family:var(--disp);letter-spacing:.02em}
+body.pc .top a{background:rgba(255,255,255,.04);color:var(--text)}
+body.pc .top a:hover{border-color:var(--accent);color:var(--accent)}
+body.pc .cover h1{font-size:4rem;line-height:1.12;max-width:16ch;background:linear-gradient(180deg,#fff 30%,#C9C9D6);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.pc .cover .intro{color:#C9C9D3}
+.toc-card .no{font-size:1.5rem}
+.dot::before{background:#2E2E38}
+.dot[aria-current=true]::before{background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.side-btn{background:rgba(255,255,255,.05);backdrop-filter:blur(10px);border-color:var(--line);color:var(--text);box-shadow:none}
+.side-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);box-shadow:0 0 24px -6px rgba(198,255,61,.6)}
+/* phone */
+body.phone div.bar{background:rgba(9,9,12,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+body.phone .bar-title{font-family:var(--disp);letter-spacing:.02em}
+body.phone .bar-toc{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+body.phone .cover h1{font-size:2.125rem;line-height:1.22}
+body.phone .sec-head .no{background:var(--accent);color:var(--on-accent);box-shadow:0 0 18px -2px rgba(198,255,61,.6)}
+body.phone .toc .no{background:var(--accent-soft);color:var(--accent)}
+section.sec,.end{border-top-color:var(--line)}
+dialog#sheet{background:#121217;border-top:1px solid var(--line)}
+dialog#sheet::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.sheet-in a:hover{background:var(--accent-soft)}
+/* index */
+.hero{padding:48px 0 28px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;font-size:1rem;letter-spacing:.06em;padding:6px 14px 6px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);margin-bottom:18px}
+.logo b{color:var(--accent);font-weight:700}
+.lg-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+@media (prefers-reduced-motion:no-preference){.lg-dot{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:3.25rem;line-height:1.12}
+.hero h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 30px rgba(198,255,61,.35)}
+.hero p{margin-top:12px}
+@media (max-width:640px){.hero{padding:28px 0 12px}.hero h1{font-size:2.25rem}}
+h2.sh{font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-size:.8125rem;color:var(--muted)}
+.today{border-color:rgba(198,255,61,.35);box-shadow:0 0 0 1px rgba(198,255,61,.12),0 20px 60px -30px rgba(198,255,61,.4)}
+.today .stretch{font-size:1.625rem}
+.small-links a{background:rgba(255,255,255,.04);color:var(--text)}
+.small-links a:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.rowx .d{font-family:var(--disp);letter-spacing:.01em}
+.empty{border-color:var(--line)}
+/* GitHub page */
+.gtabs{border-color:var(--line)}
+body.phone .gtabs{background:rgba(19,19,24,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.gtab[aria-selected=true]{color:var(--accent)}
+body.phone .gtab[aria-selected=true]{background:var(--accent);color:var(--on-accent);box-shadow:0 0 22px -6px rgba(198,255,61,.8)}
+.gtop .gback,.gtop .sw a{background:rgba(255,255,255,.04);color:var(--text)}
+.gtop .gback:hover,.gtop .sw a:hover{border-color:var(--accent);color:var(--accent)}
+.gh-side li b{color:var(--accent)}
+.gh-month h3{font-family:var(--disp);letter-spacing:.01em}
 </style>
 <script>function swaiPhone(){
 var p=null;try{p=localStorage.getItem('swai.view');}catch(e){}
@@ -190,19 +296,19 @@ try{if(!swaiPhone())location.replace('pc.html'+location.hash);}catch(e){}</scrip
 <dialog id="sheet" aria-label="목차"><div class="sheet-in"><div class="sheet-head"><h2>목차</h2><button type="button" class="sheet-close" aria-label="닫기">×</button></div><ol><li><a href="#t01"><span class="no">01</span><span>AI 회사 안에 &#x27;독립 평가자&#x27;를 두자는 7가지 원칙</span></a></li><li><a href="#t02"><span class="no">02</span><span>Claude를 러시아 전쟁 인력 모집에 쓴 조직을 막았어요</span></a></li><li><a href="#t03"><span class="no">03</span><span>Claude Code가 이벤트를 듣고 먼저 움직이게 해 보세요</span></a></li></ol></div></dialog>
 <main class="wrap">
 <header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a><a class="btn" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn" href="index.html" data-auto>자동으로 보기</a></div><div class="kicker">AI 현황 · 일간</div><h1>AI 회사에 독립 평가자를 두자는 제안, 그리고 Claude Code가 이벤트에 반응해요</h1><div class="meta">12월 16일 (수) · 다룬 날 · 12/15</div><p class="intro">어제는 Anthropic이 안전 관련 글 두 편을 냈고, Claude Code에는 MCP 이벤트 베타와 SSH 세션 정식 출시가 있었어요. 오늘은 이 세 가지를 쉬운 말로 정리했어요.</p></header>
-<nav class="toc" id="toc" aria-label="목차"><h2>목차</h2><ol><li><a href="#t01"><span class="no">01</span><span class="t">AI 회사 안에 &#x27;독립 평가자&#x27;를 두자는 7가지 원칙</span><i class="tdot" style="--tc:#B8892B" aria-hidden="true"></i></a></li><li><a href="#t02"><span class="no">02</span><span class="t">Claude를 러시아 전쟁 인력 모집에 쓴 조직을 막았어요</span><i class="tdot" style="--tc:#C2703D" aria-hidden="true"></i></a></li><li><a href="#t03"><span class="no">03</span><span class="t">Claude Code가 이벤트를 듣고 먼저 움직이게 해 보세요</span><i class="tdot" style="--tc:#2E5BFF" aria-hidden="true"></i></a></li></ol></nav>
-<section class="sec" id="t01" aria-labelledby="t01-h"><div class="sec-head"><div class="row"><span class="no">01</span><span class="tag" style="--tc:#B8892B"><i></i>정책</span></div><h2 id="t01-h">AI 회사 안에 &#x27;독립 평가자&#x27;를 두자는 7가지 원칙</h2><p>Anthropic이 법을 만들 때 참고하라고 내놓은 제안이에요</p></div><div class="blocks"><p class="b-text">12월 15일 Anthropic이 최고 성능 AI를 만드는 회사 안에 독립 검증 기관(IVO)을 두는 법을 만들 때 담았으면 하는 원칙 7가지를 공개했어요. 글에서는 &quot;공개 대중이 개발사의 말만 믿어서는 안 된다&quot;는 취지로 필요성을 설명해요.</p>
+<nav class="toc" id="toc" aria-label="목차"><h2>목차</h2><ol><li><a href="#t01"><span class="no">01</span><span class="t">AI 회사 안에 &#x27;독립 평가자&#x27;를 두자는 7가지 원칙</span><i class="tdot" style="--tc:#FFD23D" aria-hidden="true"></i></a></li><li><a href="#t02"><span class="no">02</span><span class="t">Claude를 러시아 전쟁 인력 모집에 쓴 조직을 막았어요</span><i class="tdot" style="--tc:#FF8A4C" aria-hidden="true"></i></a></li><li><a href="#t03"><span class="no">03</span><span class="t">Claude Code가 이벤트를 듣고 먼저 움직이게 해 보세요</span><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></a></li></ol></nav>
+<section class="sec" id="t01" aria-labelledby="t01-h"><div class="sec-head"><div class="row"><span class="no">01</span><span class="tag" style="--tc:#FFD23D"><i></i>정책</span></div><h2 id="t01-h">AI 회사 안에 &#x27;독립 평가자&#x27;를 두자는 7가지 원칙</h2><p>Anthropic이 법을 만들 때 참고하라고 내놓은 제안이에요</p></div><div class="blocks"><p class="b-text">12월 15일 Anthropic이 최고 성능 AI를 만드는 회사 안에 독립 검증 기관(IVO)을 두는 법을 만들 때 담았으면 하는 원칙 7가지를 공개했어요. 글에서는 &quot;공개 대중이 개발사의 말만 믿어서는 안 된다&quot;는 취지로 필요성을 설명해요.</p>
 <div class="b-steps" data-steps><h4 class="b-title">7가지 원칙</h4><div class="chips" role="tablist" aria-label="7가지 원칙"><button type="button" class="chip" role="tab" id="st1-t0" aria-controls="st1-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. 위험 범위</span></button><button type="button" class="chip" role="tab" id="st1-t1" aria-controls="st1-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 실무 점검</span></button><button type="button" class="chip" role="tab" id="st1-t2" aria-controls="st1-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. 정부의 대응</span></button><button type="button" class="chip" role="tab" id="st1-t3" aria-controls="st1-p3" aria-selected="false" tabindex="-1"><span class="n">4</span><span>4. 접근 권한</span></button><button type="button" class="chip" role="tab" id="st1-t4" aria-controls="st1-p4" aria-selected="false" tabindex="-1"><span class="n">5</span><span>5. 보고서 공개</span></button><button type="button" class="chip" role="tab" id="st1-t5" aria-controls="st1-p5" aria-selected="false" tabindex="-1"><span class="n">6</span><span>6. 독립성</span></button><button type="button" class="chip" role="tab" id="st1-t6" aria-controls="st1-p6" aria-selected="false" tabindex="-1"><span class="n">7</span><span>7. 평가자 늘리기</span></button></div><div class="step-panel" role="tabpanel" id="st1-p0" aria-labelledby="st1-t0"><h5>1. 위험 범위</h5><p>통제 상실, AI 연구 자동화, 생물무기, 공격적 사이버 작전, 모델 가중치 보안 등 정해진 큰 위험에 집중해요. 통제 상실과 AI 연구 자동화를 먼저 보고, 가장 앞선 개발사부터 시작해요.</p></div><div class="step-panel" role="tabpanel" id="st1-p1" aria-labelledby="st1-t1" hidden><h5>2. 실무 점검</h5><p>개발사가 자기 안전 정책을 지키는지, 그 정책이 위험을 얼마나 줄이는지 평가자가 독립적으로 판단해요.</p></div><div class="step-panel" role="tabpanel" id="st1-p2" aria-labelledby="st1-t2" hidden><h5>3. 정부의 대응</h5><p>평가자는 조언만 해요. 개발사가 먼저 고칠 기회를 갖고, 그래도 안 되면 정부가 벌금이나 법원 명령을 구할 수 있어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p3" aria-labelledby="st1-t3" hidden><h5>4. 접근 권한</h5><p>내부 안전 담당자에 준하는 접근(내부 모델, 충분한 컴퓨팅·시간, 기록)을 주되, 고객 데이터 등 좁은 범위는 개발사가 제외할 수 있어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p4" aria-labelledby="st1-t4" hidden><h5>5. 보고서 공개</h5><p>불리한 결과도 포함해 공개하고, 개발사는 오류 검토와 공개 답변만 할 수 있어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p5" aria-labelledby="st1-t5" hidden><h5>6. 독립성</h5><p>가능하면 개발사와 독립적으로 비용을 대고 평가자를 배정해요. 개발사가 직접 낼 땐 보수가 결과에 좌우되지 않게 해요.</p></div><div class="step-panel" role="tabpanel" id="st1-p6" aria-labelledby="st1-t6" hidden><h5>7. 평가자 늘리기</h5><p>위험별 면허, 시범 도입부터 단계적 확대, 선의의 발견에 대한 보호 등으로 평가 기관을 늘려요.</p></div></div>
 <div class="b-limits"><h4 class="b-title">글이 스스로 밝힌 한계</h4><ul><li>내장형 평가는 아직 실험적이라고 해요.</li><li>적용 기준(매출·AI 지출, 10^25 FLOP 초과 학습)은 &quot;불완전한 지표&quot;라고 인정해요.</li><li>정렬(alignment) 평가는 합의된 기준이 없어 더 주관적일 수 있어요.</li><li>이 원칙은 현재 시점의 견해라서 크게 바뀔 수 있다고 해요.</li></ul></div>
 <div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>법안이 아니라 Anthropic이 낸 원칙 제안이에요. 실제 제도로 이어진다는 뜻은 아니에요.</p></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators" target="_blank" rel="noopener noreferrer">Anthropic 뉴스: Policy principles for embedding independent evaluators in frontier AI companies</a></li><li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener noreferrer">Anthropic 뉴스 목록</a></li></ul></div></div></section>
-<section class="sec" id="t02" aria-labelledby="t02-h"><div class="sec-head"><div class="row"><span class="no">02</span><span class="tag" style="--tc:#C2703D"><i></i>Anthropic</span></div><h2 id="t02-h">Claude를 러시아 전쟁 인력 모집에 쓴 조직을 막았어요</h2><p>Anthropic이 오용 사례와 대응을 보고서로 공개했어요</p></div><div class="blocks"><p class="b-text">Anthropic은 2026년 9월 자동 탐지로 계정 하나를 막았고, 조사 결과 최소 12개 계정으로 이뤄진 조직(GTG-23003)의 일부였다고 밝혔어요. 이 조직은 외국인을 1년짜리 러시아군 계약으로 모집했고, 최소 52명이 모스크바의 Skala Technologies LLC 소속으로 일했다고 해요.</p>
+<section class="sec" id="t02" aria-labelledby="t02-h"><div class="sec-head"><div class="row"><span class="no">02</span><span class="tag" style="--tc:#FF8A4C"><i></i>Anthropic</span></div><h2 id="t02-h">Claude를 러시아 전쟁 인력 모집에 쓴 조직을 막았어요</h2><p>Anthropic이 오용 사례와 대응을 보고서로 공개했어요</p></div><div class="blocks"><p class="b-text">Anthropic은 2026년 9월 자동 탐지로 계정 하나를 막았고, 조사 결과 최소 12개 계정으로 이뤄진 조직(GTG-23003)의 일부였다고 밝혔어요. 이 조직은 외국인을 1년짜리 러시아군 계약으로 모집했고, 최소 52명이 모스크바의 Skala Technologies LLC 소속으로 일했다고 해요.</p>
 <div class="b-numbers"><div class="num"><b>최소 12개</b><span>확인된 계정</span><small>조직 전체 중 일부</small></div><div class="num"><b>1,153건</b><span>하루 광고 $390로 얻은 잠재 지원자</span><small>2026년 8월 27일, 건당 $0.34</small></div><div class="num"><b>약 190명</b><span>9월 모집 과정에 들어온 사람</span><small>최소 61명 비자 처리, 최소 15명 러시아 도착, 1명 입대 기록</small></div></div>
 <ul class="b-list"><li>Claude는 고객 관리 시스템(CRM), 영어·프랑스어·스페인어 모집 문구, 급여 표, 보고서 같은 &#x27;사무 업무&#x27;에 쓰였어요.</li><li>Android 앱 제작에도 쓰였고, 보고서는 이 앱을 감시 도구로 설명해요.</li><li>Claude는 은행 명세서 위조, 바우처 복제 등 일부 요청은 거절했어요.</li></ul>
 <p class="b-text">Anthropic은 계정을 막고, 전담 정책·탐지·검토 절차를 만들었으며, 다른 플랫폼과 당국에 지표를 공유했다고 밝혔어요. Meta도 이 조직 네트워크를 정책 위반으로 삭제했다고 보고서는 전해요.</p>
 <div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>위 내용은 모두 Anthropic 보고서 기준이에요. 피해자 수치(입대 1명 등)는 기록된 범위만이에요.</p></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia" target="_blank" rel="noopener noreferrer">Anthropic 뉴스: Disrupting the use of Claude in a deceptive recruitment operation</a></li></ul></div></div></section>
-<section class="sec" id="t03" aria-labelledby="t03-h"><div class="sec-head"><div class="row"><span class="no">03</span><span class="tag" style="--tc:#2E5BFF"><i></i>활용</span></div><h2 id="t03-h">Claude Code가 이벤트를 듣고 먼저 움직이게 해 보세요</h2><p>MCP events 베타와 SSH 세션 정식 출시 정리</p></div><div class="blocks"><p class="b-text">12월 15일 Claude Code에 MCP events가 베타로 들어왔어요. 이벤트를 내보내는 MCP 서버가 있으면 Claude Code가 구독해서, 예를 들어 빌드가 끝났을 때 반응할 수 있어요. Pro, Max, Ultra 요금제에서 직접 켜야 하는 옵트인 베타예요.</p>
+<section class="sec" id="t03" aria-labelledby="t03-h"><div class="sec-head"><div class="row"><span class="no">03</span><span class="tag" style="--tc:#C6FF3D"><i></i>활용</span></div><h2 id="t03-h">Claude Code가 이벤트를 듣고 먼저 움직이게 해 보세요</h2><p>MCP events 베타와 SSH 세션 정식 출시 정리</p></div><div class="blocks"><p class="b-text">12월 15일 Claude Code에 MCP events가 베타로 들어왔어요. 이벤트를 내보내는 MCP 서버가 있으면 Claude Code가 구독해서, 예를 들어 빌드가 끝났을 때 반응할 수 있어요. Pro, Max, Ultra 요금제에서 직접 켜야 하는 옵트인 베타예요.</p>
 <div class="b-steps" data-steps><h4 class="b-title">켜는 법 3단계</h4><div class="chips" role="tablist" aria-label="켜는 법 3단계"><button type="button" class="chip" role="tab" id="st2-t0" aria-controls="st2-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. 버전 확인</span></button><button type="button" class="chip" role="tab" id="st2-t1" aria-controls="st2-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 환경 변수</span></button><button type="button" class="chip" role="tab" id="st2-t2" aria-controls="st2-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. 로컬 터미널에서 실행</span></button></div><div class="step-panel" role="tabpanel" id="st2-p0" aria-labelledby="st2-t0"><h5>1. 버전 확인</h5><p>Claude Code v2.1.345 이상이 필요해요.</p></div><div class="step-panel" role="tabpanel" id="st2-p1" aria-labelledby="st2-t1" hidden><h5>2. 환경 변수</h5><p>CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 을 설정해요.</p></div><div class="step-panel" role="tabpanel" id="st2-p2" aria-labelledby="st2-t2" hidden><h5>3. 로컬 터미널에서 실행</h5><p>로컬 터미널에서 Claude Code를 시작해요. 이벤트를 내보내는 MCP 서버가 따로 필요해요.</p></div></div>
 <p class="b-text">같은 날 Claude Desktop의 Code 탭 SSH 세션이 정식 출시됐어요. 환경 선택기에서 &quot;Add SSH connection&quot;으로 내가 관리하는 원격 컴퓨터(Linux, macOS, Windows)를 골라 Claude Code를 돌릴 수 있고, Pro·Max·Ultra·Team·Enterprise에서 쓸 수 있어요.</p>
 <div class="b-limits"><h4 class="b-title">주의</h4><ul><li>MCP events는 베타라서 피드백에 따라 바뀔 수 있어요.</li><li>어떤 MCP 서버가 이벤트를 지원하는지, 이벤트 종류는 공지에 없어요(확인 안 됨).</li><li>SSH 세션은 원격 컴퓨터에서 내 계정 권한으로 명령을 실행하니 믿을 수 있는 컴퓨터에서만 쓰세요.</li></ul></div>

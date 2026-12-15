@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#09090C">
 <title>AI 현황 · 12월 13일 (일) (폰판)</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-:root{--bg:#F7F7F4;--surface:#fff;--text:#1D1F23;--muted:#5F6670;--line:#E3E3DE;--accent:#2E5BFF;--accent-soft:#E8EEFF;
---on-accent:#fff;--gray:#EFEFEB;--warn-bg:#FFF8E1;--warn-line:#D9A400;--warn-text:#4A3A00;--r:12px;
---font:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#121316;--surface:#1B1D21;--text:#ECEDEF;--muted:#A0A6AF;--line:#2A2D33;
---accent:#7C9BFF;--accent-soft:#1F2740;--on-accent:#0E1220;--gray:#24272C;--warn-bg:#2B2512;--warn-line:#C9A227;--warn-text:#F1E3B0}}
+:root{--bg:#09090C;--surface:#131318;--surface2:#1B1B22;--text:#F3F3F6;--muted:#9C9CA8;--line:rgba(255,255,255,.09);
+--accent:#C6FF3D;--accent-soft:rgba(198,255,61,.10);--on-accent:#0A0B05;--violet:#8B7CFF;--violet-soft:rgba(139,124,255,.14);
+--gray:#1E1E26;--warn-bg:rgba(255,210,61,.08);--warn-line:#FFD23D;--warn-text:#FFE89A;--r:18px;
+--glow:0 0 0 1px rgba(198,255,61,.55),0 10px 40px -10px rgba(198,255,61,.35);
+--font:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;
+--disp:"Space Grotesk","Pretendard Variable",Pretendard,system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:1rem;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
@@ -175,6 +180,107 @@ dialog#sheet::backdrop{background:rgba(0,0,0,.45)}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .toast{bottom:20px}
+
+/* ===== neon dark layer (마지막에 붙어 위 규칙을 덮어씀) ===== */
+html{background:var(--bg)}
+body{background:
+ radial-gradient(900px 600px at 0% -10%,rgba(139,124,255,.16),transparent 60%),
+ radial-gradient(800px 600px at 110% 110%,rgba(198,255,61,.08),transparent 60%),var(--bg);background-attachment:fixed;
+ font-feature-settings:"ss01","tnum" 0;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--on-accent)}
+*{scrollbar-color:#2A2A33 transparent}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{letter-spacing:-.03em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* surfaces */
+.card,.num,.cmp .side,.toc-card,details.dt,details.rk,.prompt,.cardx,.rowx,.gh-side,.step-panel,.toc a,.face.front{
+ background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),var(--surface);border-color:var(--line)}
+.card,.num,.toc-card,.cardx,.rowx,details.rk,details.dt,.toc a,.prompt{transition:border-color .2s,box-shadow .2s,transform .2s}
+.cardx:hover,.rowx:hover,.toc-card:hover,.toc a:hover,details.rk:hover,details.dt:hover{border-color:transparent;box-shadow:var(--glow);background:linear-gradient(180deg,rgba(198,255,61,.06),rgba(255,255,255,.012)),var(--surface)}
+@media (prefers-reduced-motion:no-preference){.cardx:hover,.toc-card:hover{transform:translateY(-2px)}}
+/* buttons & chips */
+.btn{background:rgba(255,255,255,.04);border-color:var(--line);font-weight:700}
+.btn:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 24px -6px rgba(198,255,61,.5)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 0 30px -8px rgba(198,255,61,.7)}
+.btn.primary:hover{color:var(--on-accent);filter:brightness(1.05);box-shadow:0 0 40px -6px rgba(198,255,61,.85)}
+.chip{background:rgba(255,255,255,.04)}
+.chip .n{background:rgba(255,255,255,.08);font-family:var(--disp)}
+.chip[aria-selected=true]{box-shadow:0 0 26px -8px rgba(198,255,61,.8)}
+.chip[aria-selected=true] .n{background:rgba(0,0,0,.18)}
+.copy{border-color:rgba(198,255,61,.5);background:var(--accent-soft);color:var(--accent)}
+.copy:hover{background:var(--accent);color:var(--on-accent);box-shadow:0 0 24px -6px rgba(198,255,61,.8)}
+/* tags: glowing dot */
+.tag{background:rgba(255,255,255,.06);color:#D6D6DE;border:1px solid var(--line);letter-spacing:.01em}
+.tag i,.tdot{box-shadow:0 0 10px var(--tc),0 0 2px var(--tc)}
+/* type */
+.kicker,.today .lab,.gh .lab{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:.8125rem!important;color:var(--accent)}
+.num b,.cl b,.rk .val,.sec-head .no,.toc-card .no,.toc .no,.sheet-in .no,.rk .no,#counter{font-family:var(--disp)}
+.num b{color:var(--accent);text-shadow:0 0 24px rgba(198,255,61,.45);font-weight:700}
+.sec-head h2,.cover h1,.slide-title,.endwrap h2,.ghead h1,.hero h1{font-weight:800;letter-spacing:-.035em}
+.sec-head .no{color:var(--accent)}
+.step-panel{border-left:3px solid var(--accent)}
+.b-list li::before{box-shadow:0 0 8px var(--accent)}
+/* flip / compare / rank */
+.back{background:linear-gradient(135deg,var(--violet-soft),rgba(198,255,61,.07)),var(--surface);border-color:var(--violet)}
+.cmp .bar{background:#3A3A46}
+.cmp .after .bar,.rk .bar{background:linear-gradient(90deg,var(--violet),var(--accent));box-shadow:0 0 14px rgba(198,255,61,.35)}
+.rk .bw,.cmp .barbox{background:rgba(255,255,255,.06)}
+.b-limits{background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.ni{color:#141005}
+.prompt pre{background:rgba(0,0,0,.35);font-family:var(--font)}
+.ph{border-bottom-color:var(--line)}
+.toast{background:var(--accent);color:var(--on-accent);box-shadow:0 0 40px -6px rgba(198,255,61,.7)}
+.badge{box-shadow:0 0 18px -4px rgba(198,255,61,.8);font-family:var(--disp);letter-spacing:.04em}
+/* PC deck */
+body.pc .top,body.pc .foot{background:rgba(9,9,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+body.pc .top .brand{font-family:var(--disp);letter-spacing:.02em}
+body.pc .top a{background:rgba(255,255,255,.04);color:var(--text)}
+body.pc .top a:hover{border-color:var(--accent);color:var(--accent)}
+body.pc .cover h1{font-size:4rem;line-height:1.12;max-width:16ch;background:linear-gradient(180deg,#fff 30%,#C9C9D6);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.pc .cover .intro{color:#C9C9D3}
+.toc-card .no{font-size:1.5rem}
+.dot::before{background:#2E2E38}
+.dot[aria-current=true]::before{background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.side-btn{background:rgba(255,255,255,.05);backdrop-filter:blur(10px);border-color:var(--line);color:var(--text);box-shadow:none}
+.side-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);box-shadow:0 0 24px -6px rgba(198,255,61,.6)}
+/* phone */
+body.phone div.bar{background:rgba(9,9,12,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+body.phone .bar-title{font-family:var(--disp);letter-spacing:.02em}
+body.phone .bar-toc{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+body.phone .cover h1{font-size:2.125rem;line-height:1.22}
+body.phone .sec-head .no{background:var(--accent);color:var(--on-accent);box-shadow:0 0 18px -2px rgba(198,255,61,.6)}
+body.phone .toc .no{background:var(--accent-soft);color:var(--accent)}
+section.sec,.end{border-top-color:var(--line)}
+dialog#sheet{background:#121217;border-top:1px solid var(--line)}
+dialog#sheet::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.sheet-in a:hover{background:var(--accent-soft)}
+/* index */
+.hero{padding:48px 0 28px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;font-size:1rem;letter-spacing:.06em;padding:6px 14px 6px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);margin-bottom:18px}
+.logo b{color:var(--accent);font-weight:700}
+.lg-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+@media (prefers-reduced-motion:no-preference){.lg-dot{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:3.25rem;line-height:1.12}
+.hero h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 30px rgba(198,255,61,.35)}
+.hero p{margin-top:12px}
+@media (max-width:640px){.hero{padding:28px 0 12px}.hero h1{font-size:2.25rem}}
+h2.sh{font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-size:.8125rem;color:var(--muted)}
+.today{border-color:rgba(198,255,61,.35);box-shadow:0 0 0 1px rgba(198,255,61,.12),0 20px 60px -30px rgba(198,255,61,.4)}
+.today .stretch{font-size:1.625rem}
+.small-links a{background:rgba(255,255,255,.04);color:var(--text)}
+.small-links a:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.rowx .d{font-family:var(--disp);letter-spacing:.01em}
+.empty{border-color:var(--line)}
+/* GitHub page */
+.gtabs{border-color:var(--line)}
+body.phone .gtabs{background:rgba(19,19,24,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.gtab[aria-selected=true]{color:var(--accent)}
+body.phone .gtab[aria-selected=true]{background:var(--accent);color:var(--on-accent);box-shadow:0 0 22px -6px rgba(198,255,61,.8)}
+.gtop .gback,.gtop .sw a{background:rgba(255,255,255,.04);color:var(--text)}
+.gtop .gback:hover,.gtop .sw a:hover{border-color:var(--accent);color:var(--accent)}
+.gh-side li b{color:var(--accent)}
+.gh-month h3{font-family:var(--disp);letter-spacing:.01em}
 </style>
 <script>function swaiPhone(){
 var p=null;try{p=localStorage.getItem('swai.view');}catch(e){}
@@ -190,19 +296,19 @@ try{if(!swaiPhone())location.replace('pc.html'+location.hash);}catch(e){}</scrip
 <dialog id="sheet" aria-label="목차"><div class="sheet-in"><div class="sheet-head"><h2>목차</h2><button type="button" class="sheet-close" aria-label="닫기">×</button></div><ol><li><a href="#t01"><span class="no">01</span><span>Codex Persistent mode, 켜는 법과 토큰 주의점</span></a></li><li><a href="#t02"><span class="no">02</span><span>첨단 AI 개발 지침 초안과 미국 정부 사이버 지침</span></a></li><li><a href="#t03"><span class="no">03</span><span>멈추거나 실패한 Claude Code workflow, 처음부터 다시 하지 마세요</span></a></li></ol></div></dialog>
 <main class="wrap">
 <header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a><a class="btn" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn" href="index.html" data-auto>자동으로 보기</a></div><div class="kicker">AI 현황 · 일간</div><h1>오래 붙드는 AI, 멈춘 작업을 이어가는 Claude Code</h1><div class="meta">12월 13일 (일) · 다룬 날 · 12/12</div><p class="intro">어제는 OpenAI가 Codex의 Persistent mode 사용법을 공개했고, 새 수학 원고 12편도 올렸어요. 영국 AI Security Institute는 첨단 AI 개발 지침 초안 3개를 냈어요. Claude Code에서는 멈추거나 실패한 workflow를 이어서 돌리는 방법을 소개해요.</p></header>
-<nav class="toc" id="toc" aria-label="목차"><h2>목차</h2><ol><li><a href="#t01"><span class="no">01</span><span class="t">Codex Persistent mode, 켜는 법과 토큰 주의점</span><i class="tdot" style="--tc:#2F9E7A" aria-hidden="true"></i></a></li><li><a href="#t02"><span class="no">02</span><span class="t">첨단 AI 개발 지침 초안과 미국 정부 사이버 지침</span><i class="tdot" style="--tc:#B8892B" aria-hidden="true"></i></a></li><li><a href="#t03"><span class="no">03</span><span class="t">멈추거나 실패한 Claude Code workflow, 처음부터 다시 하지 마세요</span><i class="tdot" style="--tc:#2E5BFF" aria-hidden="true"></i></a></li></ol></nav>
-<section class="sec" id="t01" aria-labelledby="t01-h"><div class="sec-head"><div class="row"><span class="no">01</span><span class="tag" style="--tc:#2F9E7A"><i></i>OpenAI</span></div><h2 id="t01-h">Codex Persistent mode, 켜는 법과 토큰 주의점</h2><p>GPT-6.3 Astra와 함께 나온 기능이 어떻게 동작하는지 정리됐어요</p></div><div class="blocks"><p class="b-text">Persistent mode는 Codex가 목표를 향해 매 단계마다 새 프롬프트를 받지 않고 오래 이어서 일하는 기능이에요. 개선할 부분이 보이면 계속 반복해요. OpenAI는 앱 이전이나 3D 시각 작업처럼 여러 단계로 나뉜 일을 겨냥한다고 했어요(The Decoder 기사 기준, 12월 12일).</p>
+<nav class="toc" id="toc" aria-label="목차"><h2>목차</h2><ol><li><a href="#t01"><span class="no">01</span><span class="t">Codex Persistent mode, 켜는 법과 토큰 주의점</span><i class="tdot" style="--tc:#3DFFB4" aria-hidden="true"></i></a></li><li><a href="#t02"><span class="no">02</span><span class="t">첨단 AI 개발 지침 초안과 미국 정부 사이버 지침</span><i class="tdot" style="--tc:#FFD23D" aria-hidden="true"></i></a></li><li><a href="#t03"><span class="no">03</span><span class="t">멈추거나 실패한 Claude Code workflow, 처음부터 다시 하지 마세요</span><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></a></li></ol></nav>
+<section class="sec" id="t01" aria-labelledby="t01-h"><div class="sec-head"><div class="row"><span class="no">01</span><span class="tag" style="--tc:#3DFFB4"><i></i>OpenAI</span></div><h2 id="t01-h">Codex Persistent mode, 켜는 법과 토큰 주의점</h2><p>GPT-6.3 Astra와 함께 나온 기능이 어떻게 동작하는지 정리됐어요</p></div><div class="blocks"><p class="b-text">Persistent mode는 Codex가 목표를 향해 매 단계마다 새 프롬프트를 받지 않고 오래 이어서 일하는 기능이에요. 개선할 부분이 보이면 계속 반복해요. OpenAI는 앱 이전이나 3D 시각 작업처럼 여러 단계로 나뉜 일을 겨냥한다고 했어요(The Decoder 기사 기준, 12월 12일).</p>
 <div class="b-steps" data-steps><h4 class="b-title">켜는 순서</h4><div class="chips" role="tablist" aria-label="켜는 순서"><button type="button" class="chip" role="tab" id="st1-t0" aria-controls="st1-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. 기능 켜기</span></button><button type="button" class="chip" role="tab" id="st1-t1" aria-controls="st1-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 모델 고르기</span></button><button type="button" class="chip" role="tab" id="st1-t2" aria-controls="st1-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. 원하는 결과 적기</span></button><button type="button" class="chip" role="tab" id="st1-t3" aria-controls="st1-p3" aria-selected="false" tabindex="-1"><span class="n">4</span><span>4. 안 보이면</span></button></div><div class="step-panel" role="tabpanel" id="st1-p0" aria-labelledby="st1-t0"><h5>1. 기능 켜기</h5><p>ChatGPT 데스크톱 앱의 Settings &gt; General에서 켜요. 기본값은 꺼짐이고, 켜면 모델 선택창에 무한대 아이콘이 생겨요.</p></div><div class="step-panel" role="tabpanel" id="st1-p1" aria-labelledby="st1-t1" hidden><h5>2. 모델 고르기</h5><p>GPT-6.3 Astra를 고르고, 추론 슬라이더 옆 무한대 아이콘을 눌러요. 선택창에 &quot;Persistent&quot;로 표시되고 그동안 추론 강도는 고정돼요.</p></div><div class="step-panel" role="tabpanel" id="st1-p2" aria-labelledby="st1-t2" hidden><h5>3. 원하는 결과 적기</h5><p>어떤 결과를 원하는지 설명해요. 지원하는 모델에서는 /persistent 또는 /goal 명령으로도 켤 수 있어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p3" aria-labelledby="st1-t3" hidden><h5>4. 안 보이면</h5><p>Persistent mode가 없을 때는 /goal 로 데스크톱 앱, Codex CLI, IDE 확장에서 Goal Mode를 시작해요.</p></div></div>
 <div class="b-limits"><h4 class="b-title">주의할 점</h4><ul><li>일부 작업은 토큰을 훨씬 많이 써서 사용 한도에 더 빨리 닿을 수 있어요(OpenAI 경고).</li><li>확인을 기다리는 동안 Codex는 &quot;Resting&quot; 상태가 되고, 이때는 모델 토큰을 쓰지 않는다고 해요. 변화를 확인하거나 행동할 때만 써요.</li><li>기본 권한과 승인 절차는 그대로 적용돼요.</li><li>기사에 한 비교 사례가 나와요. Navier-Stokes 애니메이션 작업이 Persistent mode에서 약 25분, Ultra Mode에서 7분이었어요.</li><li>시간 상한, 토큰 한도, 요금제 조건은 기사에 없어서 확인 안 됨.</li></ul></div>
 <div class="b-details"><h4 class="b-title">같이 나온 소식: OpenAI 수학 원고 12편</h4><details class="dt"><summary>무슨 일이에요?</summary><div class="dt-body"><p>OpenAI가 12월 12일 새 수학 원고 12편을 공개했어요. 그중에는 약 150쪽 분량의 확장 리만 가설(ERH) 증명 주장이 있고, 다른 AI 작성 논문 두 편(200쪽 넘는 것, 100쪽 넘는 것)에 크게 기대고 있어요.</p></div></details><details class="dt"><summary>검증은 어디까지?</summary><div class="dt-body"><p>MIT의 Andrew Sutherland가 Claude Code로 OpenAI의 기계 검증용 Lean 증명을 확인했고, ERH 증명은 그가 돌린 모든 테스트를 통과했어요. abc 추측의 여러 버전도 통과했지만, 다른 한 진술은 보조 정리가 달라서 비교 시험에 실패했어요.</p></div></details><details class="dt"><summary>전문가 반응</summary><div class="dt-body"><p>수학 교수 Abhishek Saha는 X에서 &quot;초인적 AI가 만들어 낸 사이키델릭한 꿈 같다&quot;며, 사람이 알아볼 수 있는 수학과 거의 닮지 않았다고 평했어요. 이는 개인 의견이고 공식 심사가 아니에요.</p></div></details></div>
 <div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>Sutherland의 확인은 Lean으로 적힌 진술에만 해당해요. 그것이 원고가 주장하는 내용과 정확히 같은지는 별개의 문제예요. 기사에 따르면 학계가 이 증명을 받아들였다는 보도는 아직 없어요.</p></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/" target="_blank" rel="noopener noreferrer">The Decoder: OpenAI details Codex&#x27;s Persistent mode for keeping GPT-6.3 Astra working</a></li><li><a href="https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/" target="_blank" rel="noopener noreferrer">The Decoder: Math professor on OpenAI&#x27;s extended Riemann hypothesis proof</a></li></ul></div></div></section>
-<section class="sec" id="t02" aria-labelledby="t02-h"><div class="sec-head"><div class="row"><span class="no">02</span><span class="tag" style="--tc:#B8892B"><i></i>정책</span></div><h2 id="t02-h">첨단 AI 개발 지침 초안과 미국 정부 사이버 지침</h2><p>영국은 개발사용 초안 3개를, 미국은 기관용 메모를 냈어요</p></div><div class="blocks"><p class="b-text">영국 AI Security Institute(AISI)가 12월 12일 가장 강력한 AI 시스템을 안전하게 개발하기 위한 첫 기술 모범 사례를 토론용 초안 3개로 냈어요. 같은 시기 미국에서는 연방 민간 기관이 AI로 자기 시스템의 약점을 찾게 하는 메모가 나왔어요.</p>
-<div class="b-cards"><div class="card"><span class="tag" style="--tc:#8A8F98"><i></i>AISI 초안 1</span><h4>내부 사용 감시</h4><p>첨단 AI를 개발사 내부에서 위험하게 쓸 때 어떻게 감시할지 다뤄요. 시스템이 감독을 피하려 해도 해로운 행동을 제때 막는 방법이에요.</p></div><div class="card"><span class="tag" style="--tc:#8A8F98"><i></i>AISI 초안 2</span><h4>자동화된 AI 연구의 투명성</h4><p>개발 속도를 일관되게 보고하는 방법을 다뤄요.</p></div><div class="card"><span class="tag" style="--tc:#8A8F98"><i></i>AISI 초안 3</span><h4>위험 문서화</h4><p>중요한 단계 전에 위험을 적어 두는 방법이에요. 큰 학습을 시작하기 전에 책임 임원을 정하는 것도 포함돼요.</p></div><div class="card"><span class="tag" style="--tc:#8A8F98"><i></i>미국</span><h4>NSPM-19 (미국)</h4><p>연방 민간 기관이 AI를 써서 인터넷에 열려 있는 자기 시스템의 약점을 찾아 고치게 하는 메모예요. 12월 11일자로 서명됐어요.</p></div></div>
+<section class="sec" id="t02" aria-labelledby="t02-h"><div class="sec-head"><div class="row"><span class="no">02</span><span class="tag" style="--tc:#FFD23D"><i></i>정책</span></div><h2 id="t02-h">첨단 AI 개발 지침 초안과 미국 정부 사이버 지침</h2><p>영국은 개발사용 초안 3개를, 미국은 기관용 메모를 냈어요</p></div><div class="blocks"><p class="b-text">영국 AI Security Institute(AISI)가 12월 12일 가장 강력한 AI 시스템을 안전하게 개발하기 위한 첫 기술 모범 사례를 토론용 초안 3개로 냈어요. 같은 시기 미국에서는 연방 민간 기관이 AI로 자기 시스템의 약점을 찾게 하는 메모가 나왔어요.</p>
+<div class="b-cards"><div class="card"><span class="tag" style="--tc:#9A9AA6"><i></i>AISI 초안 1</span><h4>내부 사용 감시</h4><p>첨단 AI를 개발사 내부에서 위험하게 쓸 때 어떻게 감시할지 다뤄요. 시스템이 감독을 피하려 해도 해로운 행동을 제때 막는 방법이에요.</p></div><div class="card"><span class="tag" style="--tc:#9A9AA6"><i></i>AISI 초안 2</span><h4>자동화된 AI 연구의 투명성</h4><p>개발 속도를 일관되게 보고하는 방법을 다뤄요.</p></div><div class="card"><span class="tag" style="--tc:#9A9AA6"><i></i>AISI 초안 3</span><h4>위험 문서화</h4><p>중요한 단계 전에 위험을 적어 두는 방법이에요. 큰 학습을 시작하기 전에 책임 임원을 정하는 것도 포함돼요.</p></div><div class="card"><span class="tag" style="--tc:#9A9AA6"><i></i>미국</span><h4>NSPM-19 (미국)</h4><p>연방 민간 기관이 AI를 써서 인터넷에 열려 있는 자기 시스템의 약점을 찾아 고치게 하는 메모예요. 12월 11일자로 서명됐어요.</p></div></div>
 <div class="b-details"><h4 class="b-title">NSPM-19의 기관별 기한(TNW 기사 기준)</h4><details class="dt"><summary>15일 · 30일</summary><div class="dt-body"><p>15일 안에 담당 책임자를 정하고, 30일 안에 인터넷에 열린 시스템의 최신 목록을 공개해요.</p></div></details><details class="dt"><summary>60일 · 90일</summary><div class="dt-body"><p>60일 안에 영향이 큰 시스템을 표시하고 더 깊은 점검 조건을 정해요. 90일 안에 목록 시스템마다 위험을 평가하고, 위험이 큰 것부터 고치거나 통제를 더하거나 노출을 줄여요.</p></div></details><details class="dt"><summary>180일 · 12개월</summary><div class="dt-body"><p>180일 안에 나머지 시스템 점검을 마치고, 12개월 안에 낡은 시스템을 교체해요. 교체는 예산이 있을 때만 해당해요.</p></div></details></div>
 <div class="b-limits"><h4 class="b-title">단서</h4><ul><li>AISI 초안은 아직 확정본이 아니에요. AISI는 이 초안을 따르는 것만으로 안전하다고 볼 수 없다고 했어요.</li><li>Anthropic, Google DeepMind, OpenAI가 이전 버전에 의견을 냈다고 해서 내용에 동의했다는 뜻은 아니에요.</li><li>초안이 의무인지 자율인지는 기사에 명확히 나오지 않아 확인 안 됨.</li><li>NSPM-19에서 AI는 &quot;authorized, appropriate, and effective&quot;한 경우에만 쓰게 돼 있고, 보조금 조건·과태료 감면은 법이 허용하는 범위에서만 적용돼요. 사기, 고의적 위법, 국가 안보·공공 안전 위협은 감면에서 제외되고 의무 보고는 그대로예요.</li><li>일부 전문가는 인력 감축으로 실행할 사람이 충분한지 의문을 제기했어요.</li></ul></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models/" target="_blank" rel="noopener noreferrer">The Decoder: Britain&#x27;s AI safety watchdog laid out its first playbook for frontier models</a></li><li><a href="https://thenextweb.com/news/trump-ai-cyber-memo-agencies-internet-systems" target="_blank" rel="noopener noreferrer">The Next Web: Trump AI cyber memo for agencies&#x27; internet systems</a></li></ul></div></div></section>
-<section class="sec" id="t03" aria-labelledby="t03-h"><div class="sec-head"><div class="row"><span class="no">03</span><span class="tag" style="--tc:#2E5BFF"><i></i>활용</span></div><h2 id="t03-h">멈추거나 실패한 Claude Code workflow, 처음부터 다시 하지 마세요</h2><p>/workflows 화면에서 p 키로 이어서 돌려요</p></div><div class="blocks"><p class="b-text">Claude Code의 workflow는 큰 일을 여러 에이전트에게 나눠 맡기는 기능이에요. Claude가 일을 나누는 스크립트를 쓰고, 백그라운드에서 돌아가요. 12월 12일 Claude 공지(Also shipped 12/7~12/11)에서 이런 workflow가 실패하거나 멈췄을 때 `/workflows`에서 `p`를 눌러 이어서 돌리는 기능이 소개됐어요. Claude Code 변경 기록으로는 12월 10일 버전 2.1.345에 들어갔고, 이미 끝난 에이전트는 다시 돌지 않아요.</p>
+<section class="sec" id="t03" aria-labelledby="t03-h"><div class="sec-head"><div class="row"><span class="no">03</span><span class="tag" style="--tc:#C6FF3D"><i></i>활용</span></div><h2 id="t03-h">멈추거나 실패한 Claude Code workflow, 처음부터 다시 하지 마세요</h2><p>/workflows 화면에서 p 키로 이어서 돌려요</p></div><div class="blocks"><p class="b-text">Claude Code의 workflow는 큰 일을 여러 에이전트에게 나눠 맡기는 기능이에요. Claude가 일을 나누는 스크립트를 쓰고, 백그라운드에서 돌아가요. 12월 12일 Claude 공지(Also shipped 12/7~12/11)에서 이런 workflow가 실패하거나 멈췄을 때 `/workflows`에서 `p`를 눌러 이어서 돌리는 기능이 소개됐어요. Claude Code 변경 기록으로는 12월 10일 버전 2.1.345에 들어갔고, 이미 끝난 에이전트는 다시 돌지 않아요.</p>
 <div class="b-steps" data-steps><h4 class="b-title">써 보는 순서</h4><div class="chips" role="tablist" aria-label="써 보는 순서"><button type="button" class="chip" role="tab" id="st2-t0" aria-controls="st2-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. 큰 일을 workflow로 시키기</span></button><button type="button" class="chip" role="tab" id="st2-t1" aria-controls="st2-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 진행 보기</span></button><button type="button" class="chip" role="tab" id="st2-t2" aria-controls="st2-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. 멈췄거나 실패하면 p</span></button><button type="button" class="chip" role="tab" id="st2-t3" aria-controls="st2-p3" aria-selected="false" tabindex="-1"><span class="n">4</span><span>4. p가 안 보이면</span></button></div><div class="step-panel" role="tabpanel" id="st2-p0" aria-labelledby="st2-t0"><h5>1. 큰 일을 workflow로 시키기</h5><p>&quot;use a workflow&quot;나 &quot;ultracode:&quot;를 프롬프트에 넣으면 Claude가 workflow를 써요. 파일이 많은 점검·이전 같은 일에 맞아요.</p></div><div class="step-panel" role="tabpanel" id="st2-p1" aria-labelledby="st2-t1" hidden><h5>2. 진행 보기</h5><p>/workflows를 열어 실행을 고르면 단계별 에이전트 수와 결과를 볼 수 있어요.</p></div><div class="step-panel" role="tabpanel" id="st2-p2" aria-labelledby="st2-t2" hidden><h5>3. 멈췄거나 실패하면 p</h5><p>그 실행을 연 화면에서 p를 눌러요. 끝난 에이전트는 저장된 결과를 쓰고, 실패했거나 멈출 때 돌던 에이전트가 다시 돌아요.</p></div><div class="step-panel" role="tabpanel" id="st2-p3" aria-labelledby="st2-t3" hidden><h5>4. p가 안 보이면</h5><p>화면 아래 안내에 p가 없으면 Claude에게 같은 스크립트로 workflow를 다시 시작해 달라고 말해요.</p></div></div>
 <div class="b-flip"><h4 class="b-title">예전 습관 ↔ 바꾼 방법</h4><p class="hint">눌러서 뒤집어 보세요</p><div class="flip-grid"><button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face front">중간에 실패하면 큰 작업을 처음부터 다시 시킨다</span><span class="face back" aria-hidden="true">/workflows에서 p로 이어서 돌리고, 끝난 부분은 그대로 둔다</span></span></button><button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face front">처음부터 500개를 한꺼번에 돌린다</span><span class="face back" aria-hidden="true">작은 폴더 하나로 먼저 돌려 비용과 결과를 본 뒤 넓힌다</span></span></button></div></div>
 <div class="b-limits"><h4 class="b-title">알아 둘 점(공식 문서 기준)</h4><ul><li>스크립트를 고치면 달라진 첫 에이전트부터 뒤의 에이전트가 다시 돌아요. 끝난 것도 포함이에요.</li><li>세션을 나가면 실행이 저절로 이어지지 않아요. `claude --resume`으로 세션을 다시 열고 Claude에게 workflow를 다시 시작해 달라고 해야 해요.</li><li>workflow 한 번에 토큰을 많이 쓸 수 있어요. 구독 요금제에서는 사용 한도에 포함돼요.</li><li>에이전트가 25개를 넘거나 예상 토큰이 150만을 넘으면 &quot;Large workflow&quot; 경고가 떠요. 경고만 하고 막지는 않아요.</li><li>Pro 요금제는 /config의 Dynamic workflows 항목을 켜야 써요.</li></ul></div>
