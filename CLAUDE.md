@@ -17,7 +17,7 @@
    - 조용한 날은 섹션 2개, 활용 비중을 늘린다. 지어내지 않는다.
 
 ## 매일: GitHub 순위 갱신 (`docs/SPEC.md` 6장)
-4-1. https://github.com/trending?since=daily , ?since=weekly , ?since=monthly 를 curl로 받아 Python으로 파싱한다(`<article class="Box-row">`, 저장소 이름, "N stars today/this week/this month").
+4-1. https://github.com/trending?since=daily , ?since=weekly , ?since=monthly 를 curl로 받아 Python으로 파싱한다(`<article class="Box-row">`, 저장소 이름, "N stars today/this week/this month"). 클라우드에서는 curl이 프록시에 막혀 403이 나므로, 그때는 WebFetch로 세 페이지를 열어 "순서대로 모든 저장소 이름과 표시된 별 수를 그대로 표로" 받는다. 별 수를 어림하거나 지어내지 않는다.
    - AI 관련 저장소만, 받은 별 많은 순서로 각 최대 10개. 제외 기준은 SPEC 5장과 같다(공격·해킹 도구, 성인·도박, awesome 목록).
    - `github/rank.json`의 `daily`, `weekly`, `monthly`를 새 목록으로 바꾸고 `as_of`, `updated`를 오늘(KST)로. `value`는 페이지 표기 그대로 + "★".
    - `github/repos.json`에 **없는** 저장소만 README를 열어 `body`(쉬운 설명 2~3문장)와 `prompt`(SPEC 5장 설치 프롬프트 틀)를 추가한다. 이미 있는 저장소는 다시 쓰지 않는다.
