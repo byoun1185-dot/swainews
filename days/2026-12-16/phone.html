@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#09090C">
-<title>AI 현황 · 12월 16일 (수) (폰판)</title>
+<title>SwAI NEWS · 12월 16일 (수) (폰판)</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -343,8 +343,6 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
 /* 스크롤하면 떠오르는 카드 */
 @media (prefers-reduced-motion:no-preference){
  @supports ((animation-timeline:view()) and (animation-range:entry)){
-  .cardx,.rowx,.toc a,.toc-card,.card,.num,.cmp .side,details.rk,details.dt,.prompt,.flip,.b-limits,.b-note,.step-panel,.gh-side,.sec-head,h2.sh{
-   animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
  }
 }
 @keyframes rise{from{opacity:0;translate:0 32px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
@@ -365,6 +363,81 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
 }
 @keyframes vt-out{to{opacity:0;scale:1.12;filter:blur(10px)}}
 @keyframes vt-in{from{opacity:0;scale:.92;filter:blur(8px)}}
+
+/* ===== 첫 화면: 사이드바(PC)/위쪽 탭(폰), 토글 스위치, 카드 격자 ===== */
+.shell{max-width:1240px;margin:0 auto;padding:0 20px}
+.snav-logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;letter-spacing:.06em;text-decoration:none;color:var(--text)}
+.snav-logo b{color:var(--accent);font-weight:700}
+.snav ul{list-style:none}
+.snav ul a{text-decoration:none;color:var(--muted);font-weight:700;transition:color .2s,background .2s,box-shadow .2s}
+.snav .n,.snav .c{font-family:var(--disp)}
+.snav-upd{color:var(--muted);font-size:.8125rem;margin-top:6px}
+.mswitch{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0;background:none;border:0;color:var(--text);font-weight:700;font-size:.9375rem;text-align:left}
+.sw-t{position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--line);transition:background .25s,box-shadow .25s}
+.sw-t i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#E8E8EE;transition:translate .3s cubic-bezier(.3,1.5,.5,1),background .25s}
+.mswitch[aria-checked=true] .sw-t{background:var(--accent);border-color:var(--accent);box-shadow:0 0 18px -4px rgba(198,255,61,.8)}
+.mswitch[aria-checked=true] .sw-t i{translate:20px 0;background:#0A0B05}
+.mswitch:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){.snav-set .mswitch,.fset{display:none}}
+.fset{margin:28px 0 0;padding:6px 18px;border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.03)}
+.smain{min-width:0;padding-bottom:20px}
+.blk{padding:6px 0 30px;scroll-margin-top:24px}
+.blk h2.sh{display:flex;align-items:baseline;gap:10px;margin:14px 0 16px;font-size:.875rem;color:var(--text)}
+.blk h2.sh .n{color:var(--accent);font-size:.8125rem}
+.smain .today .stretch{font-size:clamp(1.5rem,2.4vw,2.125rem);line-height:1.25}
+.smain .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.smain .rowx{display:block;padding:18px 18px 16px;min-height:132px}
+.smain .rowx .stretch{display:flex;flex-direction:column;gap:6px;height:100%}
+.smain .rowx .d{font-family:var(--disp);font-size:.8125rem;color:var(--accent);font-weight:600}
+.smain .rowx .th{white-space:normal;color:var(--text);font-weight:700;font-size:1.0625rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.smain .rowx .dots{display:flex;gap:7px;margin-top:auto;padding-top:10px}
+.wkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.wkgrid .wk{margin:0}
+.smain .foot-note{padding:22px 0 48px}
+@media (min-width:1000px){
+ .shell{display:grid;grid-template-columns:232px minmax(0,1fr);gap:44px;align-items:start}
+ .snav{position:sticky;top:24px;display:flex;flex-direction:column;gap:22px;padding:22px 16px 18px;min-height:calc(100svh - 48px);
+  border:1px solid var(--line);border-radius:24px;background:rgba(19,19,24,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+ .snav-logo{padding:0 8px}
+ .snav ul{display:flex;flex-direction:column;gap:4px}
+ .snav ul a{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:14px}
+ .snav ul a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+ .snav ul a[aria-current=true]{color:var(--text);background:linear-gradient(90deg,rgba(198,255,61,.14),rgba(198,255,61,.02))}
+ .snav ul a[aria-current=true]::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+ .snav .n{font-size:.75rem;color:var(--muted);width:1.6em}
+ .snav a[aria-current=true] .n{color:var(--accent)}
+ .snav .c{margin-left:auto;font-size:.75rem;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted)}
+ .t-short{display:none}
+ .snav-set{margin-top:auto;padding:14px 8px 0;border-top:1px solid var(--line)}
+ .fset{display:none}
+ .smain{padding-top:24px}
+}
+@media (max-width:999px){
+ .snav{position:sticky;top:0;z-index:30;margin:0 -20px 6px;padding:10px 16px;background:rgba(9,9,12,.74);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+ .snav-logo,.snav .n,.snav .c,.t-long,.snav-set{display:none}
+ .snav ul{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+ .snav ul::-webkit-scrollbar{display:none}
+ .snav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+ .snav ul a[aria-current=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);box-shadow:0 0 22px -6px rgba(198,255,61,.8)}
+ .blk{scroll-margin-top:76px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* ===== 스크롤에 맞춘 카드 전환: 기울어져 떠오르고, 나갈 땐 작아지며 흐려짐 ===== */
+.blk,.rows,.wkgrid,.blocks,.b-cards,.b-numbers,.toc ol,.toc-grid,.gh-months{perspective:1200px}
+@media (prefers-reduced-motion:no-preference){
+ @supports ((animation-timeline:view()) and (animation-range:entry)){
+  .cardx,.rowx,.toc a,.toc-card,.card,.num,.cmp .side,details.rk,details.dt,.prompt,.flip,.b-limits,.b-note,.step-panel,.gh-side{
+   transform-origin:50% 100%;animation:rise3d linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  .smain .cardx,.smain .rowx{animation:card-io linear both;animation-timeline:view();animation-range:normal}
+  .blk h2.sh,.sec-head h2{animation:wipe linear both;animation-timeline:view();animation-range:entry 10% entry 90%}
+ }
+}
+@keyframes rise3d{from{opacity:0;translate:0 56px;scale:.94;rotate:x 16deg;filter:blur(5px)}to{opacity:1;translate:0 0;scale:1;rotate:x 0deg;filter:blur(0)}}
+@keyframes card-io{
+ entry 0%{opacity:0;translate:0 90px;scale:.9;rotate:x 20deg;filter:blur(8px)}
+ entry 100%,exit 0%{opacity:1;translate:0 0;scale:1;rotate:x 0deg;filter:blur(0)}
+ exit 100%{opacity:0;translate:0 -40px;scale:.92;rotate:x -10deg;filter:blur(6px)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
 </style>
 <script>try{if(localStorage.getItem('swai.still')==='1')document.documentElement.classList.add('still');}catch(e){}
 function swaiPhone(){
@@ -377,12 +450,12 @@ try{return window.matchMedia('(max-width: 767px)').matches;}catch(e){return fals
 try{if(!swaiPhone())location.replace('pc.html'+location.hash);}catch(e){}</script>
 </head>
 <body class="phone">
-<div class="bar"><div class="bar-in"><a class="bar-back" href="../../index.html" aria-label="목록">‹</a><span class="bar-title">AI 현황 · 12월 16일 (수)</span><button type="button" class="bar-toc" id="tocBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">목차</button></div></div>
+<div class="bar"><div class="bar-in"><a class="bar-back" href="../../index.html" aria-label="목록">‹</a><span class="bar-title">SwAI · 12월 16일 (수)</span><button type="button" class="bar-toc" id="tocBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">목차</button></div></div>
 <dialog id="sheet" aria-label="목차"><div class="sheet-in"><div class="sheet-head"><h2>목차</h2><button type="button" class="sheet-close" aria-label="닫기">×</button></div><ol><li><a href="#t01"><span class="no">01</span><span>AI 회사 안에 &#x27;독립 평가자&#x27;를 두자는 7가지 원칙</span></a></li><li><a href="#t02"><span class="no">02</span><span>Claude를 러시아 전쟁 인력 모집에 쓴 조직을 막았어요</span></a></li><li><a href="#t03"><span class="no">03</span><span>Claude Code가 이벤트를 듣고 먼저 움직이게 해 보세요</span></a></li></ol></div></dialog>
 <main class="wrap">
-<header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a><a class="btn" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn" href="index.html" data-auto>자동으로 보기</a></div><div class="kicker">AI 현황 · 일간</div><h1>AI 회사에 독립 평가자를 두자는 제안, 그리고 Claude Code가 이벤트에 반응해요</h1><div class="meta">12월 16일 (수) · 다룬 날 · 12/15</div><p class="intro">어제는 Anthropic이 안전 관련 글 두 편을 냈고, Claude Code에는 MCP 이벤트 베타와 SSH 세션 정식 출시가 있었어요. 오늘은 이 세 가지를 쉬운 말로 정리했어요.</p></header>
+<header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a><a class="btn" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn" href="index.html" data-auto>자동으로 보기</a></div><div class="kicker">SwAI NEWS · 일간</div><h1>AI 회사에 독립 평가자를 두자는 제안, 그리고 Claude Code가 이벤트에 반응해요</h1><div class="meta">12월 16일 (수) · 다룬 날 · 12/15</div><p class="intro">어제는 Anthropic이 안전 관련 글 두 편을 냈고, Claude Code에는 MCP 이벤트 베타와 SSH 세션 정식 출시가 있었어요. 오늘은 이 세 가지를 쉬운 말로 정리했어요.</p></header>
 <nav class="toc" id="toc" aria-label="목차"><h2>목차</h2><ol><li><a href="#t01"><span class="no">01</span><span class="t">AI 회사 안에 &#x27;독립 평가자&#x27;를 두자는 7가지 원칙</span><i class="tdot" style="--tc:#FFD23D" aria-hidden="true"></i></a></li><li><a href="#t02"><span class="no">02</span><span class="t">Claude를 러시아 전쟁 인력 모집에 쓴 조직을 막았어요</span><i class="tdot" style="--tc:#FF8A4C" aria-hidden="true"></i></a></li><li><a href="#t03"><span class="no">03</span><span class="t">Claude Code가 이벤트를 듣고 먼저 움직이게 해 보세요</span><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></a></li></ol></nav>
-<section class="sec" id="t01" aria-labelledby="t01-h"><div class="sec-head"><div class="row"><span class="no">01</span><span class="tag" style="--tc:#FFD23D"><i></i>정책</span></div><h2 id="t01-h">AI 회사 안에 &#x27;독립 평가자&#x27;를 두자는 7가지 원칙</h2><p>Anthropic이 법을 만들 때 참고하라고 내놓은 제안이에요</p></div><div class="blocks"><p class="b-text">12월 15일 Anthropic이 최고 성능 AI를 만드는 회사 안에 독립 검증 기관(IVO)을 두는 법을 만들 때 담았으면 하는 원칙 7가지를 공개했어요. 글에서는 &quot;공개 대중이 개발사의 말만 믿어서는 안 된다&quot;는 취지로 필요성을 설명해요.</p>
+<section class="sec" id="t01" aria-labelledby="t01-h"><div class="sec-head"><div class="row"><span class="no">01</span><span class="tag" style="--tc:#FFD23D"><i></i>정책</span></div><h2 id="t01-h">AI 회사 안에 &#x27;독립 평가자&#x27;를 두자는 7가지 원칙</h2><p>Anthropic이 법을 만들 때 참고하라고 내놓은 제안이에요</p></div><div class="blocks"><p class="b-text">12월 15일 Anthropic이 원칙 7가지를 공개했어요. 최고 성능 AI를 만드는 회사 안에 독립 검증 기관(IVO)을 두는 법을 만들 때 담았으면 하는 내용이에요. 글은 &quot;공개 대중이 개발사의 말만 믿어서는 안 된다&quot;는 취지로 필요성을 설명해요.</p>
 <div class="b-steps" data-steps><h4 class="b-title">7가지 원칙</h4><div class="chips" role="tablist" aria-label="7가지 원칙"><button type="button" class="chip" role="tab" id="st1-t0" aria-controls="st1-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. 위험 범위</span></button><button type="button" class="chip" role="tab" id="st1-t1" aria-controls="st1-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 실무 점검</span></button><button type="button" class="chip" role="tab" id="st1-t2" aria-controls="st1-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. 정부의 대응</span></button><button type="button" class="chip" role="tab" id="st1-t3" aria-controls="st1-p3" aria-selected="false" tabindex="-1"><span class="n">4</span><span>4. 접근 권한</span></button><button type="button" class="chip" role="tab" id="st1-t4" aria-controls="st1-p4" aria-selected="false" tabindex="-1"><span class="n">5</span><span>5. 보고서 공개</span></button><button type="button" class="chip" role="tab" id="st1-t5" aria-controls="st1-p5" aria-selected="false" tabindex="-1"><span class="n">6</span><span>6. 독립성</span></button><button type="button" class="chip" role="tab" id="st1-t6" aria-controls="st1-p6" aria-selected="false" tabindex="-1"><span class="n">7</span><span>7. 평가자 늘리기</span></button></div><div class="step-panel" role="tabpanel" id="st1-p0" aria-labelledby="st1-t0"><h5>1. 위험 범위</h5><p>통제 상실, AI 연구 자동화, 생물무기, 공격적 사이버 작전, 모델 가중치 보안 등 정해진 큰 위험에 집중해요. 통제 상실과 AI 연구 자동화를 먼저 보고, 가장 앞선 개발사부터 시작해요.</p></div><div class="step-panel" role="tabpanel" id="st1-p1" aria-labelledby="st1-t1" hidden><h5>2. 실무 점검</h5><p>개발사가 자기 안전 정책을 지키는지, 그 정책이 위험을 얼마나 줄이는지 평가자가 독립적으로 판단해요.</p></div><div class="step-panel" role="tabpanel" id="st1-p2" aria-labelledby="st1-t2" hidden><h5>3. 정부의 대응</h5><p>평가자는 조언만 해요. 개발사가 먼저 고칠 기회를 갖고, 그래도 안 되면 정부가 벌금이나 법원 명령을 구할 수 있어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p3" aria-labelledby="st1-t3" hidden><h5>4. 접근 권한</h5><p>내부 안전 담당자에 준하는 접근(내부 모델, 충분한 컴퓨팅·시간, 기록)을 주되, 고객 데이터 등 좁은 범위는 개발사가 제외할 수 있어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p4" aria-labelledby="st1-t4" hidden><h5>5. 보고서 공개</h5><p>불리한 결과도 포함해 공개하고, 개발사는 오류 검토와 공개 답변만 할 수 있어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p5" aria-labelledby="st1-t5" hidden><h5>6. 독립성</h5><p>가능하면 개발사와 독립적으로 비용을 대고 평가자를 배정해요. 개발사가 직접 낼 땐 보수가 결과에 좌우되지 않게 해요.</p></div><div class="step-panel" role="tabpanel" id="st1-p6" aria-labelledby="st1-t6" hidden><h5>7. 평가자 늘리기</h5><p>위험별 면허, 시범 도입부터 단계적 확대, 선의의 발견에 대한 보호 등으로 평가 기관을 늘려요.</p></div></div>
 <div class="b-limits"><h4 class="b-title">글이 스스로 밝힌 한계</h4><ul><li>내장형 평가는 아직 실험적이라고 해요.</li><li>적용 기준(매출·AI 지출, 10^25 FLOP 초과 학습)은 &quot;불완전한 지표&quot;라고 인정해요.</li><li>정렬(alignment) 평가는 합의된 기준이 없어 더 주관적일 수 있어요.</li><li>이 원칙은 현재 시점의 견해라서 크게 바뀔 수 있다고 해요.</li></ul></div>
 <div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>법안이 아니라 Anthropic이 낸 원칙 제안이에요. 실제 제도로 이어진다는 뜻은 아니에요.</p></div>
@@ -393,13 +466,13 @@ try{if(!swaiPhone())location.replace('pc.html'+location.hash);}catch(e){}</scrip
 <p class="b-text">Anthropic은 계정을 막고, 전담 정책·탐지·검토 절차를 만들었으며, 다른 플랫폼과 당국에 지표를 공유했다고 밝혔어요. Meta도 이 조직 네트워크를 정책 위반으로 삭제했다고 보고서는 전해요.</p>
 <div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>위 내용은 모두 Anthropic 보고서 기준이에요. 피해자 수치(입대 1명 등)는 기록된 범위만이에요.</p></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia" target="_blank" rel="noopener noreferrer">Anthropic 뉴스: Disrupting the use of Claude in a deceptive recruitment operation</a></li></ul></div></div></section>
-<section class="sec" id="t03" aria-labelledby="t03-h"><div class="sec-head"><div class="row"><span class="no">03</span><span class="tag" style="--tc:#C6FF3D"><i></i>활용</span></div><h2 id="t03-h">Claude Code가 이벤트를 듣고 먼저 움직이게 해 보세요</h2><p>MCP events 베타와 SSH 세션 정식 출시 정리</p></div><div class="blocks"><p class="b-text">12월 15일 Claude Code에 MCP events가 베타로 들어왔어요. 이벤트를 내보내는 MCP 서버가 있으면 Claude Code가 구독해서, 예를 들어 빌드가 끝났을 때 반응할 수 있어요. Pro, Max, Ultra 요금제에서 직접 켜야 하는 옵트인 베타예요.</p>
+<section class="sec" id="t03" aria-labelledby="t03-h"><div class="sec-head"><div class="row"><span class="no">03</span><span class="tag" style="--tc:#C6FF3D"><i></i>활용</span></div><h2 id="t03-h">Claude Code가 이벤트를 듣고 먼저 움직이게 해 보세요</h2><p>MCP events 베타와 SSH 세션 정식 출시 정리</p></div><div class="blocks"><p class="b-text">12월 15일 Claude Code에 MCP events가 베타로 들어왔어요. MCP 이벤트는 앱 푸시 알림 같은 거예요. 이벤트를 내보내는 MCP 서버가 있으면 Claude Code가 구독해서, 예를 들어 빌드가 끝났을 때 반응할 수 있어요. Pro, Max, Ultra 요금제에서 직접 켜야 하는 옵트인 베타예요.</p>
 <div class="b-steps" data-steps><h4 class="b-title">켜는 법 3단계</h4><div class="chips" role="tablist" aria-label="켜는 법 3단계"><button type="button" class="chip" role="tab" id="st2-t0" aria-controls="st2-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. 버전 확인</span></button><button type="button" class="chip" role="tab" id="st2-t1" aria-controls="st2-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 환경 변수</span></button><button type="button" class="chip" role="tab" id="st2-t2" aria-controls="st2-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. 로컬 터미널에서 실행</span></button></div><div class="step-panel" role="tabpanel" id="st2-p0" aria-labelledby="st2-t0"><h5>1. 버전 확인</h5><p>Claude Code v2.1.345 이상이 필요해요.</p></div><div class="step-panel" role="tabpanel" id="st2-p1" aria-labelledby="st2-t1" hidden><h5>2. 환경 변수</h5><p>CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 을 설정해요.</p></div><div class="step-panel" role="tabpanel" id="st2-p2" aria-labelledby="st2-t2" hidden><h5>3. 로컬 터미널에서 실행</h5><p>로컬 터미널에서 Claude Code를 시작해요. 이벤트를 내보내는 MCP 서버가 따로 필요해요.</p></div></div>
 <p class="b-text">같은 날 Claude Desktop의 Code 탭 SSH 세션이 정식 출시됐어요. 환경 선택기에서 &quot;Add SSH connection&quot;으로 내가 관리하는 원격 컴퓨터(Linux, macOS, Windows)를 골라 Claude Code를 돌릴 수 있고, Pro·Max·Ultra·Team·Enterprise에서 쓸 수 있어요.</p>
 <div class="b-limits"><h4 class="b-title">주의</h4><ul><li>MCP events는 베타라서 피드백에 따라 바뀔 수 있어요.</li><li>어떤 MCP 서버가 이벤트를 지원하는지, 이벤트 종류는 공지에 없어요(확인 안 됨).</li><li>SSH 세션은 원격 컴퓨터에서 내 계정 권한으로 명령을 실행하니 믿을 수 있는 컴퓨터에서만 쓰세요.</li></ul></div>
 <div class="b-prompts"><div class="prompt"><div class="ph"><h5>MCP 서버 이벤트 지원 확인</h5><button type="button" class="copy">복사</button></div><pre><code>내가 연결해 둔 MCP 서버 목록을 보고, 각각이 이벤트를 내보내는지 공식 문서(code.claude.com/docs/en/mcp#mcp-events) 기준으로 확인해 줘. 지원하는 것이 있으면 어떤 상황에 쓸 수 있을지 쉬운 말로 알려 주고, 설정을 바꾸기 전에 나에게 확인받아 줘.</code></pre></div><div class="prompt"><div class="ph"><h5>원격 컴퓨터 쓰기 전 점검</h5><button type="button" class="copy">복사</button></div><pre><code>Claude Desktop의 SSH 세션으로 원격 컴퓨터에서 Claude Code를 쓰려고 해. 그 컴퓨터에서 Claude가 내 계정 권한으로 실행할 수 있는 일과 주의할 점을 체크리스트로 정리해 줘.</code></pre></div></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://claude.com/changelog/mcp-event-subscriptions-in-claude-code" target="_blank" rel="noopener noreferrer">Claude Changelog: MCP events are now in beta in Claude Code</a></li><li><a href="https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available" target="_blank" rel="noopener noreferrer">Claude Changelog: SSH sessions in Claude Desktop are now generally available</a></li></ul></div></div></section>
-<footer class="end"><h2>내일 아침 7시에 또 올라와요</h2><p>12월 16일 (수) · 읽어 주셔서 고마워요.</p><div class="endnav"><a class="btn grow" href="../2026-12-15/phone.html">← 전날 · 12월 15일 (화)</a><a class="btn grow" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn grow" href="../../index.html">목록으로</a></div><div class="upd">2026-12-16 07:00 업데이트</div></footer>
+<footer class="end"><h2>내일 아침 7시에 또 만나요 👋</h2><p>12월 16일 (수) · 읽어 주셔서 고마워요.</p><div class="endnav"><a class="btn grow" href="../2026-12-15/phone.html">← 전날 · 12월 15일 (화)</a><a class="btn grow" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn grow" href="../../index.html">목록으로</a></div><div class="upd">2026-12-16 07:00 업데이트</div></footer>
 </main>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#09090C">
-<title>AI 현황 · 12월 15일 (화) (컴퓨터판)</title>
+<title>SwAI NEWS · 12월 15일 (화) (컴퓨터판)</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -337,8 +337,6 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
 /* 스크롤하면 떠오르는 카드 */
 @media (prefers-reduced-motion:no-preference){
  @supports ((animation-timeline:view()) and (animation-range:entry)){
-  .cardx,.rowx,.toc a,.toc-card,.card,.num,.cmp .side,details.rk,details.dt,.prompt,.flip,.b-limits,.b-note,.step-panel,.gh-side,.sec-head,h2.sh{
-   animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
  }
 }
 @keyframes rise{from{opacity:0;translate:0 32px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
@@ -359,6 +357,81 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
 }
 @keyframes vt-out{to{opacity:0;scale:1.12;filter:blur(10px)}}
 @keyframes vt-in{from{opacity:0;scale:.92;filter:blur(8px)}}
+
+/* ===== 첫 화면: 사이드바(PC)/위쪽 탭(폰), 토글 스위치, 카드 격자 ===== */
+.shell{max-width:1240px;margin:0 auto;padding:0 20px}
+.snav-logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;letter-spacing:.06em;text-decoration:none;color:var(--text)}
+.snav-logo b{color:var(--accent);font-weight:700}
+.snav ul{list-style:none}
+.snav ul a{text-decoration:none;color:var(--muted);font-weight:700;transition:color .2s,background .2s,box-shadow .2s}
+.snav .n,.snav .c{font-family:var(--disp)}
+.snav-upd{color:var(--muted);font-size:.8125rem;margin-top:6px}
+.mswitch{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0;background:none;border:0;color:var(--text);font-weight:700;font-size:.9375rem;text-align:left}
+.sw-t{position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--line);transition:background .25s,box-shadow .25s}
+.sw-t i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#E8E8EE;transition:translate .3s cubic-bezier(.3,1.5,.5,1),background .25s}
+.mswitch[aria-checked=true] .sw-t{background:var(--accent);border-color:var(--accent);box-shadow:0 0 18px -4px rgba(198,255,61,.8)}
+.mswitch[aria-checked=true] .sw-t i{translate:20px 0;background:#0A0B05}
+.mswitch:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){.snav-set .mswitch,.fset{display:none}}
+.fset{margin:28px 0 0;padding:6px 18px;border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.03)}
+.smain{min-width:0;padding-bottom:20px}
+.blk{padding:6px 0 30px;scroll-margin-top:24px}
+.blk h2.sh{display:flex;align-items:baseline;gap:10px;margin:14px 0 16px;font-size:.875rem;color:var(--text)}
+.blk h2.sh .n{color:var(--accent);font-size:.8125rem}
+.smain .today .stretch{font-size:clamp(1.5rem,2.4vw,2.125rem);line-height:1.25}
+.smain .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.smain .rowx{display:block;padding:18px 18px 16px;min-height:132px}
+.smain .rowx .stretch{display:flex;flex-direction:column;gap:6px;height:100%}
+.smain .rowx .d{font-family:var(--disp);font-size:.8125rem;color:var(--accent);font-weight:600}
+.smain .rowx .th{white-space:normal;color:var(--text);font-weight:700;font-size:1.0625rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.smain .rowx .dots{display:flex;gap:7px;margin-top:auto;padding-top:10px}
+.wkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.wkgrid .wk{margin:0}
+.smain .foot-note{padding:22px 0 48px}
+@media (min-width:1000px){
+ .shell{display:grid;grid-template-columns:232px minmax(0,1fr);gap:44px;align-items:start}
+ .snav{position:sticky;top:24px;display:flex;flex-direction:column;gap:22px;padding:22px 16px 18px;min-height:calc(100svh - 48px);
+  border:1px solid var(--line);border-radius:24px;background:rgba(19,19,24,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+ .snav-logo{padding:0 8px}
+ .snav ul{display:flex;flex-direction:column;gap:4px}
+ .snav ul a{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:14px}
+ .snav ul a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+ .snav ul a[aria-current=true]{color:var(--text);background:linear-gradient(90deg,rgba(198,255,61,.14),rgba(198,255,61,.02))}
+ .snav ul a[aria-current=true]::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+ .snav .n{font-size:.75rem;color:var(--muted);width:1.6em}
+ .snav a[aria-current=true] .n{color:var(--accent)}
+ .snav .c{margin-left:auto;font-size:.75rem;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted)}
+ .t-short{display:none}
+ .snav-set{margin-top:auto;padding:14px 8px 0;border-top:1px solid var(--line)}
+ .fset{display:none}
+ .smain{padding-top:24px}
+}
+@media (max-width:999px){
+ .snav{position:sticky;top:0;z-index:30;margin:0 -20px 6px;padding:10px 16px;background:rgba(9,9,12,.74);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+ .snav-logo,.snav .n,.snav .c,.t-long,.snav-set{display:none}
+ .snav ul{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+ .snav ul::-webkit-scrollbar{display:none}
+ .snav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+ .snav ul a[aria-current=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);box-shadow:0 0 22px -6px rgba(198,255,61,.8)}
+ .blk{scroll-margin-top:76px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* ===== 스크롤에 맞춘 카드 전환: 기울어져 떠오르고, 나갈 땐 작아지며 흐려짐 ===== */
+.blk,.rows,.wkgrid,.blocks,.b-cards,.b-numbers,.toc ol,.toc-grid,.gh-months{perspective:1200px}
+@media (prefers-reduced-motion:no-preference){
+ @supports ((animation-timeline:view()) and (animation-range:entry)){
+  .cardx,.rowx,.toc a,.toc-card,.card,.num,.cmp .side,details.rk,details.dt,.prompt,.flip,.b-limits,.b-note,.step-panel,.gh-side{
+   transform-origin:50% 100%;animation:rise3d linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  .smain .cardx,.smain .rowx{animation:card-io linear both;animation-timeline:view();animation-range:normal}
+  .blk h2.sh,.sec-head h2{animation:wipe linear both;animation-timeline:view();animation-range:entry 10% entry 90%}
+ }
+}
+@keyframes rise3d{from{opacity:0;translate:0 56px;scale:.94;rotate:x 16deg;filter:blur(5px)}to{opacity:1;translate:0 0;scale:1;rotate:x 0deg;filter:blur(0)}}
+@keyframes card-io{
+ entry 0%{opacity:0;translate:0 90px;scale:.9;rotate:x 20deg;filter:blur(8px)}
+ entry 100%,exit 0%{opacity:1;translate:0 0;scale:1;rotate:x 0deg;filter:blur(0)}
+ exit 100%{opacity:0;translate:0 -40px;scale:.92;rotate:x -10deg;filter:blur(6px)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
 </style>
 <script>try{if(localStorage.getItem('swai.still')==='1')document.documentElement.classList.add('still');}catch(e){}
 function swaiPhone(){
@@ -371,15 +444,15 @@ try{return window.matchMedia('(max-width: 767px)').matches;}catch(e){return fals
 try{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}</script>
 </head>
 <body class="pc">
-<header class="top"><a href="../../index.html">목록</a><span class="brand">AI 현황 · 12월 15일 (화)</span><a href="phone.html" data-view="phone">폰으로 보기</a><a href="index.html" data-auto>자동으로 보기</a></header>
-<main class="deck" id="deck"><section class="slide" id="s1" aria-label="표지"><div class="slide-in cover"><div class="kicker">AI 현황 · 일간</div><h1>Gemini agent 등장, Claude는 대화 안에서 디자인·위젯까지</h1><div class="meta">12월 15일 (화) · 다룬 날 · 12/14</div><p class="intro">어제는 Google이 스스로 움직이는 Gemini agent를 내놓았고, Claude에는 대화 안 디자인 기능과 홈 화면 위젯 베타가 들어왔어요. VS Code에서 터미널 오류를 바로 물어보는 기능도 쓸 수 있어요.</p><div class="actions"><button type="button" class="btn primary" data-go="2">목차 보기</button></div></div></section>
+<header class="top"><a href="../../index.html">목록</a><span class="brand">SwAI · 12월 15일 (화)</span><a href="phone.html" data-view="phone">폰으로 보기</a><a href="index.html" data-auto>자동으로 보기</a></header>
+<main class="deck" id="deck"><section class="slide" id="s1" aria-label="표지"><div class="slide-in cover"><div class="kicker">SwAI NEWS · 일간</div><h1>Gemini agent 등장, Claude는 대화 안에서 디자인·위젯까지</h1><div class="meta">12월 15일 (화) · 다룬 날 · 12/14</div><p class="intro">어제는 Google이 스스로 움직이는 Gemini agent를 내놓았고, Claude에는 대화 안 디자인 기능과 홈 화면 위젯 베타가 들어왔어요. VS Code에서 터미널 오류를 바로 물어보는 기능도 쓸 수 있어요.</p><div class="actions"><button type="button" class="btn primary" data-go="2">목차 보기</button></div></div></section>
 <section class="slide" id="s2" aria-label="목차"><div class="slide-in"><h2 class="slide-title">목차</h2><div class="toc-grid"><button type="button" class="toc-card" data-go="3"><span class="no">01</span><span class="tag" style="--tc:#4CB6FF"><i></i>Google</span><b>Gemini agent, 아침 브리핑과 백그라운드 작업을 맡겨 보세요</b><span class="sub">Gemini 앱에 스스로 움직이는 Agent 탭과 새 Gemini 4 Live가 나왔어요</span></button><button type="button" class="toc-card" data-go="4"><span class="no">02</span><span class="tag" style="--tc:#FF8A4C"><i></i>Anthropic</span><b>Claude 업데이트 셋: 대화 안 디자인, Plugins API, 홈 화면 위젯</b><span class="sub">12월 13~14일 Anthropic 공지에 올라온 변경이에요</span></button><button type="button" class="toc-card" data-go="5"><span class="no">03</span><span class="tag" style="--tc:#C6FF3D"><i></i>활용</span><b>VS Code에서 &quot;빌드 왜 실패했어?&quot;라고 바로 물어보세요</b><span class="sub">오류를 복사해 붙이지 않아도 Claude가 터미널 기록을 읽어요</span></button></div></div></section>
 <section class="slide" id="s3" aria-label="Gemini agent, 아침 브리핑과 백그라운드 작업을 맡겨 보세요"><div class="slide-in"><div class="sec-head"><div class="row"><span class="no">01</span><span class="tag" style="--tc:#4CB6FF"><i></i>Google</span></div><h2>Gemini agent, 아침 브리핑과 백그라운드 작업을 맡겨 보세요</h2><p>Gemini 앱에 스스로 움직이는 Agent 탭과 새 Gemini 4 Live가 나왔어요</p></div><div class="blocks"><p class="b-text">Google이 12월 14일 <strong>Gemini agent</strong>와 <strong>Gemini 4 Live</strong>를 공개했어요(The Decoder 기사 기준). Gemini 앱 왼쪽 메뉴의 &quot;Agent&quot; 탭에서 열 수 있고, 질문·계획·백그라운드 작업이 한 대화에 이어져요.</p>
 <ul class="b-list"><li><strong>아침 브리핑</strong>: 매일 아침 우선순위, 일정 충돌, 중요한 받은편지함·캘린더 항목을 요약해요.</li><li><strong>먼저 알림</strong>: 낮에는 조용히 있다가 급한 일(곧 낼 청구서, 겹친 약속, 빠진 렌터카 예약 등)만 알려요.</li><li><strong>Gemini 4 Live</strong>: 카메라나 화면을 공유하며 작업을 시작하면 백그라운드에서 계속 진행해요.</li></ul>
 <div class="b-steps" data-steps><h4 class="b-title">써 보는 순서</h4><div class="chips" role="tablist" aria-label="써 보는 순서"><button type="button" class="chip" role="tab" id="st1-t0" aria-controls="st1-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. Agent 탭 열기</span></button><button type="button" class="chip" role="tab" id="st1-t1" aria-controls="st1-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 연결할 앱 고르기</span></button><button type="button" class="chip" role="tab" id="st1-t2" aria-controls="st1-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. 말투·알림 정하기</span></button><button type="button" class="chip" role="tab" id="st1-t3" aria-controls="st1-p3" aria-selected="false" tabindex="-1"><span class="n">4</span><span>4. 진행 확인</span></button></div><div class="step-panel" role="tabpanel" id="st1-p0" aria-labelledby="st1-t0"><h5>1. Agent 탭 열기</h5><p>Gemini 앱 왼쪽 메뉴에서 Agent를 열어요. 지원 지역은 아래에 있어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p1" aria-labelledby="st1-t1" hidden><h5>2. 연결할 앱 고르기</h5><p>Gmail, Calendar, Drive, Photos 중 쓸 앱만 골라 연결해요(Personal Intelligence).</p></div><div class="step-panel" role="tabpanel" id="st1-p2" aria-labelledby="st1-t2" hidden><h5>3. 말투·알림 정하기</h5><p>어떤 방식으로 알려 줄지 평소 말처럼 적어 두면 돼요.</p></div><div class="step-panel" role="tabpanel" id="st1-p3" aria-labelledby="st1-t3" hidden><h5>4. 진행 확인</h5><p>&quot;Activity&quot;에서 진행 상황을 보고 언제든 직접 이어받을 수 있어요.</p></div></div>
 <div class="b-limits"><h4 class="b-title">범위와 주의</h4><ul><li>Agent 탭은 미국, 캐나다, 호주, 한국에 먼저 열려요. 다른 나라는 내년 초 예정이에요.</li><li>Gemini Live 기능은 Android·iOS에서 70개 넘는 언어로 전 세계에 나가요.</li><li>메시지 보내기, 결제 같은 중요한 단계는 음성이나 탭으로 직접 확인해야 해요.</li><li>요금제 조건은 기사에 나오지 않아 확인 안 됨.</li></ul></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/" target="_blank" rel="noopener noreferrer">The Decoder: Google&#x27;s new Gemini agent and Gemini 4 Live</a></li></ul></div></div></div></section>
-<section class="slide" id="s4" aria-label="Claude 업데이트 셋: 대화 안 디자인, Plugins API, 홈 화면 위젯"><div class="slide-in"><div class="sec-head"><div class="row"><span class="no">02</span><span class="tag" style="--tc:#FF8A4C"><i></i>Anthropic</span></div><h2>Claude 업데이트 셋: 대화 안 디자인, Plugins API, 홈 화면 위젯</h2><p>12월 13~14일 Anthropic 공지에 올라온 변경이에요</p></div><div class="blocks"><div class="b-cards"><div class="card"><span class="tag" style="--tc:#9A9AA6"><i></i>12/14</span><h4>대화 안에서 디자인</h4><p>일반 Claude 대화에서 아이디어를 바로 디자인으로 만들 수 있어요. 별도 사이트 claude.ai/design은 12월 14일에 닫혔어요.</p></div><div class="card"><span class="tag" style="--tc:#9A9AA6"><i></i>12/14</span><h4>조직 Home 페이지</h4><p>조직 설정에 다음 할 일을 한 페이지에 모아 보여 주는 Home이 생겼어요.</p></div><div class="card"><span class="tag" style="--tc:#9A9AA6"><i></i>개발자</span><h4>Plugins API 정식</h4><p>베타 헤더 없이 쓸 수 있어요. Enterprise 조직은 플러그인 목록 조회, 자체 파이프라인 새 버전 게시, 사용자 권한 관리를 API로 해요.</p></div><div class="card"><span class="tag" style="--tc:#9A9AA6"><i></i>12/14</span><h4>홈 화면 위젯(베타)</h4><p>말로 설명하면 iPhone·iPad 홈 화면 위젯을 만들어 줘요. Pro, Max, Ultra, iOS/iPadOS 26.4 필요.</p></div></div>
+<section class="slide" id="s4" aria-label="Claude 업데이트 셋: 대화 안 디자인, Plugins API, 홈 화면 위젯"><div class="slide-in"><div class="sec-head"><div class="row"><span class="no">02</span><span class="tag" style="--tc:#FF8A4C"><i></i>Anthropic</span></div><h2>Claude 업데이트 셋: 대화 안 디자인, Plugins API, 홈 화면 위젯</h2><p>12월 13~14일 Anthropic 공지에 올라온 변경이에요</p></div><div class="blocks"><div class="b-cards"><div class="card"><span class="tag" style="--tc:#9A9AA6"><i></i>12/14</span><h4>대화 안에서 디자인</h4><p>일반 Claude 대화에서 아이디어를 바로 디자인으로 만들 수 있어요. 별도 사이트 claude.ai/design은 12월 14일에 닫혔어요.</p></div><div class="card"><span class="tag" style="--tc:#9A9AA6"><i></i>12/14</span><h4>조직 Home 페이지</h4><p>조직 설정에 다음 할 일을 한 페이지에 모아 보여 주는 Home이 생겼어요.</p></div><div class="card"><span class="tag" style="--tc:#9A9AA6"><i></i>개발자</span><h4>Plugins API 정식</h4><p>베타 헤더 없이 쓸 수 있어요. Enterprise 조직은 플러그인 목록 조회, 자체 파이프라인 새 버전 게시, 사용자 권한 관리를 API로 할 수 있어요.</p></div><div class="card"><span class="tag" style="--tc:#9A9AA6"><i></i>12/14</span><h4>홈 화면 위젯(베타)</h4><p>말로 설명하면 iPhone·iPad 홈 화면 위젯을 만들어 줘요. Pro, Max, Ultra 요금제와 iOS/iPadOS 26.4가 필요해요.</p></div></div>
 <div class="b-limits"><h4 class="b-title">위젯의 한계(MacRumors 기사 기준)</h4><ul><li>위젯 하나는 연결된 앱 하나 또는 허용한 웹사이트만 써요.</li><li>앱을 닫아 두면 보통 15~60분마다 새로고침하고, 앱을 7일 안 열면 갱신이 멈춰요.</li><li>위젯 하나가 기기당 하루 30번까지 Claude를 호출해요. 사용 한도에도 포함돼요.</li><li>대부분의 금융·건강·피트니스 앱은 쓸 수 없어요.</li></ul></div>
 <div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>Plugins API에서 `content_scan.reason` 값이 하이픈 대신 밑줄(예: credential_exposure)로 바뀌었어요. 이 값을 비교하는 코드가 있으면 확인하세요.</p></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://releasebot.io/updates/anthropic" target="_blank" rel="noopener noreferrer">Releasebot: Anthropic 12월 업데이트 모음(공식 릴리스 노트 인용)</a></li><li><a href="https://www.macrumors.com/2026/12/14/claude-custom-home-screen-widgets-iphone/" target="_blank" rel="noopener noreferrer">MacRumors: Claude custom Home Screen widgets</a></li></ul></div></div></div></section>
@@ -388,7 +461,7 @@ try{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}</scr
 <div class="b-limits"><h4 class="b-title">주의</h4><ul><li>Auto, Plan, Bypass 권한 모드에서는 묻지 않고 조회할 수 있어요. Manual, Accept edits 모드에서는 먼저 물어요.</li><li>제3자 제공자를 쓰거나 텔레메트리를 끈 환경 등 일부 설정에서는 쓸 수 없어요.</li><li>터미널에 비밀번호·키가 찍혔다면 접근을 끄거나 승인 모드로 쓰세요.</li></ul></div>
 <div class="b-prompts"><div class="prompt"><div class="ph"><h5>빌드 실패 원인</h5><button type="button" class="copy">복사</button></div><pre><code>방금 터미널에서 실패한 빌드의 원인을 찾아 줘. 가장 가능성 높은 원인 하나와 고치는 방법을 먼저 알려 주고, 파일을 바꾸기 전에 나에게 확인받아 줘.</code></pre></div><div class="prompt"><div class="ph"><h5>열린 파일과 함께 보기</h5><button type="button" class="copy">복사</button></div><pre><code>지금 열려 있는 탭의 파일들과 마지막 터미널 오류를 같이 보고, 오류가 어느 파일의 어느 부분 때문인지 쉬운 말로 설명해 줘.</code></pre></div></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://claude.com/changelog/vs-code-reads-terminal-and-tabs" target="_blank" rel="noopener noreferrer">Claude Changelog: VS Code reads terminal and tabs</a></li></ul></div></div></div></section>
-<section class="slide" id="s6" aria-label="끝"><div class="slide-in endwrap"><h2>내일 아침 7시에 또 올라와요</h2><p>12월 15일 (화) · 읽어 주셔서 고마워요.</p><div class="endnav"><a class="btn grow" href="../2026-12-14/pc.html">← 전날 · 12월 14일 (월)</a><a class="btn grow" href="../2026-12-16/pc.html">다음날 · 12월 16일 (수) →</a><button type="button" class="btn grow" data-go="2">목차로</button><a class="btn grow" href="../../index.html">목록으로</a></div><div class="upd">2026-12-15 23:10 업데이트</div></div></section></main>
+<section class="slide" id="s6" aria-label="끝"><div class="slide-in endwrap"><h2>내일 아침 7시에 또 만나요 👋</h2><p>12월 15일 (화) · 읽어 주셔서 고마워요.</p><div class="endnav"><a class="btn grow" href="../2026-12-14/pc.html">← 전날 · 12월 14일 (월)</a><a class="btn grow" href="../2026-12-16/pc.html">다음날 · 12월 16일 (수) →</a><button type="button" class="btn grow" data-go="2">목차로</button><a class="btn grow" href="../../index.html">목록으로</a></div><div class="upd">2026-12-15 23:10 업데이트</div></div></section></main>
 <button type="button" id="prev" class="side-btn l" aria-label="이전 장">‹</button><button type="button" id="next" class="side-btn r" aria-label="다음 장">›</button>
 <footer class="foot"><nav class="dots" aria-label="장 이동"><button type="button" class="dot" aria-label="1번째 장: 표지"></button><button type="button" class="dot" aria-label="2번째 장: 목차"></button><button type="button" class="dot" aria-label="3번째 장: 01 Gemini agent, 아침 브리핑과 백그라운드 작업을 맡겨 보세요"></button><button type="button" class="dot" aria-label="4번째 장: 02 Claude 업데이트 셋: 대화 안 디자인, Plugins API, 홈 화면 위젯"></button><button type="button" class="dot" aria-label="5번째 장: 03 VS Code에서 &quot;빌드 왜 실패했어?&quot;라고 바로 물어보세요"></button><button type="button" class="dot" aria-label="6번째 장: 끝"></button></nav><span id="counter" aria-live="polite"></span></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>

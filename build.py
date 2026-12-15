@@ -843,8 +843,6 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
 /* 스크롤하면 떠오르는 카드 */
 @media (prefers-reduced-motion:no-preference){
  @supports ((animation-timeline:view()) and (animation-range:entry)){
-  .cardx,.rowx,.toc a,.toc-card,.card,.num,.cmp .side,details.rk,details.dt,.prompt,.flip,.b-limits,.b-note,.step-panel,.gh-side,.sec-head,h2.sh{
-   animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
  }
 }
 @keyframes rise{from{opacity:0;translate:0 32px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
@@ -865,6 +863,81 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
 }
 @keyframes vt-out{to{opacity:0;scale:1.12;filter:blur(10px)}}
 @keyframes vt-in{from{opacity:0;scale:.92;filter:blur(8px)}}
+
+/* ===== 첫 화면: 사이드바(PC)/위쪽 탭(폰), 토글 스위치, 카드 격자 ===== */
+.shell{max-width:1240px;margin:0 auto;padding:0 20px}
+.snav-logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;letter-spacing:.06em;text-decoration:none;color:var(--text)}
+.snav-logo b{color:var(--accent);font-weight:700}
+.snav ul{list-style:none}
+.snav ul a{text-decoration:none;color:var(--muted);font-weight:700;transition:color .2s,background .2s,box-shadow .2s}
+.snav .n,.snav .c{font-family:var(--disp)}
+.snav-upd{color:var(--muted);font-size:.8125rem;margin-top:6px}
+.mswitch{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0;background:none;border:0;color:var(--text);font-weight:700;font-size:.9375rem;text-align:left}
+.sw-t{position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--line);transition:background .25s,box-shadow .25s}
+.sw-t i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#E8E8EE;transition:translate .3s cubic-bezier(.3,1.5,.5,1),background .25s}
+.mswitch[aria-checked=true] .sw-t{background:var(--accent);border-color:var(--accent);box-shadow:0 0 18px -4px rgba(198,255,61,.8)}
+.mswitch[aria-checked=true] .sw-t i{translate:20px 0;background:#0A0B05}
+.mswitch:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){.snav-set .mswitch,.fset{display:none}}
+.fset{margin:28px 0 0;padding:6px 18px;border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.03)}
+.smain{min-width:0;padding-bottom:20px}
+.blk{padding:6px 0 30px;scroll-margin-top:24px}
+.blk h2.sh{display:flex;align-items:baseline;gap:10px;margin:14px 0 16px;font-size:.875rem;color:var(--text)}
+.blk h2.sh .n{color:var(--accent);font-size:.8125rem}
+.smain .today .stretch{font-size:clamp(1.5rem,2.4vw,2.125rem);line-height:1.25}
+.smain .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.smain .rowx{display:block;padding:18px 18px 16px;min-height:132px}
+.smain .rowx .stretch{display:flex;flex-direction:column;gap:6px;height:100%}
+.smain .rowx .d{font-family:var(--disp);font-size:.8125rem;color:var(--accent);font-weight:600}
+.smain .rowx .th{white-space:normal;color:var(--text);font-weight:700;font-size:1.0625rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.smain .rowx .dots{display:flex;gap:7px;margin-top:auto;padding-top:10px}
+.wkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.wkgrid .wk{margin:0}
+.smain .foot-note{padding:22px 0 48px}
+@media (min-width:1000px){
+ .shell{display:grid;grid-template-columns:232px minmax(0,1fr);gap:44px;align-items:start}
+ .snav{position:sticky;top:24px;display:flex;flex-direction:column;gap:22px;padding:22px 16px 18px;min-height:calc(100svh - 48px);
+  border:1px solid var(--line);border-radius:24px;background:rgba(19,19,24,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+ .snav-logo{padding:0 8px}
+ .snav ul{display:flex;flex-direction:column;gap:4px}
+ .snav ul a{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:14px}
+ .snav ul a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+ .snav ul a[aria-current=true]{color:var(--text);background:linear-gradient(90deg,rgba(198,255,61,.14),rgba(198,255,61,.02))}
+ .snav ul a[aria-current=true]::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+ .snav .n{font-size:.75rem;color:var(--muted);width:1.6em}
+ .snav a[aria-current=true] .n{color:var(--accent)}
+ .snav .c{margin-left:auto;font-size:.75rem;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted)}
+ .t-short{display:none}
+ .snav-set{margin-top:auto;padding:14px 8px 0;border-top:1px solid var(--line)}
+ .fset{display:none}
+ .smain{padding-top:24px}
+}
+@media (max-width:999px){
+ .snav{position:sticky;top:0;z-index:30;margin:0 -20px 6px;padding:10px 16px;background:rgba(9,9,12,.74);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+ .snav-logo,.snav .n,.snav .c,.t-long,.snav-set{display:none}
+ .snav ul{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+ .snav ul::-webkit-scrollbar{display:none}
+ .snav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+ .snav ul a[aria-current=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);box-shadow:0 0 22px -6px rgba(198,255,61,.8)}
+ .blk{scroll-margin-top:76px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* ===== 스크롤에 맞춘 카드 전환: 기울어져 떠오르고, 나갈 땐 작아지며 흐려짐 ===== */
+.blk,.rows,.wkgrid,.blocks,.b-cards,.b-numbers,.toc ol,.toc-grid,.gh-months{perspective:1200px}
+@media (prefers-reduced-motion:no-preference){
+ @supports ((animation-timeline:view()) and (animation-range:entry)){
+  .cardx,.rowx,.toc a,.toc-card,.card,.num,.cmp .side,details.rk,details.dt,.prompt,.flip,.b-limits,.b-note,.step-panel,.gh-side{
+   transform-origin:50% 100%;animation:rise3d linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  .smain .cardx,.smain .rowx{animation:card-io linear both;animation-timeline:view();animation-range:normal}
+  .blk h2.sh,.sec-head h2{animation:wipe linear both;animation-timeline:view();animation-range:entry 10% entry 90%}
+ }
+}
+@keyframes rise3d{from{opacity:0;translate:0 56px;scale:.94;rotate:x 16deg;filter:blur(5px)}to{opacity:1;translate:0 0;scale:1;rotate:x 0deg;filter:blur(0)}}
+@keyframes card-io{
+ entry 0%{opacity:0;translate:0 90px;scale:.9;rotate:x 20deg;filter:blur(8px)}
+ entry 100%,exit 0%{opacity:1;translate:0 0;scale:1;rotate:x 0deg;filter:blur(0)}
+ exit 100%{opacity:0;translate:0 -40px;scale:.92;rotate:x -10deg;filter:blur(6px)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
 """
 
 JS_COMMON = r"""
@@ -1012,9 +1085,20 @@ if(more){more.addEventListener('click',function(){
   Array.prototype.forEach.call(document.querySelectorAll('li[data-extra]'),function(li){li.hidden=false;});
   more.hidden=true;
 });}
-var still=document.getElementById('still');
-function lab(){still.textContent=document.documentElement.classList.contains('still')?'배경 움직임 켜기':'배경 움직임 끄기';}
-if(still){lab();still.addEventListener('click',function(){var on=document.documentElement.classList.toggle('still');try{localStorage.setItem('swai.still',on?'1':'0');}catch(e){}lab();});}
+var root=document.documentElement,sws=document.querySelectorAll('.mswitch');
+function sync(){var on=!root.classList.contains('still');Array.prototype.forEach.call(sws,function(b){b.setAttribute('aria-checked',on?'true':'false');});}
+Array.prototype.forEach.call(sws,function(b){b.addEventListener('click',function(){var st=root.classList.toggle('still');try{localStorage.setItem('swai.still',st?'1':'0');}catch(e){}sync();});});
+sync();
+var links=Array.prototype.slice.call(document.querySelectorAll('.snav ul a'));
+function mark(id){links.forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
+var hold=0;
+links.forEach(function(a){a.addEventListener('click',function(){mark(a.getAttribute('href').slice(1));hold=Date.now()+1200;});});
+function atEnd(){return innerHeight+scrollY>=document.documentElement.scrollHeight-4;}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){if(Date.now()<hold||atEnd())return;es.forEach(function(e){if(e.isIntersecting)mark(e.target.id);});},{rootMargin:'-35% 0px -60% 0px'});
+  links.forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s)io.observe(s);});
+  addEventListener('scroll',function(){if(Date.now()>=hold&&atEnd()&&links.length)mark(links[links.length-1].getAttribute('href').slice(1));},{passive:true});
+}
 try{var ph=swaiPhone();Array.prototype.forEach.call(document.querySelectorAll('a[href$="/index.html"]'),function(a){var h=a.getAttribute('href');if(/^(days|weeks|github)\//.test(h))a.setAttribute('href',h.replace(/index\.html$/,ph?'phone.html':'pc.html'));});}catch(e){}
 })();
 """
@@ -1099,7 +1183,7 @@ def end_nav(issue, site, mode, other_btn=""):
 
 
 def end_text(issue):
-    return "내일 아침 7시에 또 올라와요" if issue["type"] == "daily" else "다음 주 월요일에 또 올라와요"
+    return "내일 아침 7시에 또 만나요 👋" if issue["type"] == "daily" else "다음 주 월요일에 또 몰아서 정리해 올게요 👋"
 
 
 def sec_head(i, s):
@@ -1125,7 +1209,7 @@ def build_pc(issue, site):
     titles = ["표지", "목차"]
     slides.append(
         '<section class="slide" id="s1" aria-label="표지"><div class="slide-in cover">'
-        '<div class="kicker">AI 현황 · %s</div><h1>%s</h1><div class="meta">%s · %s</div>'
+        '<div class="kicker">SwAI NEWS · %s</div><h1>%s</h1><div class="meta">%s · %s</div>'
         '<p class="intro">%s</p><div class="actions"><button type="button" class="btn primary" data-go="2">목차 보기</button></div>'
         '</div></section>' % (kicker(issue), rich(d["theme"]), esc(d["label"]), cover_meta(issue), rich(d["intro"])))
     toc = "".join(
@@ -1149,7 +1233,7 @@ def build_pc(issue, site):
     dots = "".join('<button type="button" class="dot" aria-label="%d번째 장: %s"></button>' % (k + 1, esc(t))
                    for k, t in enumerate(titles))
     body = (
-        '<header class="top"><a href="../../index.html">목록</a><span class="brand">AI 현황 · %s</span>'
+        '<header class="top"><a href="../../index.html">목록</a><span class="brand">SwAI · %s</span>'
         '<a href="phone.html" data-view="phone">폰으로 보기</a>'
         '<a href="index.html" data-auto>자동으로 보기</a></header>\n'
         '<main class="deck" id="deck">%s</main>\n'
@@ -1157,7 +1241,7 @@ def build_pc(issue, site):
         '<button type="button" id="next" class="side-btn r" aria-label="다음 장">›</button>\n'
         '<footer class="foot"><nav class="dots" aria-label="장 이동">%s</nav><span id="counter" aria-live="polite"></span></footer>'
         % (esc(d["label"]), "\n".join(slides), dots))
-    return shell("AI 현황 · %s (컴퓨터판)" % d["label"], "pc", CSS_BASE + CSS_PC, body, JS_COMMON + JS_PC + JS_VIEW, HEAD_PC)
+    return shell("SwAI NEWS · %s (컴퓨터판)" % d["label"], "pc", CSS_BASE + CSS_PC, body, JS_COMMON + JS_PC + JS_VIEW, HEAD_PC)
 
 
 def build_phone(issue, site):
@@ -1175,7 +1259,7 @@ def build_phone(issue, site):
            render_blocks(s, cx)) for i, s in enumerate(secs))
     body = (
         '<div class="bar"><div class="bar-in"><a class="bar-back" href="../../index.html" aria-label="목록">‹</a>'
-        '<span class="bar-title">AI 현황 · %s</span>'
+        '<span class="bar-title">SwAI · %s</span>'
         '<button type="button" class="bar-toc" id="tocBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">목차</button></div></div>\n'
         '<dialog id="sheet" aria-label="목차"><div class="sheet-in"><div class="sheet-head"><h2>목차</h2>'
         '<button type="button" class="sheet-close" aria-label="닫기">×</button></div><ol>%s</ol></div></dialog>\n'
@@ -1183,14 +1267,14 @@ def build_phone(issue, site):
         '<header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a>'
         '<a class="btn" href="pc.html" data-view="pc">컴퓨터로 보기</a>'
         '<a class="btn" href="index.html" data-auto>자동으로 보기</a></div>'
-        '<div class="kicker">AI 현황 · %s</div><h1>%s</h1><div class="meta">%s · %s</div><p class="intro">%s</p></header>\n'
+        '<div class="kicker">SwAI NEWS · %s</div><h1>%s</h1><div class="meta">%s · %s</div><p class="intro">%s</p></header>\n'
         '<nav class="toc" id="toc" aria-label="목차"><h2>목차</h2><ol>%s</ol></nav>\n%s\n'
         '<footer class="end"><h2>%s</h2><p>%s · 읽어 주셔서 고마워요.</p>%s<div class="upd">%s</div></footer>\n</main>'
         % (esc(d["label"]), sheet_items, kicker(issue), rich(d["theme"]), esc(d["label"]), cover_meta(issue),
            rich(d["intro"]), toc_items, secs_html, end_text(issue), esc(d["label"]),
            end_nav(issue, site, "phone", '<a class="btn grow" href="pc.html" data-view="pc">컴퓨터로 보기</a>'),
            fmt_updated(d.get("updated"))))
-    return shell("AI 현황 · %s (폰판)" % d["label"], "phone", CSS_BASE + CSS_PHONE, body, JS_COMMON + JS_PHONE + JS_VIEW, HEAD_PHONE)
+    return shell("SwAI NEWS · %s (폰판)" % d["label"], "phone", CSS_BASE + CSS_PHONE, body, JS_COMMON + JS_PHONE + JS_VIEW, HEAD_PHONE)
 
 
 def card_link(issue, text, cls="stretch"):
@@ -1201,59 +1285,79 @@ def build_router(issue):
     d = issue["data"]
     body = (
         '<main style="max-width:480px;margin:20vh auto 0;padding:0 20px;text-align:center">'
-        '<h1 style="font-size:1.25rem">AI 현황 · %s</h1>'
+        '<h1 style="font-size:1.25rem">SwAI NEWS · %s</h1>'
         '<p style="color:var(--muted)">알맞은 화면으로 이동하는 중이에요…</p>'
         '<p>이동하지 않으면 직접 고르세요: <a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p>'
         '<noscript><p><a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p></noscript>'
         '</main>' % esc(d["label"]))
     head = DETECT_JS + "\ntry{location.replace((swaiPhone()?'phone.html':'pc.html')+location.hash);}catch(e){}"
-    return shell("AI 현황 · %s" % d["label"], "router", CSS_BASE, body, "", head)
+    return shell("SwAI NEWS · %s" % d["label"], "router", CSS_BASE, body, "", head)
 
 
 def build_index(site):
-    o = []
-    left = []
-    left.append('<h2 class="sh">오늘</h2>')
+    SW = ('<button type="button" class="mswitch" role="switch" aria-checked="true">'
+          '<span class="sw-l">배경 움직임</span><span class="sw-t" aria-hidden="true"><i></i></span></button>')
+    secs = []
+    # 01 오늘
     if site.days:
         t = site.days[-1]
         d = t["data"]
         lis = "".join("<li>%s<span>%s</span></li>" % (dot_html(s["tag"]), rich(s["title"])) for s in d["sections"])
-        left.append('<div class="cardx today"><div class="lab">%s · %s 소식</div>%s<ul class="mini">%s</ul></div>'
-                    % (esc(d["label"]), esc(d["covers"]), card_link(t, rich(d["theme"])), lis))
-        left.append('<h2 class="sh">최근 일간</h2><ul class="rows">')
-        recent = list(reversed(site.days))
-        for k, it in enumerate(recent):
-            extra = ' data-extra hidden' if k >= 14 else ""
-            dd = it["data"]
-            left.append('<li class="rowx"%s>%s</li>' % (
-                extra, card_link(it, '<span class="d">%s</span><span class="th">%s</span>' % (esc(dd["label"]), rich(dd["theme"])))))
-        left.append("</ul>")
-        if len(recent) > 14:
-            left.append('<button type="button" class="btn more" id="more">더 보기 (%d개)</button>' % (len(recent) - 14))
+        today = ('<div class="cardx today"><div class="lab">%s · %s 소식</div>%s<ul class="mini">%s</ul></div>'
+                 % (esc(d["label"]), esc(d["covers"]), card_link(t, rich(d["theme"])), lis))
     else:
-        left.append('<p class="empty">아직 올라온 일간이 없어요.</p>')
-    right = [gh_index_card(site.gh)] if site.gh else []
-    right.append('<h2 class="sh">주간 정리</h2>')
-    if site.weeks:
-        for k, w in enumerate(reversed(site.weeks)):
-            d = w["data"]
-            lis = "".join("<li>%s<span>%s</span></li>" % (dot_html(s["tag"]), rich(s["title"])) for s in d["sections"])
-            badge = '<span class="badge">최신</span>' if k == 0 else ""
-            right.append('<div class="cardx wk"><div class="top"><span class="tag" style="--tc:#8B7CFF"><i></i>%s</span>%s</div>'
-                         '%s<div class="cov">%s</div><ul class="mini">%s</ul></div>'
-                         % (esc(d["label"]), badge, card_link(w, rich(d["theme"])), esc(d["covers"]), lis))
-    else:
-        right.append('<p class="empty">아직 올라온 주간 정리가 없어요.</p>')
+        today = '<p class="empty">아직 올라온 일간이 없어요.</p>'
+    secs.append('<section class="blk" id="today" aria-labelledby="h-today"><h2 class="sh" id="h-today"><span class="n">01</span>오늘의 픽</h2>%s</section>' % today)
+    # 02 최근 일간
+    rows = []
+    recent = list(reversed(site.days))
+    for k, it in enumerate(recent):
+        extra = ' data-extra hidden' if k >= 14 else ""
+        dd = it["data"]
+        dots = "".join(dot_html(s["tag"]) for s in dd["sections"])
+        rows.append('<li class="rowx"%s>%s</li>' % (extra, card_link(it,
+            '<span class="d">%s</span><span class="th">%s</span><span class="dots">%s</span>' % (esc(dd["label"]), rich(dd["theme"]), dots))))
+    daily = ('<ul class="rows">%s</ul>' % "".join(rows)) if rows else '<p class="empty">아직 올라온 일간이 없어요.</p>'
+    if len(recent) > 14:
+        daily += '<button type="button" class="btn more" id="more">더 보기 (%d개)</button>' % (len(recent) - 14)
+    secs.append('<section class="blk" id="daily" aria-labelledby="h-daily"><h2 class="sh" id="h-daily"><span class="n">02</span>지난 소식</h2>%s</section>' % daily)
+    # 03 GitHub
+    gh = gh_index_card(site.gh) if site.gh else '<p class="empty">%s</p>' % esc(GH_EMPTY)
+    secs.append('<section class="blk" id="github" aria-labelledby="h-github"><h2 class="sh" id="h-github"><span class="n">03</span>지금 뜨는 깃허브 AI</h2>%s</section>' % gh)
+    # 04 주간
+    wk = []
+    for k, w in enumerate(reversed(site.weeks)):
+        d = w["data"]
+        lis = "".join("<li>%s<span>%s</span></li>" % (dot_html(s["tag"]), rich(s["title"])) for s in d["sections"])
+        badge = '<span class="badge">NEW</span>' if k == 0 else ""
+        wk.append('<div class="cardx wk"><div class="top"><span class="tag" style="--tc:#8B7CFF"><i></i>%s</span>%s</div>'
+                  '%s<div class="cov">%s</div><ul class="mini">%s</ul></div>'
+                  % (esc(d["label"]), badge, card_link(w, rich(d["theme"])), esc(d["covers"]), lis))
+    weekly = ('<div class="wkgrid">%s</div>' % "".join(wk)) if wk else '<p class="empty">아직 올라온 주간 정리가 없어요.</p>'
+    secs.append('<section class="blk" id="weekly" aria-labelledby="h-weekly"><h2 class="sh" id="h-weekly"><span class="n">04</span>주간 몰아보기</h2>%s</section>' % weekly)
+
+    def nav_item(sid, n, long_, short, count=None):
+        c = '<span class="c">%d</span>' % count if count else ""
+        return ('<li><a href="#%s"><span class="n">%s</span><span class="t-long">%s</span><span class="t-short">%s</span>%s</a></li>'
+                % (sid, n, long_, short, c))
+    nav = ('<nav class="snav" aria-label="바로가기">'
+           '<a class="snav-logo" href="#today"><span class="lg-dot" aria-hidden="true"></span>SwAI<b>NEWS</b></a><ul>'
+           + nav_item("today", "01", "오늘의 픽", "오늘")
+           + nav_item("daily", "02", "지난 소식", "지난 소식", len(site.days))
+           + nav_item("github", "03", "깃허브 핫 AI", "깃허브")
+           + nav_item("weekly", "04", "주간 몰아보기", "주간", len(site.weeks))
+           + '</ul><div class="snav-set">%s<p class="snav-upd">매일 아침 7시, 따끈하게 업데이트</p></div></nav>' % SW)
     body = ('<section class="zoom" aria-labelledby="zt"><div class="zstage"><div class="zring" aria-hidden="true"></div><div class="zcopy">'
             '<div class="logo"><span class="lg-dot" aria-hidden="true"></span>SwAI<b>NEWS</b></div>'
             '<h1 id="zt">어제의 AI,<br><em class="shine">아침 7시</em>에 한 장으로</h1>'
-            '<p>매일 아침 어제 AI 소식, 월요일엔 주간 정리</p>'
-            '<a class="btn primary zgo" href="#main">오늘 소식 바로 보기 ↓</a></div>'
-            '<div class="zhint" aria-hidden="true"><span></span>스크롤하면 들어가요</div></div></section>'
-            '<div class="wrap" id="main"><div class="cols"><div class="left">%s</div><aside class="right">%s</aside></div>'
-            '<p class="foot-note">홈 화면에 추가해 두면 매일 아침 새 소식이 올라와요.<br><button type="button" class="still-btn" id="still">배경 움직임 끄기</button></p></div>'
-            % ("\n".join(left), "\n".join(right)))
-    return shell("AI 현황", "index", CSS_BASE + CSS_INDEX, body, DETECT_JS + JS_INDEX)
+            '<p>출근길에 훑기 좋게, 어제 AI 소식만 쏙쏙 골라 왔어요</p>'
+            '<a class="btn primary zgo" href="#today">오늘 거 바로 보기 ↓</a></div>'
+            '<div class="zhint" aria-hidden="true"><span></span>내려서 입장하기</div></div></section>'
+            '<div class="shell" id="main">%s<main class="smain">%s'
+            '<div class="fset">%s</div>'
+            '<p class="foot-note">홈 화면에 추가해 두면 아침마다 새 소식이 도착해 있어요 ☕</p></main></div>'
+            % (nav, "\n".join(secs), SW))
+    return shell("SwAI NEWS · 어제의 AI, 아침 7시에 한 장으로", "index", CSS_BASE + CSS_INDEX, body, DETECT_JS + JS_INDEX)
 
 
 # ----------------------------------------------------------------------------
@@ -1421,7 +1525,7 @@ def gh_side(items, repos):
     lis = "".join('<li><b>%s</b><span>%s</span></li>'
                   % (esc(it["name"]).replace("/", "/<wbr>"), rich(first_sentence(repos[it["name"]]["body"])))
                   for it in top)
-    return '<aside class="gh-side"><h3>처음이라면</h3><p class="gh-sub">이 순위의 위쪽 세 곳이에요.</p><ol>%s</ol></aside>' % lis
+    return '<aside class="gh-side"><h3>처음이면 이것부터</h3><p class="gh-sub">순위 맨 위 세 개, 찍먹용으로 딱이에요.</p><ol>%s</ol></aside>' % lis
 
 
 def gh_month_block(m, repos, cx):
@@ -1553,37 +1657,37 @@ def build_gh_pc(gh):
         '<div class="gtop"><a class="gback" href="../index.html">← 목록</a>'
         '<span class="sw"><a href="phone.html" data-view="phone">폰 화면으로 보기</a>'
         '<a href="index.html" data-auto>자동으로 보기</a></span></div>\n'
-        '<main class="gpage"><header class="ghead"><h1>GitHub 인기 AI 저장소</h1><p>%s 업데이트</p></header>\n'
+        '<main class="gpage"><header class="ghead"><h1>지금 뜨는 깃허브 AI</h1><p>%s 업데이트</p></header>\n'
         '<div class="gtabs" role="tablist" aria-label="순위 기간">%s</div>\n%s</main>'
         % (esc(gh["rank"]["updated"]), gh_tabs_html(), gh_panels(gh, "pc")))
-    return shell("AI 현황 · GitHub 인기 AI 저장소 (컴퓨터판)", "pc ghpc", CSS_BASE + CSS_GH + CSS_GH_PC, body,
+    return shell("SwAI NEWS · 지금 뜨는 깃허브 AI (컴퓨터판)", "pc ghpc", CSS_BASE + CSS_GH + CSS_GH_PC, body,
                  JS_COMMON + JS_GH + JS_VIEW, HEAD_PC)
 
 
 def build_gh_phone(gh):
     body = (
         '<div class="gwrap"><div class="gbar"><a class="gback" href="../index.html" aria-label="목록">‹</a>'
-        '<span class="ttl">AI 현황 · GitHub</span></div>\n'
-        '<header class="ghead"><h1>GitHub 인기 AI 저장소</h1><p>%s 업데이트</p></header>\n'
+        '<span class="ttl">SwAI · 깃허브</span></div>\n'
+        '<header class="ghead"><h1>지금 뜨는 깃허브 AI</h1><p>%s 업데이트</p></header>\n'
         '<div class="gsw"><a class="btn" href="../index.html">목록</a>'
         '<a class="btn" href="pc.html" data-view="pc">PC 화면으로 보기</a>'
         '<a class="btn" href="index.html" data-auto>자동으로 보기</a></div>\n'
         '<div class="gtabs" role="tablist" aria-label="순위 기간">%s</div>\n<main>%s</main></div>'
         % (esc(gh["rank"]["updated"]), gh_tabs_html(), gh_panels(gh, "phone")))
-    return shell("AI 현황 · GitHub 인기 AI 저장소 (폰판)", "phone ghphone", CSS_BASE + CSS_GH + CSS_GH_PHONE, body,
+    return shell("SwAI NEWS · 지금 뜨는 깃허브 AI (폰판)", "phone ghphone", CSS_BASE + CSS_GH + CSS_GH_PHONE, body,
                  JS_COMMON + JS_GH + JS_VIEW, HEAD_PHONE)
 
 
 def build_gh_router():
     body = (
         '<main style="max-width:480px;margin:20vh auto 0;padding:0 20px;text-align:center">'
-        '<h1 style="font-size:1.25rem">AI 현황 · GitHub 인기 AI 저장소</h1>'
+        '<h1 style="font-size:1.25rem">SwAI NEWS · 지금 뜨는 깃허브 AI</h1>'
         '<p style="color:var(--muted)">알맞은 화면으로 이동하는 중이에요…</p>'
         '<p>이동하지 않으면 직접 고르세요: <a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p>'
         '<noscript><p><a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p></noscript>'
         '</main>')
     head = DETECT_JS + "\ntry{location.replace((swaiPhone()?'phone.html':'pc.html')+location.hash);}catch(e){}"
-    return shell("AI 현황 · GitHub 인기 AI 저장소", "router", CSS_BASE, body, "", head)
+    return shell("SwAI NEWS · 지금 뜨는 깃허브 AI", "router", CSS_BASE, body, "", head)
 
 
 def gh_index_card(gh):
@@ -1593,8 +1697,8 @@ def gh_index_card(gh):
         mini = '<ul class="mini ghmini">%s</ul>' % lis
     else:
         mini = '<p class="empty">%s</p>' % esc(GH_EMPTY)
-    return ('<div class="cardx gh"><div class="lab">GitHub 인기 AI 저장소 · 오늘 TOP 3</div>%s'
-            '<a class="stretch ghgo" href="github/index.html">순위 전체 보기 →</a></div>' % mini)
+    return ('<div class="cardx gh"><div class="lab">깃허브에서 지금 뜨는 AI · 오늘 TOP 3</div>%s'
+            '<a class="stretch ghgo" href="github/index.html">순위 전체 구경하기 →</a></div>' % mini)
 
 
 def write(path, text):

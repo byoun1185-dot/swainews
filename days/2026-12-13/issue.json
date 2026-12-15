@@ -4,7 +4,7 @@
   "covers": "12/12",
   "label": "12월 13일 (일)",
   "theme": "오래 붙드는 AI, 멈춘 작업을 이어가는 Claude Code",
-  "intro": "어제는 OpenAI가 Codex의 Persistent mode 사용법을 공개했고, 새 수학 원고 12편도 올렸어요. 영국 AI Security Institute는 첨단 AI 개발 지침 초안 3개를 냈어요. Claude Code에서는 멈추거나 실패한 workflow를 이어서 돌리는 방법을 소개해요.",
+  "intro": "어제는 OpenAI가 Codex의 Persistent mode 사용법을 공개했고, 새 수학 원고 12편도 올렸어요. 영국 AI Security Institute는 첨단 AI 개발 지침 초안 3개를 냈어요. Claude Code에서는 멈추거나 실패한 workflow를 이어서 돌리는 꿀팁을 소개해요.",
   "sections": [
     {
       "id": "t01",
@@ -31,7 +31,7 @@
           { "title": "검증은 어디까지?", "body": "MIT의 Andrew Sutherland가 Claude Code로 OpenAI의 기계 검증용 Lean 증명을 확인했고, ERH 증명은 그가 돌린 모든 테스트를 통과했어요. abc 추측의 여러 버전도 통과했지만, 다른 한 진술은 보조 정리가 달라서 비교 시험에 실패했어요." },
           { "title": "전문가 반응", "body": "수학 교수 Abhishek Saha는 X에서 \"초인적 AI가 만들어 낸 사이키델릭한 꿈 같다\"며, 사람이 알아볼 수 있는 수학과 거의 닮지 않았다고 평했어요. 이는 개인 의견이고 공식 심사가 아니에요." }
         ] },
-        { "type": "note", "text": "Sutherland의 확인은 Lean으로 적힌 진술에만 해당해요. 그것이 원고가 주장하는 내용과 정확히 같은지는 별개의 문제예요. 기사에 따르면 학계가 이 증명을 받아들였다는 보도는 아직 없어요." },
+        { "type": "note", "text": "Sutherland의 확인은 Lean으로 적힌 진술에만 해당해요. 그 진술이 원고의 주장과 정확히 같은지는 따로 따져 봐야 해요. 기사에 따르면 학계가 이 증명을 받아들였다는 보도는 아직 없어요." },
         { "type": "sources", "items": [
           { "title": "The Decoder: OpenAI details Codex's Persistent mode for keeping GPT-6.3 Astra working", "url": "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/" },
           { "title": "The Decoder: Math professor on OpenAI's extended Riemann hypothesis proof", "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/" }
@@ -75,7 +75,7 @@
       "title": "멈추거나 실패한 Claude Code workflow, 처음부터 다시 하지 마세요",
       "subtitle": "/workflows 화면에서 p 키로 이어서 돌려요",
       "blocks": [
-        { "type": "text", "text": "Claude Code의 workflow는 큰 일을 여러 에이전트에게 나눠 맡기는 기능이에요. Claude가 일을 나누는 스크립트를 쓰고, 백그라운드에서 돌아가요. 12월 12일 Claude 공지(Also shipped 12/7~12/11)에서 이런 workflow가 실패하거나 멈췄을 때 `/workflows`에서 `p`를 눌러 이어서 돌리는 기능이 소개됐어요. Claude Code 변경 기록으로는 12월 10일 버전 2.1.345에 들어갔고, 이미 끝난 에이전트는 다시 돌지 않아요." },
+        { "type": "text", "text": "Claude Code의 workflow는 큰 일을 여러 에이전트에게 나눠 맡기는 기능이에요. Claude가 일을 나누는 스크립트를 쓰고, 백그라운드에서 돌아가요. 12월 12일 Claude 공지(Also shipped 12/7~12/11)에서 소개됐어요. workflow가 실패하거나 멈췄을 때 `/workflows`에서 `p`를 누르면 이어서 돌아요. Claude Code 변경 기록으로는 12월 10일 버전 2.1.345에 들어갔고, 이미 끝난 에이전트는 다시 돌지 않아요." },
         { "type": "steps", "title": "써 보는 순서", "items": [
           { "title": "1. 큰 일을 workflow로 시키기", "body": "\"use a workflow\"나 \"ultracode:\"를 프롬프트에 넣으면 Claude가 workflow를 써요. 파일이 많은 점검·이전 같은 일에 맞아요." },
           { "title": "2. 진행 보기", "body": "/workflows를 열어 실행을 고르면 단계별 에이전트 수와 결과를 볼 수 있어요." },

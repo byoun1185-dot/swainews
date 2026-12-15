@@ -44,8 +44,8 @@
         { "type": "cards", "items": [
           { "title": "대화 안에서 디자인", "body": "일반 Claude 대화에서 아이디어를 바로 디자인으로 만들 수 있어요. 별도 사이트 claude.ai/design은 12월 14일에 닫혔어요.", "tag": "12/14" },
           { "title": "조직 Home 페이지", "body": "조직 설정에 다음 할 일을 한 페이지에 모아 보여 주는 Home이 생겼어요.", "tag": "12/14" },
-          { "title": "Plugins API 정식", "body": "베타 헤더 없이 쓸 수 있어요. Enterprise 조직은 플러그인 목록 조회, 자체 파이프라인 새 버전 게시, 사용자 권한 관리를 API로 해요.", "tag": "개발자" },
-          { "title": "홈 화면 위젯(베타)", "body": "말로 설명하면 iPhone·iPad 홈 화면 위젯을 만들어 줘요. Pro, Max, Ultra, iOS/iPadOS 26.4 필요.", "tag": "12/14" }
+          { "title": "Plugins API 정식", "body": "베타 헤더 없이 쓸 수 있어요. Enterprise 조직은 플러그인 목록 조회, 자체 파이프라인 새 버전 게시, 사용자 권한 관리를 API로 할 수 있어요.", "tag": "개발자" },
+          { "title": "홈 화면 위젯(베타)", "body": "말로 설명하면 iPhone·iPad 홈 화면 위젯을 만들어 줘요. Pro, Max, Ultra 요금제와 iOS/iPadOS 26.4가 필요해요.", "tag": "12/14" }
         ] },
         { "type": "limits", "title": "위젯의 한계(MacRumors 기사 기준)", "items": [
           "위젯 하나는 연결된 앱 하나 또는 허용한 웹사이트만 써요.",
