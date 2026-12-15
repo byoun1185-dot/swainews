@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI 현황 · 12월 13일 (일) (폰판)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#F7F7F4;--surface:#fff;--text:#1D1F23;--muted:#5F6670;--line:#E3E3DE;--accent:#2E5BFF;--accent-soft:#E8EEFF;
+--on-accent:#fff;--gray:#EFEFEB;--warn-bg:#FFF8E1;--warn-line:#D9A400;--warn-text:#4A3A00;--r:12px;
+--font:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--surface:#1B1D21;--text:#ECEDEF;--muted:#A0A6AF;--line:#2A2D33;
+--accent:#7C9BFF;--accent-soft:#1F2740;--on-accent:#0E1220;--gray:#24272C;--warn-bg:#2B2512;--warn-line:#C9A227;--warn-text:#F1E3B0}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:1rem;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4,h5,p,ul,ol,pre{margin:0}
+ul,ol{padding:0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+strong{font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:600;color:var(--muted);background:var(--gray);border-radius:999px;padding:2px 10px 2px 8px}
+.tag i,.tdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tc);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;font-weight:600}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{color:var(--on-accent);filter:brightness(1.08)}
+/* blocks */
+.blocks{display:flex;flex-direction:column;gap:22px}
+.b-title{font-size:1.0625rem;margin-bottom:10px}
+.b-text{font-size:1.0625rem}
+.b-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.b-list li{position:relative;padding-left:20px}
+.b-list li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.b-cards{display:grid;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.card h4{font-size:1.0625rem}
+.card p{color:var(--muted)}
+.chips{display:flex;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;white-space:nowrap;flex:none}
+.chip .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gray);font-size:.8125rem}
+.chip[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip[aria-selected=true] .n{background:rgba(255,255,255,.25);color:inherit}
+.step-panel{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:16px 18px}
+.step-panel h5{font-size:1.0625rem;margin-bottom:4px}
+.b-numbers{display:grid;gap:12px}
+.num{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column}
+.num b{font-size:2.25rem;line-height:1.15;color:var(--accent);letter-spacing:-.02em}
+.num span{font-weight:600}
+.num small{color:var(--muted);font-size:.875rem}
+.cmp{display:grid;gap:14px}
+.cmp .side{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.cmp .bar{background:var(--muted);border-radius:6px}
+.cmp .after .bar{background:var(--accent)}
+.cl{display:flex;flex-direction:column}
+.cl b{font-size:1.5rem;line-height:1.2}
+.cl span{color:var(--muted);font-size:.9375rem}
+.cmp-note{color:var(--muted);margin-top:8px;font-size:.9375rem}
+.hint{color:var(--muted);font-size:.875rem;margin:-4px 0 8px}
+.flip-grid{display:grid;gap:12px}
+.flip{padding:0;border:0;background:none;text-align:left;perspective:900px;min-height:120px;display:block;border-radius:var(--r)}
+.flip-in{display:grid;position:relative;height:100%;min-height:120px;transform-style:preserve-3d;transition:transform .5s}
+.flip.is-flipped .flip-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:flex;align-items:center;padding:16px 18px;border-radius:var(--r);border:1px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:1.0625rem}
+.front{background:var(--surface)}
+.back{background:var(--accent-soft);border-color:var(--accent);transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){
+ .flip-in{transition:none}
+ .flip.is-flipped .flip-in{transform:none}
+ .back{transform:none;display:none}
+ .flip.is-flipped .back{display:flex}
+ .flip.is-flipped .front{display:none}
+}
+details.dt,details.rk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px;overflow:hidden}
+summary{list-style:none;cursor:pointer;min-height:44px;padding:8px 44px 8px 16px;font-weight:600;position:relative;display:flex;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+@media (prefers-reduced-motion:reduce){summary::after{transition:none}}
+.dt-body{padding:0 16px 14px;color:var(--muted)}
+details.rk summary{display:grid;grid-template-columns:2rem 1fr minmax(60px,34%) auto;gap:4px 12px;align-items:center}
+.rk .no{color:var(--accent);font-weight:700}
+.rk .bw{height:10px;background:var(--gray);border-radius:5px;overflow:hidden}
+.rk .bar{display:block;height:100%;width:calc(var(--p)*1%);background:var(--accent);border-radius:5px}
+.rk .val{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600;min-width:3em;text-align:right}
+.b-limits{background:var(--gray);border-radius:var(--r);padding:16px 18px}
+.b-limits ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.b-limits li{position:relative;padding-left:22px}
+.b-limits li::before{content:"–";position:absolute;left:4px;color:var(--muted)}
+.b-note{display:flex;gap:12px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-line);border-left-width:5px;border-radius:var(--r);padding:14px 16px;color:var(--warn-text)}
+.ni{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--warn-line);color:#fff;font-weight:800;font-size:.8125rem;margin-top:2px}
+.prompt{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.ph h5{font-size:1rem}
+.copy{min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.copy:hover{background:var(--accent);color:var(--on-accent)}
+.rk .prompt{margin-top:12px}.rk-link{margin-top:10px;font-size:14px}.rk-link a{color:var(--accent)}
+.prompt pre{padding:14px 16px;white-space:pre-wrap;font-family:var(--font);font-size:.9375rem;background:var(--bg);margin:0}
+.prompt code{font-family:inherit}
+.b-sources{font-size:.875rem;color:var(--muted)}
+.b-sources h4{font-size:.8125rem;text-transform:none;margin-bottom:4px}
+.b-sources ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+.b-sources li::before{content:"↗ ";color:var(--muted)}
+.sec-head{margin-bottom:22px}
+.sec-head .row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sec-head .no{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
+.sec-head h2{font-size:1.75rem;line-height:1.3;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin-top:6px;font-size:1.0625rem}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.endnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.endnav .grow{flex:1 1 220px}
+.endlist{margin-top:18px;color:var(--muted);font-size:.9375rem}
+.endlist ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+.endlist a{display:inline-block;min-height:32px;line-height:32px}
+.upd{color:var(--muted);font-size:.8125rem;margin-top:16px}
+
+body.phone{font-size:1rem}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.bar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:680px;margin:0 auto;padding:0 8px;height:52px;display:flex;align-items:center;gap:4px}
+.bar-back{width:44px;height:44px;display:grid;place-items:center;text-decoration:none;font-size:1.5rem;color:var(--text);border-radius:50%}
+.bar-title{flex:1;font-weight:800;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-toc{min-height:44px;min-width:60px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.cover{padding:28px 0 8px}
+.cover .links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.cover .kicker{color:var(--accent);font-weight:700}
+.cover h1{font-size:1.875rem;line-height:1.3;letter-spacing:-.02em;margin:6px 0 10px}
+.cover .meta{color:var(--muted)}
+.cover .intro{margin-top:14px;font-size:1.0625rem}
+.toc{margin:26px 0 8px}
+.toc h2{font-size:1.125rem;margin-bottom:10px}
+.toc ol{list-style:none;display:flex;flex-direction:column;gap:8px}
+.toc a{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);font-weight:600}
+.toc .no{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:.875rem}
+.toc a span.t{flex:1;line-height:1.4}
+section.sec{padding:40px 0 8px;scroll-margin-top:60px;border-top:1px solid var(--line);margin-top:32px}
+.sec-head .no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9375rem}
+.sec-head h2{font-size:1.5rem}
+.b-cards{grid-template-columns:1fr}
+.chips{overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.chip{scroll-snap-align:start}
+.b-numbers{grid-template-columns:1fr 1fr}
+.num b{font-size:2rem}
+.cmp{grid-template-columns:1fr}
+.cmp .barbox{height:16px;background:var(--gray);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.cmp .bar{height:100%;width:calc(var(--p)*1%)}
+.flip-grid{grid-template-columns:1fr}
+@media (min-width:480px){.flip-grid{grid-template-columns:1fr 1fr}}
+.flip{min-height:130px}
+.copy{min-height:44px;min-width:76px}
+.ph{padding:6px 6px 6px 16px}
+summary{min-height:48px}
+details.rk summary{grid-template-columns:1.6rem 1fr auto;grid-template-areas:"no nm val" "bar bar bar";padding-right:40px}
+.rk .no{grid-area:no}.rk .nm{grid-area:nm}.rk .val{grid-area:val}.rk .bw{grid-area:bar}
+.end{padding:40px 0 64px;margin-top:32px;border-top:1px solid var(--line)}
+.end h2{font-size:1.5rem;margin-bottom:6px}
+.end p{color:var(--muted)}
+.endnav .btn{flex:1 1 140px}
+dialog#sheet{margin:auto auto 0;width:100%;max-width:680px;border:0;border-radius:18px 18px 0 0;padding:0;background:var(--surface);color:var(--text);max-height:80dvh}
+dialog#sheet::backdrop{background:rgba(0,0,0,.45)}
+.sheet-in{padding:8px 16px 24px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;min-height:52px}
+.sheet-head h2{font-size:1.125rem}
+.sheet-close{min-width:44px;min-height:44px;border:0;background:none;font-size:1.5rem}
+.sheet-in ol{list-style:none;display:flex;flex-direction:column;gap:6px}
+.sheet-in a{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 10px;border-radius:var(--r);text-decoration:none;color:var(--text);font-weight:600}
+.sheet-in a:hover{background:var(--accent-soft)}
+.sheet-in .no{color:var(--accent);font-weight:800;min-width:1.6em}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.toast{bottom:20px}
+</style>
+<script>function swaiPhone(){
+var p=null;try{p=localStorage.getItem('swai.view');}catch(e){}
+if(p==='phone')return true;if(p==='pc')return false;
+try{if(navigator.userAgentData&&navigator.userAgentData.mobile===true)return true;}catch(e){}
+if(/Android|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent||''))return true;
+try{return window.matchMedia('(max-width: 767px)').matches;}catch(e){return false;}
+}
+try{if(!swaiPhone())location.replace('pc.html'+location.hash);}catch(e){}</script>
+</head>
+<body class="phone">
+<div class="bar"><div class="bar-in"><a class="bar-back" href="../../index.html" aria-label="목록">‹</a><span class="bar-title">AI 현황 · 12월 13일 (일)</span><button type="button" class="bar-toc" id="tocBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">목차</button></div></div>
+<dialog id="sheet" aria-label="목차"><div class="sheet-in"><div class="sheet-head"><h2>목차</h2><button type="button" class="sheet-close" aria-label="닫기">×</button></div><ol><li><a href="#t01"><span class="no">01</span><span>Codex Persistent mode, 켜는 법과 토큰 주의점</span></a></li><li><a href="#t02"><span class="no">02</span><span>첨단 AI 개발 지침 초안과 미국 정부 사이버 지침</span></a></li><li><a href="#t03"><span class="no">03</span><span>멈추거나 실패한 Claude Code workflow, 처음부터 다시 하지 마세요</span></a></li></ol></div></dialog>
+<main class="wrap">
+<header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a><a class="btn" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn" href="index.html" data-auto>자동으로 보기</a></div><div class="kicker">AI 현황 · 일간</div><h1>오래 붙드는 AI, 멈춘 작업을 이어가는 Claude Code</h1><div class="meta">12월 13일 (일) · 다룬 날 · 12/12</div><p class="intro">어제는 OpenAI가 Codex의 Persistent mode 사용법을 공개했고, 새 수학 원고 12편도 올렸어요. 영국 AI Security Institute는 첨단 AI 개발 지침 초안 3개를 냈어요. Claude Code에서는 멈추거나 실패한 workflow를 이어서 돌리는 방법을 소개해요.</p></header>
+<nav class="toc" id="toc" aria-label="목차"><h2>목차</h2><ol><li><a href="#t01"><span class="no">01</span><span class="t">Codex Persistent mode, 켜는 법과 토큰 주의점</span><i class="tdot" style="--tc:#2F9E7A" aria-hidden="true"></i></a></li><li><a href="#t02"><span class="no">02</span><span class="t">첨단 AI 개발 지침 초안과 미국 정부 사이버 지침</span><i class="tdot" style="--tc:#B8892B" aria-hidden="true"></i></a></li><li><a href="#t03"><span class="no">03</span><span class="t">멈추거나 실패한 Claude Code workflow, 처음부터 다시 하지 마세요</span><i class="tdot" style="--tc:#2E5BFF" aria-hidden="true"></i></a></li></ol></nav>
+<section class="sec" id="t01" aria-labelledby="t01-h"><div class="sec-head"><div class="row"><span class="no">01</span><span class="tag" style="--tc:#2F9E7A"><i></i>OpenAI</span></div><h2 id="t01-h">Codex Persistent mode, 켜는 법과 토큰 주의점</h2><p>GPT-6.3 Astra와 함께 나온 기능이 어떻게 동작하는지 정리됐어요</p></div><div class="blocks"><p class="b-text">Persistent mode는 Codex가 목표를 향해 매 단계마다 새 프롬프트를 받지 않고 오래 이어서 일하는 기능이에요. 개선할 부분이 보이면 계속 반복해요. OpenAI는 앱 이전이나 3D 시각 작업처럼 여러 단계로 나뉜 일을 겨냥한다고 했어요(The Decoder 기사 기준, 12월 12일).</p>
+<div class="b-steps" data-steps><h4 class="b-title">켜는 순서</h4><div class="chips" role="tablist" aria-label="켜는 순서"><button type="button" class="chip" role="tab" id="st1-t0" aria-controls="st1-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. 기능 켜기</span></button><button type="button" class="chip" role="tab" id="st1-t1" aria-controls="st1-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 모델 고르기</span></button><button type="button" class="chip" role="tab" id="st1-t2" aria-controls="st1-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. 원하는 결과 적기</span></button><button type="button" class="chip" role="tab" id="st1-t3" aria-controls="st1-p3" aria-selected="false" tabindex="-1"><span class="n">4</span><span>4. 안 보이면</span></button></div><div class="step-panel" role="tabpanel" id="st1-p0" aria-labelledby="st1-t0"><h5>1. 기능 켜기</h5><p>ChatGPT 데스크톱 앱의 Settings &gt; General에서 켜요. 기본값은 꺼짐이고, 켜면 모델 선택창에 무한대 아이콘이 생겨요.</p></div><div class="step-panel" role="tabpanel" id="st1-p1" aria-labelledby="st1-t1" hidden><h5>2. 모델 고르기</h5><p>GPT-6.3 Astra를 고르고, 추론 슬라이더 옆 무한대 아이콘을 눌러요. 선택창에 &quot;Persistent&quot;로 표시되고 그동안 추론 강도는 고정돼요.</p></div><div class="step-panel" role="tabpanel" id="st1-p2" aria-labelledby="st1-t2" hidden><h5>3. 원하는 결과 적기</h5><p>어떤 결과를 원하는지 설명해요. 지원하는 모델에서는 /persistent 또는 /goal 명령으로도 켤 수 있어요.</p></div><div class="step-panel" role="tabpanel" id="st1-p3" aria-labelledby="st1-t3" hidden><h5>4. 안 보이면</h5><p>Persistent mode가 없을 때는 /goal 로 데스크톱 앱, Codex CLI, IDE 확장에서 Goal Mode를 시작해요.</p></div></div>
+<div class="b-limits"><h4 class="b-title">주의할 점</h4><ul><li>일부 작업은 토큰을 훨씬 많이 써서 사용 한도에 더 빨리 닿을 수 있어요(OpenAI 경고).</li><li>확인을 기다리는 동안 Codex는 &quot;Resting&quot; 상태가 되고, 이때는 모델 토큰을 쓰지 않는다고 해요. 변화를 확인하거나 행동할 때만 써요.</li><li>기본 권한과 승인 절차는 그대로 적용돼요.</li><li>기사에 한 비교 사례가 나와요. Navier-Stokes 애니메이션 작업이 Persistent mode에서 약 25분, Ultra Mode에서 7분이었어요.</li><li>시간 상한, 토큰 한도, 요금제 조건은 기사에 없어서 확인 안 됨.</li></ul></div>
+<div class="b-details"><h4 class="b-title">같이 나온 소식: OpenAI 수학 원고 12편</h4><details class="dt"><summary>무슨 일이에요?</summary><div class="dt-body"><p>OpenAI가 12월 12일 새 수학 원고 12편을 공개했어요. 그중에는 약 150쪽 분량의 확장 리만 가설(ERH) 증명 주장이 있고, 다른 AI 작성 논문 두 편(200쪽 넘는 것, 100쪽 넘는 것)에 크게 기대고 있어요.</p></div></details><details class="dt"><summary>검증은 어디까지?</summary><div class="dt-body"><p>MIT의 Andrew Sutherland가 Claude Code로 OpenAI의 기계 검증용 Lean 증명을 확인했고, ERH 증명은 그가 돌린 모든 테스트를 통과했어요. abc 추측의 여러 버전도 통과했지만, 다른 한 진술은 보조 정리가 달라서 비교 시험에 실패했어요.</p></div></details><details class="dt"><summary>전문가 반응</summary><div class="dt-body"><p>수학 교수 Abhishek Saha는 X에서 &quot;초인적 AI가 만들어 낸 사이키델릭한 꿈 같다&quot;며, 사람이 알아볼 수 있는 수학과 거의 닮지 않았다고 평했어요. 이는 개인 의견이고 공식 심사가 아니에요.</p></div></details></div>
+<div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>Sutherland의 확인은 Lean으로 적힌 진술에만 해당해요. 그것이 원고가 주장하는 내용과 정확히 같은지는 별개의 문제예요. 기사에 따르면 학계가 이 증명을 받아들였다는 보도는 아직 없어요.</p></div>
+<div class="b-sources"><h4>출처</h4><ul><li><a href="https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/" target="_blank" rel="noopener noreferrer">The Decoder: OpenAI details Codex&#x27;s Persistent mode for keeping GPT-6.3 Astra working</a></li><li><a href="https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/" target="_blank" rel="noopener noreferrer">The Decoder: Math professor on OpenAI&#x27;s extended Riemann hypothesis proof</a></li></ul></div></div></section>
+<section class="sec" id="t02" aria-labelledby="t02-h"><div class="sec-head"><div class="row"><span class="no">02</span><span class="tag" style="--tc:#B8892B"><i></i>정책</span></div><h2 id="t02-h">첨단 AI 개발 지침 초안과 미국 정부 사이버 지침</h2><p>영국은 개발사용 초안 3개를, 미국은 기관용 메모를 냈어요</p></div><div class="blocks"><p class="b-text">영국 AI Security Institute(AISI)가 12월 12일 가장 강력한 AI 시스템을 안전하게 개발하기 위한 첫 기술 모범 사례를 토론용 초안 3개로 냈어요. 같은 시기 미국에서는 연방 민간 기관이 AI로 자기 시스템의 약점을 찾게 하는 메모가 나왔어요.</p>
+<div class="b-cards"><div class="card"><span class="tag" style="--tc:#8A8F98"><i></i>AISI 초안 1</span><h4>내부 사용 감시</h4><p>첨단 AI를 개발사 내부에서 위험하게 쓸 때 어떻게 감시할지 다뤄요. 시스템이 감독을 피하려 해도 해로운 행동을 제때 막는 방법이에요.</p></div><div class="card"><span class="tag" style="--tc:#8A8F98"><i></i>AISI 초안 2</span><h4>자동화된 AI 연구의 투명성</h4><p>개발 속도를 일관되게 보고하는 방법을 다뤄요.</p></div><div class="card"><span class="tag" style="--tc:#8A8F98"><i></i>AISI 초안 3</span><h4>위험 문서화</h4><p>중요한 단계 전에 위험을 적어 두는 방법이에요. 큰 학습을 시작하기 전에 책임 임원을 정하는 것도 포함돼요.</p></div><div class="card"><span class="tag" style="--tc:#8A8F98"><i></i>미국</span><h4>NSPM-19 (미국)</h4><p>연방 민간 기관이 AI를 써서 인터넷에 열려 있는 자기 시스템의 약점을 찾아 고치게 하는 메모예요. 12월 11일자로 서명됐어요.</p></div></div>
+<div class="b-details"><h4 class="b-title">NSPM-19의 기관별 기한(TNW 기사 기준)</h4><details class="dt"><summary>15일 · 30일</summary><div class="dt-body"><p>15일 안에 담당 책임자를 정하고, 30일 안에 인터넷에 열린 시스템의 최신 목록을 공개해요.</p></div></details><details class="dt"><summary>60일 · 90일</summary><div class="dt-body"><p>60일 안에 영향이 큰 시스템을 표시하고 더 깊은 점검 조건을 정해요. 90일 안에 목록 시스템마다 위험을 평가하고, 위험이 큰 것부터 고치거나 통제를 더하거나 노출을 줄여요.</p></div></details><details class="dt"><summary>180일 · 12개월</summary><div class="dt-body"><p>180일 안에 나머지 시스템 점검을 마치고, 12개월 안에 낡은 시스템을 교체해요. 교체는 예산이 있을 때만 해당해요.</p></div></details></div>
+<div class="b-limits"><h4 class="b-title">단서</h4><ul><li>AISI 초안은 아직 확정본이 아니에요. AISI는 이 초안을 따르는 것만으로 안전하다고 볼 수 없다고 했어요.</li><li>Anthropic, Google DeepMind, OpenAI가 이전 버전에 의견을 냈다고 해서 내용에 동의했다는 뜻은 아니에요.</li><li>초안이 의무인지 자율인지는 기사에 명확히 나오지 않아 확인 안 됨.</li><li>NSPM-19에서 AI는 &quot;authorized, appropriate, and effective&quot;한 경우에만 쓰게 돼 있고, 보조금 조건·과태료 감면은 법이 허용하는 범위에서만 적용돼요. 사기, 고의적 위법, 국가 안보·공공 안전 위협은 감면에서 제외되고 의무 보고는 그대로예요.</li><li>일부 전문가는 인력 감축으로 실행할 사람이 충분한지 의문을 제기했어요.</li></ul></div>
+<div class="b-sources"><h4>출처</h4><ul><li><a href="https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models/" target="_blank" rel="noopener noreferrer">The Decoder: Britain&#x27;s AI safety watchdog laid out its first playbook for frontier models</a></li><li><a href="https://thenextweb.com/news/trump-ai-cyber-memo-agencies-internet-systems" target="_blank" rel="noopener noreferrer">The Next Web: Trump AI cyber memo for agencies&#x27; internet systems</a></li></ul></div></div></section>
+<section class="sec" id="t03" aria-labelledby="t03-h"><div class="sec-head"><div class="row"><span class="no">03</span><span class="tag" style="--tc:#2E5BFF"><i></i>활용</span></div><h2 id="t03-h">멈추거나 실패한 Claude Code workflow, 처음부터 다시 하지 마세요</h2><p>/workflows 화면에서 p 키로 이어서 돌려요</p></div><div class="blocks"><p class="b-text">Claude Code의 workflow는 큰 일을 여러 에이전트에게 나눠 맡기는 기능이에요. Claude가 일을 나누는 스크립트를 쓰고, 백그라운드에서 돌아가요. 12월 12일 Claude 공지(Also shipped 12/7~12/11)에서 이런 workflow가 실패하거나 멈췄을 때 `/workflows`에서 `p`를 눌러 이어서 돌리는 기능이 소개됐어요. Claude Code 변경 기록으로는 12월 10일 버전 2.1.345에 들어갔고, 이미 끝난 에이전트는 다시 돌지 않아요.</p>
+<div class="b-steps" data-steps><h4 class="b-title">써 보는 순서</h4><div class="chips" role="tablist" aria-label="써 보는 순서"><button type="button" class="chip" role="tab" id="st2-t0" aria-controls="st2-p0" aria-selected="true" tabindex="0"><span class="n">1</span><span>1. 큰 일을 workflow로 시키기</span></button><button type="button" class="chip" role="tab" id="st2-t1" aria-controls="st2-p1" aria-selected="false" tabindex="-1"><span class="n">2</span><span>2. 진행 보기</span></button><button type="button" class="chip" role="tab" id="st2-t2" aria-controls="st2-p2" aria-selected="false" tabindex="-1"><span class="n">3</span><span>3. 멈췄거나 실패하면 p</span></button><button type="button" class="chip" role="tab" id="st2-t3" aria-controls="st2-p3" aria-selected="false" tabindex="-1"><span class="n">4</span><span>4. p가 안 보이면</span></button></div><div class="step-panel" role="tabpanel" id="st2-p0" aria-labelledby="st2-t0"><h5>1. 큰 일을 workflow로 시키기</h5><p>&quot;use a workflow&quot;나 &quot;ultracode:&quot;를 프롬프트에 넣으면 Claude가 workflow를 써요. 파일이 많은 점검·이전 같은 일에 맞아요.</p></div><div class="step-panel" role="tabpanel" id="st2-p1" aria-labelledby="st2-t1" hidden><h5>2. 진행 보기</h5><p>/workflows를 열어 실행을 고르면 단계별 에이전트 수와 결과를 볼 수 있어요.</p></div><div class="step-panel" role="tabpanel" id="st2-p2" aria-labelledby="st2-t2" hidden><h5>3. 멈췄거나 실패하면 p</h5><p>그 실행을 연 화면에서 p를 눌러요. 끝난 에이전트는 저장된 결과를 쓰고, 실패했거나 멈출 때 돌던 에이전트가 다시 돌아요.</p></div><div class="step-panel" role="tabpanel" id="st2-p3" aria-labelledby="st2-t3" hidden><h5>4. p가 안 보이면</h5><p>화면 아래 안내에 p가 없으면 Claude에게 같은 스크립트로 workflow를 다시 시작해 달라고 말해요.</p></div></div>
+<div class="b-flip"><h4 class="b-title">예전 습관 ↔ 바꾼 방법</h4><p class="hint">눌러서 뒤집어 보세요</p><div class="flip-grid"><button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face front">중간에 실패하면 큰 작업을 처음부터 다시 시킨다</span><span class="face back" aria-hidden="true">/workflows에서 p로 이어서 돌리고, 끝난 부분은 그대로 둔다</span></span></button><button type="button" class="flip" aria-pressed="false"><span class="flip-in"><span class="face front">처음부터 500개를 한꺼번에 돌린다</span><span class="face back" aria-hidden="true">작은 폴더 하나로 먼저 돌려 비용과 결과를 본 뒤 넓힌다</span></span></button></div></div>
+<div class="b-limits"><h4 class="b-title">알아 둘 점(공식 문서 기준)</h4><ul><li>스크립트를 고치면 달라진 첫 에이전트부터 뒤의 에이전트가 다시 돌아요. 끝난 것도 포함이에요.</li><li>세션을 나가면 실행이 저절로 이어지지 않아요. `claude --resume`으로 세션을 다시 열고 Claude에게 workflow를 다시 시작해 달라고 해야 해요.</li><li>workflow 한 번에 토큰을 많이 쓸 수 있어요. 구독 요금제에서는 사용 한도에 포함돼요.</li><li>에이전트가 25개를 넘거나 예상 토큰이 150만을 넘으면 &quot;Large workflow&quot; 경고가 떠요. 경고만 하고 막지는 않아요.</li><li>Pro 요금제는 /config의 Dynamic workflows 항목을 켜야 써요.</li></ul></div>
+<div class="b-prompts"><div class="prompt"><div class="ph"><h5>여러 파일 점검</h5><button type="button" class="copy">복사</button></div><pre><code>use a workflow to audit every route handler under src/routes/ for missing authentication checks, and adversarially verify each finding before reporting it</code></pre></div><div class="prompt"><div class="ph"><h5>통과할 때까지 고치기</h5><button type="button" class="copy">복사</button></div><pre><code>use a workflow to run tsc --noEmit and keep fixing the reported errors until the type check passes or two rounds in a row make no progress</code></pre></div><div class="prompt"><div class="ph"><h5>먼저 작게 시험</h5><button type="button" class="copy">복사</button></div><pre><code>use a workflow to review the files changed in this PR for correctness issues, but start with only the src/utils/ folder. Show me how many agents it plans before running, and merge the findings into one ranked summary.</code></pre></div><div class="prompt"><div class="ph"><h5>끊긴 작업 이어받기</h5><button type="button" class="copy">복사</button></div><pre><code>방금 멈춘 workflow를 같은 스크립트로 다시 시작해 줘. 이미 끝난 에이전트의 결과는 그대로 쓰고, 실패한 에이전트만 다시 돌려 줘. 시작하기 전에 어떤 부분이 다시 돌지 알려 줘.</code></pre></div></div>
+<div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>앞의 두 프롬프트는 공식 문서의 예시 문장이에요. 나머지는 문서 설명을 바탕으로 만든 예시이고, 실제 에이전트 수와 비용은 작업마다 달라요. 같은 공지의 3P(서드파티 배포) 관리자 항목으로는 Claude Code 샌드박스 밖 실행 명령 추가 금지, 커넥터 Always allow 끄기, 라이브 아티팩트 저장 금지 등이 있어요.</p></div>
+<div class="b-sources"><h4>출처</h4><ul><li><a href="https://claude.com/changelog/also-shipped-december-7-2026" target="_blank" rel="noopener noreferrer">Claude changelog: Also shipped, December 7-11</a></li><li><a href="https://code.claude.com/docs/en/workflows" target="_blank" rel="noopener noreferrer">Claude Code docs: Orchestrate subagents at scale with dynamic workflows</a></li><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener noreferrer">Claude Code changelog (v2.1.345)</a></li></ul></div></div></section>
+<footer class="end"><h2>내일 아침 7시에 또 올라와요</h2><p>12월 13일 (일) · 읽어 주셔서 고마워요.</p><div class="endnav"><a class="btn grow" href="../2026-12-12/phone.html">← 전날 · 12월 12일 (토)</a><a class="btn grow" href="../2026-12-14/phone.html">다음날 · 12월 14일 (월) →</a><a class="btn grow" href="../../weeks/2026-12-07/phone.html">이 주의 주간 정리 · 12월 2주</a><a class="btn grow" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn grow" href="../../index.html">목록으로</a></div><div class="upd">2026-12-13 07:00 업데이트</div></footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+/* 단계 */
+qa('[data-steps]').forEach(function(box){
+  var tabs=qa('[role=tab]',box),panels=qa('[role=tabpanel]',box);
+  function sel(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    if(focus)tabs[i].focus();
+    var c=tabs[i].parentNode;
+    if(c.scrollWidth>c.clientWidth){var l=tabs[i].offsetLeft-(c.clientWidth-tabs[i].offsetWidth)/2;c.scrollTo({left:l,behavior:reduce.matches?'auto':'smooth'});}
+  }
+  tabs.forEach(function(t,k){
+    t.addEventListener('click',function(){sel(k,false);});
+    t.addEventListener('keydown',function(e){
+      var n=k,L=tabs.length;
+      if(e.key==='ArrowRight')n=(k+1)%L;else if(e.key==='ArrowLeft')n=(k-1+L)%L;
+      else if(e.key==='Home')n=0;else if(e.key==='End')n=L-1;else return;
+      e.preventDefault();e.stopPropagation();sel(n,true);
+    });
+  });
+});
+/* 뒤집기 카드 */
+qa('.flip').forEach(function(b){
+  b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.classList.toggle('is-flipped',on);
+    b.querySelector('.front').setAttribute('aria-hidden',on?'true':'false');
+    b.querySelector('.back').setAttribute('aria-hidden',on?'false':'true');
+  });
+});
+/* 복사 */
+var toast=document.getElementById('toast'),tt;
+function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},1800);}
+function fallbackCopy(t){
+  var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);
+  var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);return ok;
+}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(t).then(function(){return true;},function(){return fallbackCopy(t);});
+  }
+  return Promise.resolve(fallbackCopy(t));
+}
+qa('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.closest('.prompt').querySelector('code').textContent;
+    copyText(t).then(function(ok){
+      if(ok){say('복사했어요');b.textContent='복사됨';setTimeout(function(){b.textContent='복사';},1500);}
+      else say('복사하지 못했어요. 글을 길게 눌러 직접 복사해 주세요');
+    });
+  });
+});
+})();
+
+(function(){
+var sheet=document.getElementById('sheet'),btn=document.getElementById('tocBtn');
+if(!sheet||!btn)return;
+btn.addEventListener('click',function(){
+  if(sheet.showModal){sheet.showModal();btn.setAttribute('aria-expanded','true');}
+  else{location.hash='#toc';}
+});
+sheet.addEventListener('close',function(){btn.setAttribute('aria-expanded','false');});
+sheet.addEventListener('click',function(e){
+  if(e.target===sheet||e.target.closest('.sheet-close')||e.target.closest('a'))sheet.close();
+});
+})();
+
+(function(){
+Array.prototype.forEach.call(document.querySelectorAll('a[data-view]'),function(a){
+  a.addEventListener('click',function(){try{localStorage.setItem('swai.view',a.getAttribute('data-view'));}catch(e){}});
+});
+Array.prototype.forEach.call(document.querySelectorAll('a[data-auto]'),function(a){
+  a.addEventListener('click',function(){try{localStorage.removeItem('swai.view');}catch(e){}});
+});
+})();
+</script>
+</body>
+</html>

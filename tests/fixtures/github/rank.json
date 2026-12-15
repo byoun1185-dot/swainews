@@ -1,0 +1,192 @@
+{
+ "updated": "2026-12-15",
+ "daily": {
+  "as_of": "2026-12-15",
+  "items": [
+   {
+    "name": "example/agent-kit",
+    "value": "5,000★"
+   },
+   {
+    "name": "example/mcp-hub",
+    "value": "4,650★"
+   },
+   {
+    "name": "demo/llm-router",
+    "value": "4,300★"
+   },
+   {
+    "name": "demo/code-pilot",
+    "value": "3,950★"
+   },
+   {
+    "name": "sample/rag-lite",
+    "value": "3,600★"
+   },
+   {
+    "name": "sample/voice-agent",
+    "value": "3,250★"
+   },
+   {
+    "name": "acme/prompt-lab",
+    "value": "2,900★"
+   },
+   {
+    "name": "acme/eval-bench",
+    "value": "2,550★"
+   },
+   {
+    "name": "test/tiny-model",
+    "value": "2,200★"
+   },
+   {
+    "name": "test/ui-agent",
+    "value": "1,850★"
+   }
+  ]
+ },
+ "weekly": {
+  "as_of": "2026-12-15",
+  "items": [
+   {
+    "name": "example/mcp-hub",
+    "value": "4,990★"
+   },
+   {
+    "name": "demo/llm-router",
+    "value": "4,640★"
+   },
+   {
+    "name": "demo/code-pilot",
+    "value": "4,290★"
+   },
+   {
+    "name": "sample/rag-lite",
+    "value": "3,940★"
+   },
+   {
+    "name": "sample/voice-agent",
+    "value": "3,590★"
+   },
+   {
+    "name": "acme/prompt-lab",
+    "value": "3,240★"
+   },
+   {
+    "name": "acme/eval-bench",
+    "value": "2,890★"
+   }
+  ]
+ },
+ "monthly": {
+  "as_of": "2026-12-15",
+  "items": []
+ },
+ "months": [
+  {
+   "month": "2026-10",
+   "basis": "GitHub Trending 월간, 10/31 기준 (Internet Archive 저장본)",
+   "source": "https://web.archive.org/web/20261031/https://github.com/trending",
+   "items": [
+    {
+     "name": "demo/llm-router",
+     "value": "4,980★"
+    },
+    {
+     "name": "demo/code-pilot",
+     "value": "4,630★"
+    },
+    {
+     "name": "sample/rag-lite",
+     "value": "4,280★"
+    },
+    {
+     "name": "sample/voice-agent",
+     "value": "3,930★"
+    },
+    {
+     "name": "acme/prompt-lab",
+     "value": "3,580★"
+    },
+    {
+     "name": "acme/eval-bench",
+     "value": "3,230★"
+    },
+    {
+     "name": "test/tiny-model",
+     "value": "2,880★"
+    },
+    {
+     "name": "test/ui-agent",
+     "value": "2,530★"
+    },
+    {
+     "name": "example/agent-kit",
+     "value": "2,180★"
+    },
+    {
+     "name": "example/mcp-hub",
+     "value": "1,830★"
+    }
+   ]
+  },
+  {
+   "month": "2026-11",
+   "basis": "GitHub Trending 월간, 11/30 기준 (Internet Archive 저장본)",
+   "items": [
+    {
+     "name": "demo/code-pilot",
+     "value": "4,970★"
+    },
+    {
+     "name": "sample/rag-lite",
+     "value": "4,620★"
+    },
+    {
+     "name": "sample/voice-agent",
+     "value": "4,270★"
+    },
+    {
+     "name": "acme/prompt-lab",
+     "value": "3,920★"
+    },
+    {
+     "name": "acme/eval-bench",
+     "value": "3,570★"
+    }
+   ]
+  },
+  {
+   "month": "2026-09",
+   "basis": "GitHub Trending 월간, 9/30 기준",
+   "items": [
+    {
+     "name": "example/agent-kit",
+     "value": "5,000★"
+    },
+    {
+     "name": "example/mcp-hub",
+     "value": "4,650★"
+    },
+    {
+     "name": "demo/llm-router",
+     "value": "4,300★"
+    }
+   ]
+  },
+  {
+   "month": "2026-08",
+   "basis": "오래된 달 (표시되지 않아야 함)",
+   "items": [
+    {
+     "name": "example/agent-kit",
+     "value": "5,000★"
+    },
+    {
+     "name": "example/mcp-hub",
+     "value": "4,650★"
+    }
+   ]
+  }
+ ]
+}

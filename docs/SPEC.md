@@ -126,3 +126,14 @@ swainews/
   4. `note`: "별 수는 {날짜} GitHub Trending 주간 기준이에요. 설치 전에 저장소의 라이선스와 보안 안내를 확인하세요."
   5. `sources`: Trending 페이지 + 순위에 넣은 저장소들.
 - 주간판을 월요일에 만들 때 조사한다(일요일까지 집계된 주간 Trending).
+
+## 6. GitHub 순위 페이지 (`github/`)
+- 데이터가 없으면(`github/rank.json` 없음) 이 페이지는 조용히 건너뛴다. 있으면 `github/pc.html`, `phone.html`, `index.html`(기기 따라 연결, `#해시` 유지)을 만든다. 루트 `index.html` 오른쪽 열 "주간 정리" 위에 "GitHub 인기 AI 저장소" 카드(오늘 TOP 3 + "순위 전체 보기 →")가 붙는다.
+- **`github/repos.json`** (설명 캐시): `{"owner/repo": {"body": "쉬운 설명 2~3문장", "prompt": "복사용 설치 프롬프트", "checked": "YYYY-MM-DD"}}`
+- **`github/rank.json`**: `updated`(YYYY-MM-DD), `daily`/`weekly`/`monthly` 각 `{as_of, items:[{name:"owner/repo", value:"1,234★"}]}` (GitHub Trending 일간·주간·월간. monthly 는 "최근 30일" 롤링), `months`: `[{month:"YYYY-MM", basis, source?, items}]` (달별 확정 기록, 계속 쌓음 — 화면엔 최신 3개만). 목록은 최대 10개, 비어도 됨(비면 "이번엔 AI 관련 저장소가 없어요.").
+- 각 항목의 설명·프롬프트·링크(`https://github.com/<name>`)는 repos.json 과 합쳐 기존 `rank` 블록 렌더러로 그린다(막대·펼침·복사 버튼 동일).
+- **탭**: 오늘 | 이번 주 | 최근 30일 | 월별 기록 (`button role=tab` + `role=tabpanel`, 탭/클릭/←→/Home/End). 해시 `#daily #weekly #monthly #months` 로 바로 열고, 탭을 바꾸면 해시도 갱신. 기본은 오늘. 각 패널 맨 위에 "기준: …" 줄, 맨 아래에 별 수·라이선스 주의 문구.
+- **PC**: 폭 1200px, 머리(제목·업데이트 날짜·`../index.html` 목록 링크), 가로 탭 막대. 오늘/이번 주/최근 30일은 왼쪽 순위(약 60%) + 오른쪽 "처음이라면"(상위 3개 이름과 설명 첫 문장). 월별 기록은 3개월을 3열로 나란히.
+- **폰**: 한 열, 위에 붙는(sticky) 4칸 탭 막대(44px 이상), 월별은 세로로 쌓기, 가로 넘침 없음(360~390px). 두 화면 모두 "PC/폰 화면으로 보기"·"자동으로 보기" 전환 링크.
+- **검증**(위반 시 build 종료 코드 1, `파일 :: 필드 : 메시지`): json 문법(BOM 허용); `name` 은 `owner/repo` 형식이며 repos.json 에 있고 `body`·`prompt` 가 비어 있지 않은 문자열; `value` 비어 있지 않은 문자열; `month` YYYY-MM(중복 불가); `as_of`·`updated` YYYY-MM-DD; `basis` 필수; `source` 는 있으면 http(s); 목록 10개 초과 불가.
+- 테스트 자료: `tests/fixtures/github/` (`py build.py --root tests\fixtures`).

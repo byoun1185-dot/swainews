@@ -16,17 +16,26 @@
    - 확인 못 한 것은 쓰지 않는다. 모든 소식 섹션에 실제로 연 `sources` URL.
    - 조용한 날은 섹션 2개, 활용 비중을 늘린다. 지어내지 않는다.
 
+## 매일: GitHub 순위 갱신 (`docs/SPEC.md` 6장)
+4-1. https://github.com/trending?since=daily , ?since=weekly , ?since=monthly 를 curl로 받아 Python으로 파싱한다(`<article class="Box-row">`, 저장소 이름, "N stars today/this week/this month").
+   - AI 관련 저장소만, 받은 별 많은 순서로 각 최대 10개. 제외 기준은 SPEC 5장과 같다(공격·해킹 도구, 성인·도박, awesome 목록).
+   - `github/rank.json`의 `daily`, `weekly`, `monthly`를 새 목록으로 바꾸고 `as_of`, `updated`를 오늘(KST)로. `value`는 페이지 표기 그대로 + "★".
+   - `github/repos.json`에 **없는** 저장소만 README를 열어 `body`(쉬운 설명 2~3문장)와 `prompt`(SPEC 5장 설치 프롬프트 틀)를 추가한다. 이미 있는 저장소는 다시 쓰지 않는다.
+4-2. **오늘이 매월 1일(KST)이면**, 목록을 바꾸기 전에 지금 받은 `?since=monthly` 목록(= 지난달 말 기준)을 `months` 맨 앞에 지난달로 추가한다:
+   `{"month": "<지난달 YYYY-MM>", "basis": "GitHub Trending 월간, <M/1> 07시(KST) 기준", "source": "https://github.com/trending?since=monthly", "items": [...]}`.
+   이미 그 달이 있으면 건드리지 않는다. 지난 달들은 지우지 않는다(누적, 화면에는 최근 3개월만 나온다).
+
 ## 월요일이면 추가
 5. 지난주 월~일(KST)의 주간을 `weeks/<지난주 월요일>/issue.json`에 만든다.
    - 폴더가 이미 있으면(주 중간에 만든 판) `covers`를 "M/D ~ M/D"(월~일 전체)로 고치고 다시 정리한다.
    - 그 주 일간들을 바탕으로 큰 주제 5개를 골라 다시 정리(복사 나열 금지), 하나 이상 `활용`. 일간에서 빠진 큰 소식은 추가.
-   - 맨 끝에 **GitHub 주간 순위** 섹션을 넣는다(`docs/SPEC.md` 5장): https://github.com/trending?since=weekly 에서 AI 관련 저장소 최대 10개, 각 README를 열어 쉬운 설명 + 복사용 설치 프롬프트 + 링크.
+   - 맨 끝에 **GitHub 주간 순위** 섹션을 넣는다(`docs/SPEC.md` 5장). 새로 조사하지 말고 위 4-1에서 갱신한 `github/rank.json`의 `weekly` 목록과 `github/repos.json`의 설명·설치 프롬프트를 그대로 옮긴다(토큰 절약).
 
 ## 마무리
 6. `python build.py` (또는 `py build.py`) 실행. 오류가 나면 json을 고쳐 다시 실행한다. **build.py·docs·CLAUDE.md는 고치지 않는다.**
-7. 생성된 HTML이 해당 폴더에 `pc.html`, `phone.html`로 있고 `index.html`이 갱신됐는지 확인.
+7. 생성된 HTML이 해당 폴더에 `pc.html`, `phone.html`로 있고 `index.html`, `github/pc.html`이 갱신됐는지 확인.
 8. 커밋·푸시(main): 메시지 `daily: YYYY-MM-DD` (월요일은 `daily: YYYY-MM-DD + weekly: YYYY-MM-DD`).
-   - 바꾸는 파일은 `days/`, `weeks/`, `index.html`뿐이어야 한다. 다른 파일이 바뀌었으면 되돌린다.
+   - 바꾸는 파일은 `days/`, `weeks/`, `github/`, `index.html`뿐이어야 한다. 다른 파일이 바뀌었으면 되돌린다.
 
 ## 하지 말 것
 - 개인 정보, 비공개 자료, 교재 내용 넣기 (공개 사이트다).

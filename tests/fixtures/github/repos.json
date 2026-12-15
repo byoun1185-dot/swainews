@@ -1,0 +1,52 @@
+{
+ "example/agent-kit": {
+  "body": "example/agent-kit는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.",
+  "prompt": "GitHub 저장소 example/agent-kit 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.",
+  "checked": "2026-12-15"
+ },
+ "example/mcp-hub": {
+  "body": "example/mcp-hub는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.",
+  "prompt": "GitHub 저장소 example/mcp-hub 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.",
+  "checked": "2026-12-15"
+ },
+ "demo/llm-router": {
+  "body": "demo/llm-router는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.",
+  "prompt": "GitHub 저장소 demo/llm-router 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.",
+  "checked": "2026-12-15"
+ },
+ "demo/code-pilot": {
+  "body": "demo/code-pilot는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.",
+  "prompt": "GitHub 저장소 demo/code-pilot 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.",
+  "checked": "2026-12-15"
+ },
+ "sample/rag-lite": {
+  "body": "sample/rag-lite는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.",
+  "prompt": "GitHub 저장소 sample/rag-lite 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.",
+  "checked": "2026-12-15"
+ },
+ "sample/voice-agent": {
+  "body": "sample/voice-agent는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.",
+  "prompt": "GitHub 저장소 sample/voice-agent 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.",
+  "checked": "2026-12-15"
+ },
+ "acme/prompt-lab": {
+  "body": "acme/prompt-lab는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.",
+  "prompt": "GitHub 저장소 acme/prompt-lab 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.",
+  "checked": "2026-12-15"
+ },
+ "acme/eval-bench": {
+  "body": "acme/eval-bench는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.",
+  "prompt": "GitHub 저장소 acme/eval-bench 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.",
+  "checked": "2026-12-15"
+ },
+ "test/tiny-model": {
+  "body": "test/tiny-model는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.",
+  "prompt": "GitHub 저장소 test/tiny-model 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.",
+  "checked": "2026-12-15"
+ },
+ "test/ui-agent": {
+  "body": "test/ui-agent는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.",
+  "prompt": "GitHub 저장소 test/ui-agent 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.",
+  "checked": "2026-12-15"
+ }
+}

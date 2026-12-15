@@ -1,0 +1,269 @@
+{
+  "updated": "2026-12-15",
+  "daily": {
+    "as_of": "2026-12-15",
+    "items": [
+      {
+        "name": "heygen-com/hyperframes",
+        "value": "3,188★"
+      },
+      {
+        "name": "mksglu/context-mode",
+        "value": "970★"
+      },
+      {
+        "name": "mattpocock/skills",
+        "value": "904★"
+      },
+      {
+        "name": "NousResearch/hermes-agent",
+        "value": "671★"
+      },
+      {
+        "name": "obra/superpowers",
+        "value": "589★"
+      },
+      {
+        "name": "shiyu-coder/Kronos",
+        "value": "321★"
+      },
+      {
+        "name": "openai/plugins",
+        "value": "62★"
+      }
+    ]
+  },
+  "weekly": {
+    "as_of": "2026-12-15",
+    "items": [
+      {
+        "name": "stablyai/orca",
+        "value": "20,076★"
+      },
+      {
+        "name": "magnitudedev/magnitude",
+        "value": "8,440★"
+      },
+      {
+        "name": "hindsightai/hindsight",
+        "value": "8,313★"
+      },
+      {
+        "name": "Niko1221/Strata",
+        "value": "7,858★"
+      },
+      {
+        "name": "DietrichGebert/ponytail",
+        "value": "6,790★"
+      },
+      {
+        "name": "tt-a1i/archify",
+        "value": "5,274★"
+      },
+      {
+        "name": "langbot-app/LangBot",
+        "value": "5,089★"
+      },
+      {
+        "name": "mksglu/context-mode",
+        "value": "4,998★"
+      },
+      {
+        "name": "RinDig/icm-architect",
+        "value": "4,326★"
+      },
+      {
+        "name": "NousResearch/hermes-agent",
+        "value": "3,465★"
+      }
+    ]
+  },
+  "monthly": {
+    "as_of": "2026-12-15",
+    "items": [
+      {
+        "name": "stablyai/orca",
+        "value": "58,260★"
+      },
+      {
+        "name": "pingdotgg/t3code",
+        "value": "40,791★"
+      },
+      {
+        "name": "obra/superpowers",
+        "value": "24,353★"
+      },
+      {
+        "name": "mvanhorn/last30days-skill",
+        "value": "17,116★"
+      },
+      {
+        "name": "HKUDS/CLI-Anything",
+        "value": "15,006★"
+      },
+      {
+        "name": "anthropics/skills",
+        "value": "14,166★"
+      },
+      {
+        "name": "jingyaogong/minimind",
+        "value": "11,989★"
+      },
+      {
+        "name": "kajisho5/ffmpeg-skill",
+        "value": "11,181★"
+      },
+      {
+        "name": "google-labs-code/stitch-skills",
+        "value": "9,400★"
+      },
+      {
+        "name": "cursor/plugins",
+        "value": "8,361★"
+      }
+    ]
+  },
+  "months": [
+    {
+      "month": "2026-11",
+      "basis": "GitHub Trending 월간, 11/29 기준 (Internet Archive 저장본)",
+      "source": "https://web.archive.org/web/20261129134959/https://github.com/trending?since=monthly",
+      "items": [
+        {
+          "name": "pingdotgg/t3code",
+          "value": "52,086★"
+        },
+        {
+          "name": "cloudflare/security-audit-skill",
+          "value": "28,876★"
+        },
+        {
+          "name": "pbakaus/impeccable",
+          "value": "27,494★"
+        },
+        {
+          "name": "milind-soni/OpenMausBot",
+          "value": "23,013★"
+        },
+        {
+          "name": "Nutlope/hallmark",
+          "value": "22,657★"
+        },
+        {
+          "name": "yetone/magpie",
+          "value": "18,815★"
+        },
+        {
+          "name": "anthropics/skills",
+          "value": "17,984★"
+        },
+        {
+          "name": "heygen-com/hyperframes",
+          "value": "17,828★"
+        },
+        {
+          "name": "thedotmack/claude-mem",
+          "value": "17,127★"
+        },
+        {
+          "name": "HKUDS/DeepTutor",
+          "value": "17,009★"
+        }
+      ]
+    },
+    {
+      "month": "2026-10",
+      "basis": "GitHub Trending 월간, 11/01 기준 (Internet Archive 저장본)",
+      "source": "https://web.archive.org/web/20261101171024/https://github.com/trending?since=monthly",
+      "items": [
+        {
+          "name": "debpalash/VoiceStudio",
+          "value": "47,234★"
+        },
+        {
+          "name": "cloudflare/security-audit-skill",
+          "value": "31,731★"
+        },
+        {
+          "name": "pbakaus/impeccable",
+          "value": "25,479★"
+        },
+        {
+          "name": "heygen-com/hyperframes",
+          "value": "22,303★"
+        },
+        {
+          "name": "Leonxlnx/taste-skill",
+          "value": "15,847★"
+        },
+        {
+          "name": "Nutlope/hallmark",
+          "value": "14,378★"
+        },
+        {
+          "name": "thedotmack/claude-mem",
+          "value": "12,705★"
+        },
+        {
+          "name": "pingdotgg/t3code",
+          "value": "9,973★"
+        },
+        {
+          "name": "mksglu/context-mode",
+          "value": "8,881★"
+        },
+        {
+          "name": "anthropics/claude-plugins-official",
+          "value": "8,525★"
+        }
+      ]
+    },
+    {
+      "month": "2026-09",
+      "basis": "GitHub Trending 월간, 10/01 기준 (Internet Archive 저장본)",
+      "source": "https://web.archive.org/web/20261001120724/https://github.com/trending?since=monthly",
+      "items": [
+        {
+          "name": "tt-a1i/archify",
+          "value": "38,190★"
+        },
+        {
+          "name": "DietrichGebert/ponytail",
+          "value": "31,553★"
+        },
+        {
+          "name": "ayghri/i-have-adhd",
+          "value": "26,622★"
+        },
+        {
+          "name": "affaan-m/ECC",
+          "value": "26,563★"
+        },
+        {
+          "name": "hindsightai/hindsight",
+          "value": "21,957★"
+        },
+        {
+          "name": "alibaba/open-code-review",
+          "value": "21,460★"
+        },
+        {
+          "name": "paperclipai/paperclip",
+          "value": "15,694★"
+        },
+        {
+          "name": "THU-MAIC/OpenMAIC",
+          "value": "13,868★"
+        },
+        {
+          "name": "heygen-com/hyperframes",
+          "value": "11,385★"
+        },
+        {
+          "name": "Tencent/WeKnora",
+          "value": "10,658★"
+        }
+      ]
+    }
+  ]
+}

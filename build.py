@@ -624,7 +624,7 @@ CSS_INDEX = r"""
 .hero h1{font-size:2.5rem;letter-spacing:-.02em;line-height:1.2}
 .hero p{color:var(--muted);font-size:1.125rem;margin-top:6px}
 .cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start;padding-bottom:20px}
-@media (max-width:899px){.cols{grid-template-columns:1fr;gap:8px}}
+@media (max-width:899px){.cols{grid-template-columns:minmax(0,1fr);gap:8px}}
 h2.sh{font-size:1.125rem;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
 .cardx{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
 .cardx:hover{border-color:var(--accent)}
@@ -659,6 +659,10 @@ h2.sh{font-size:1.125rem;margin:26px 0 12px;display:flex;align-items:center;gap:
 .wk .stretch{font-size:1.25rem;display:block;margin:2px 0 4px;line-height:1.35}
 .wk .cov{color:var(--muted);font-size:.9375rem;margin-bottom:10px}
 .empty{color:var(--muted);padding:18px;border:1px dashed var(--line);border-radius:var(--r)}
+.gh{margin-top:26px;margin-bottom:6px}
+.gh .lab{color:var(--accent);font-weight:700;font-size:.9375rem;margin-bottom:8px}
+.ghmini li{justify-content:space-between}.ghmini b{overflow-wrap:anywhere}.ghmini span{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ghgo{display:block;margin-top:12px;font-size:.9375rem}
 .foot-note{text-align:center;color:var(--muted);padding:28px 0 48px}
 """
 
@@ -833,7 +837,8 @@ def week_range(wdate):
 
 
 class Site:
-    def __init__(self, issues):
+    def __init__(self, issues, gh=None):
+        self.gh = gh
         self.days = sorted([i for i in issues if i["type"] == "daily"], key=lambda x: x["date"])
         self.weeks = sorted([i for i in issues if i["type"] == "weekly"], key=lambda x: x["date"])
 
@@ -1016,7 +1021,8 @@ def build_index(site):
             left.append('<button type="button" class="btn more" id="more">더 보기 (%d개)</button>' % (len(recent) - 14))
     else:
         left.append('<p class="empty">아직 올라온 일간이 없어요.</p>')
-    right = ['<h2 class="sh">주간 정리</h2>']
+    right = [gh_index_card(site.gh)] if site.gh else []
+    right.append('<h2 class="sh">주간 정리</h2>')
     if site.weeks:
         for k, w in enumerate(reversed(site.weeks)):
             d = w["data"]
@@ -1034,6 +1040,347 @@ def build_index(site):
     return shell("AI 현황", "index", CSS_BASE + CSS_INDEX, body, JS_INDEX)
 
 
+# ----------------------------------------------------------------------------
+# GitHub 인기 AI 저장소 (github/rank.json + github/repos.json)
+# ----------------------------------------------------------------------------
+GH_TABS = (("daily", "오늘"), ("weekly", "이번 주"), ("monthly", "최근 30일"), ("months", "월별 기록"))
+GH_BASIS = {"daily": "GitHub Trending 일간", "weekly": "GitHub Trending 주간",
+            "monthly": "GitHub Trending 월간 (최근 30일)"}
+GH_NOTE = "별 수는 GitHub Trending 표기 그대로예요. 설치 전에 저장소의 라이선스와 보안 안내를 확인하세요."
+GH_EMPTY = "이번엔 AI 관련 저장소가 없어요."
+GH_NAME_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+GH_MONTH_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+GH_MAX_ITEMS = 10
+
+
+def _read_json(path, errors):
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except json.JSONDecodeError as ex:
+        errors.append("%s :: (json 문법) : %d행 %d열 - %s" % (path, ex.lineno, ex.colno, ex.msg))
+    except UnicodeDecodeError as ex:
+        errors.append("%s :: (인코딩) : UTF-8 이 아닙니다 (%s)" % (path, ex))
+    return None
+
+
+def _is_date(v):
+    if not isinstance(v, str):
+        return False
+    try:
+        dt.date.fromisoformat(v)
+        return bool(re.match(r"^\d{4}-\d{2}-\d{2}$", v))
+    except ValueError:
+        return False
+
+
+def _gh_items(e, items, field, repos):
+    if not isinstance(items, list):
+        e.add(field, "목록이어야 합니다")
+        return
+    if len(items) > GH_MAX_ITEMS:
+        e.add(field, "항목은 최대 %d개입니다 (현재 %d개)" % (GH_MAX_ITEMS, len(items)))
+    for i, it in enumerate(items):
+        f = "%s[%d]" % (field, i)
+        if not isinstance(it, dict):
+            e.add(f, "객체여야 합니다")
+            continue
+        if not is_str(it.get("value")):
+            e.add(f + ".value", "비어 있지 않은 문자열이어야 합니다 (예: \"1,234★\")")
+        name = it.get("name")
+        if not isinstance(name, str) or not GH_NAME_RE.match(name):
+            e.add(f + ".name", "owner/repo 형식이어야 합니다: %r" % (name,))
+            continue
+        if repos is None:
+            continue
+        r = repos.get(name)
+        if not isinstance(r, dict):
+            e.add(f + ".name", "repos.json 에 설명이 없습니다: %s" % name)
+            continue
+        for k in ("body", "prompt"):
+            if not is_str(r.get(k)):
+                e.add(f + ".name", "repos.json[%s].%s 가 비어 있거나 문자열이 아닙니다" % (name, k))
+
+
+def _gh_list(e, data, key, repos):
+    sec = data.get(key)
+    if not isinstance(sec, dict):
+        e.add(key, "필수 객체가 없습니다 ({as_of, items})")
+        return
+    if not _is_date(sec.get("as_of")):
+        e.add(key + ".as_of", "YYYY-MM-DD 형식이어야 합니다: %r" % (sec.get("as_of"),))
+    _gh_items(e, sec.get("items"), key + ".items", repos)
+
+
+def validate_github(rank_path, rank, repos_path, repos):
+    e = Errs(rank_path)
+    if repos is not None and not isinstance(repos, dict):
+        e.path = repos_path
+        e.add("(최상위)", "객체여야 합니다")
+        e.path = rank_path
+        repos = None
+    if not isinstance(rank, dict):
+        e.add("(최상위)", "객체여야 합니다")
+        return e
+    if not _is_date(rank.get("updated")):
+        e.add("updated", "YYYY-MM-DD 형식이어야 합니다: %r" % (rank.get("updated"),))
+    for key in ("daily", "weekly", "monthly"):
+        _gh_list(e, rank, key, repos)
+    months = rank.get("months")
+    if not isinstance(months, list):
+        e.add("months", "목록이어야 합니다 (비어 있어도 됩니다)")
+        return e
+    seen = set()
+    for i, m in enumerate(months):
+        f = "months[%d]" % i
+        if not isinstance(m, dict):
+            e.add(f, "객체여야 합니다")
+            continue
+        mo = m.get("month")
+        if not isinstance(mo, str) or not GH_MONTH_RE.match(mo):
+            e.add(f + ".month", "YYYY-MM 형식이어야 합니다: %r" % (mo,))
+        elif mo in seen:
+            e.add(f + ".month", "중복된 달: %r" % mo)
+        else:
+            seen.add(mo)
+        if not is_str(m.get("basis")):
+            e.add(f + ".basis", "비어 있지 않은 문자열이어야 합니다")
+        src = m.get("source")
+        if src is not None and (not isinstance(src, str) or not re.match(r"^https?://", src.strip())):
+            e.add(f + ".source", "http:// 또는 https:// 로 시작해야 합니다: %r" % (src,))
+        _gh_items(e, m.get("items"), f + ".items", repos)
+    return e
+
+
+def load_github(root):
+    """(data or None, errors). github/rank.json 이 없으면 (None, []) — 조용히 건너뜀."""
+    gdir = root / "github"
+    rp, pp = gdir / "rank.json", gdir / "repos.json"
+    if not rp.is_file():
+        return None, []
+    errors = []
+    rank = _read_json(rp, errors)
+    repos = {}
+    if pp.is_file():
+        repos = _read_json(pp, errors)
+    else:
+        errors.append("%s :: (파일) : repos.json 이 없습니다" % pp)
+        repos = None
+    if rank is None or (repos is None and pp.is_file()):
+        return None, errors
+    e = validate_github(rp, rank, pp, repos)
+    errors.extend(e.items)
+    if errors:
+        return None, errors
+    return {"rank": rank, "repos": repos, "dir": gdir}, []
+
+
+def gh_items(items, repos):
+    return [{"name": it["name"], "value": it["value"], "body": repos[it["name"]]["body"],
+             "prompt": repos[it["name"]]["prompt"], "url": "https://github.com/" + it["name"]} for it in items]
+
+
+def gh_rank_html(items, repos, cx):
+    if not items:
+        return '<p class="empty">%s</p>' % esc(GH_EMPTY)
+    return render_block({"type": "rank", "items": gh_items(items, repos)}, cx)
+
+
+def first_sentence(s):
+    s = " ".join(str(s).split())
+    return re.split(r"(?<=[.!?])\s+", s, maxsplit=1)[0]
+
+
+def gh_months(gh):
+    return sorted(gh["rank"]["months"], key=lambda m: m["month"], reverse=True)[:3]
+
+
+def gh_basis_line(key, sec):
+    return '<p class="gh-basis">기준: %s, %s</p>' % (esc(GH_BASIS[key]), esc(sec["as_of"]))
+
+
+def gh_side(items, repos):
+    top = items[:3]
+    if not top:
+        return ""
+    lis = "".join('<li><b>%s</b><span>%s</span></li>'
+                  % (esc(it["name"]).replace("/", "/<wbr>"), rich(first_sentence(repos[it["name"]]["body"])))
+                  for it in top)
+    return '<aside class="gh-side"><h3>처음이라면</h3><p class="gh-sub">이 순위의 위쪽 세 곳이에요.</p><ol>%s</ol></aside>' % lis
+
+
+def gh_month_block(m, repos, cx):
+    mo = int(m["month"][5:])
+    src = ""
+    if m.get("source"):
+        src = ' <a href="%s" target="_blank" rel="noopener noreferrer">저장본 보기 ↗</a>' % esc(m["source"].strip())
+    return ('<section class="gh-month" aria-label="%d월 TOP 10"><h3>%d월 TOP 10</h3>'
+            '<p class="gh-basis">기준: %s%s</p>%s</section>'
+            % (mo, mo, esc(m["basis"]), src, gh_rank_html(m["items"], repos, cx)))
+
+
+def gh_panels(gh, mode):
+    rank, repos, cx = gh["rank"], gh["repos"], Ctx()
+    out = []
+    for n, (key, label) in enumerate(GH_TABS):
+        head = ('<div role="tabpanel" class="gh-panel" id="panel-%s" aria-labelledby="tab-%s"%s>'
+                % (key, key, "" if n == 0 else " hidden"))
+        if key == "months":
+            ms = gh_months(gh)
+            if ms:
+                inner = '<div class="gh-months compact">%s</div>' % "".join(gh_month_block(m, repos, cx) for m in ms)
+            else:
+                inner = '<p class="empty">아직 월별 기록이 없어요.</p>'
+        else:
+            sec = rank[key]
+            lst = gh_basis_line(key, sec) + '<div class="compact">%s</div>' % gh_rank_html(sec["items"], repos, cx) \
+                if mode == "phone" else gh_basis_line(key, sec) + gh_rank_html(sec["items"], repos, cx)
+            if mode == "pc":
+                inner = '<div class="gh-split"><div class="gh-list">%s</div>%s</div>' % (lst, gh_side(sec["items"], repos))
+            else:
+                inner = lst
+        out.append(head + inner + '<p class="gh-note" role="note">%s</p></div>' % esc(GH_NOTE))
+    return "\n".join(out)
+
+
+def gh_tabs_html():
+    return "".join(
+        '<button type="button" class="gtab" role="tab" id="tab-%s" data-key="%s" aria-controls="panel-%s" '
+        'aria-selected="%s" tabindex="%d">%s</button>'
+        % (k, k, k, "true" if i == 0 else "false", 0 if i == 0 else -1, esc(lbl)) for i, (k, lbl) in enumerate(GH_TABS))
+
+
+CSS_GH = r"""
+.gtab{font-weight:700;color:var(--muted);background:none;border:0}
+.gtab[aria-selected=true]{color:var(--accent)}
+.gh-panel[hidden]{display:none}
+.gh-basis{color:var(--muted);font-size:.9375rem;margin-bottom:12px}
+.gh-note{color:var(--muted);font-size:.875rem;margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.empty{color:var(--muted);padding:18px;border:1px dashed var(--line);border-radius:var(--r)}
+.compact details.rk summary{grid-template-columns:1.6rem 1fr auto;grid-template-areas:"no nm val" "bar bar bar";padding-right:40px}
+.compact .rk .no{grid-area:no}.compact .rk .nm{grid-area:nm;min-width:0}.compact .rk .val{grid-area:val}.compact .rk .bw{grid-area:bar}
+.gh-month h3{font-size:1.25rem;margin-bottom:2px}
+.gh-month .gh-basis a{white-space:nowrap}
+"""
+
+CSS_GH_PC = r"""
+.gtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1200px;margin:0 auto;padding:20px 24px 0}
+.gtop .gback{text-decoration:none;font-weight:600;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.gtop .gback:hover{border-color:var(--accent)}
+.gtop .sw{margin-left:auto;display:flex;gap:8px}
+.gtop .sw a{text-decoration:none;font-weight:600;font-size:.9375rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.gtop .sw a:hover{border-color:var(--accent)}
+.gpage{max-width:1200px;margin:0 auto;padding:0 24px 56px}
+.ghead{padding:20px 0 16px}
+.ghead h1{font-size:2.25rem;letter-spacing:-.02em;line-height:1.25}
+.ghead p{color:var(--muted);margin-top:4px}
+.gtabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.gtab{min-height:48px;padding:0 22px;font-size:1.0625rem;border-bottom:3px solid transparent;margin-bottom:-1px}
+.gtab:hover{color:var(--text)}
+.gtab[aria-selected=true]{border-bottom-color:var(--accent)}
+.gh-split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
+.gh-side{position:sticky;top:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.gh-side h3{font-size:1.125rem}
+.gh-sub{color:var(--muted);font-size:.875rem;margin:2px 0 10px}
+.gh-side ol{list-style:none;display:flex;flex-direction:column;gap:12px}
+.gh-side li{display:flex;flex-direction:column;gap:2px}
+.gh-side li b{color:var(--accent);overflow-wrap:anywhere}
+.gh-side li span{color:var(--muted);font-size:.9375rem}
+.gh-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+@media (max-width:900px){.gh-split,.gh-months{grid-template-columns:1fr}.gh-side{position:static}}
+"""
+
+CSS_GH_PHONE = r"""
+.gwrap{max-width:680px;margin:0 auto;padding:0 16px 56px}
+.gbar{display:flex;align-items:center;gap:4px;min-height:52px;padding:0 4px}
+.gbar a.gback{width:44px;height:44px;display:grid;place-items:center;text-decoration:none;font-size:1.5rem;color:var(--text);border-radius:50%}
+.gbar .ttl{flex:1;font-weight:800}
+.ghead{padding:6px 0 14px}
+.ghead h1{font-size:1.625rem;line-height:1.3;letter-spacing:-.02em}
+.ghead p{color:var(--muted);font-size:.9375rem}
+.gsw{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.gtabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;margin:0 -8px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.gtab{min-height:44px;padding:0 2px;border-radius:10px;font-size:.9375rem;white-space:nowrap}
+.gtab[aria-selected=true]{background:var(--accent);color:var(--on-accent)}
+.gh-months{display:flex;flex-direction:column;gap:28px}
+.copy{min-height:44px;min-width:76px}
+.ph{padding:6px 6px 6px 16px}
+summary{min-height:48px}
+"""
+
+JS_GH = r"""
+(function(){
+function qa(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
+var tabs=qa('.gtab'),panels=qa('.gh-panel'),keys=tabs.map(function(t){return t.getAttribute('data-key');});
+function sel(i,focus,keep){
+  tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+  if(focus)tabs[i].focus();
+  if(!keep){try{history.replaceState(null,'','#'+keys[i]);}catch(e){location.hash='#'+keys[i];}}
+}
+function fromHash(){var i=keys.indexOf((location.hash||'').slice(1));return i<0?0:i;}
+tabs.forEach(function(t,k){
+  t.addEventListener('click',function(){sel(k,false,false);});
+  t.addEventListener('keydown',function(e){
+    var n=k,L=tabs.length;
+    if(e.key==='ArrowRight')n=(k+1)%L;else if(e.key==='ArrowLeft')n=(k-1+L)%L;
+    else if(e.key==='Home')n=0;else if(e.key==='End')n=L-1;else return;
+    e.preventDefault();sel(n,true,false);
+  });
+});
+window.addEventListener('hashchange',function(){sel(fromHash(),false,true);});
+sel(fromHash(),false,true);
+})();
+"""
+
+
+def build_gh_pc(gh):
+    body = (
+        '<div class="gtop"><a class="gback" href="../index.html">← 목록</a>'
+        '<span class="sw"><a href="phone.html" data-view="phone">폰 화면으로 보기</a>'
+        '<a href="index.html" data-auto>자동으로 보기</a></span></div>\n'
+        '<main class="gpage"><header class="ghead"><h1>GitHub 인기 AI 저장소</h1><p>%s 업데이트</p></header>\n'
+        '<div class="gtabs" role="tablist" aria-label="순위 기간">%s</div>\n%s</main>'
+        % (esc(gh["rank"]["updated"]), gh_tabs_html(), gh_panels(gh, "pc")))
+    return shell("AI 현황 · GitHub 인기 AI 저장소 (컴퓨터판)", "pc ghpc", CSS_BASE + CSS_GH + CSS_GH_PC, body,
+                 JS_COMMON + JS_GH + JS_VIEW, HEAD_PC)
+
+
+def build_gh_phone(gh):
+    body = (
+        '<div class="gwrap"><div class="gbar"><a class="gback" href="../index.html" aria-label="목록">‹</a>'
+        '<span class="ttl">AI 현황 · GitHub</span></div>\n'
+        '<header class="ghead"><h1>GitHub 인기 AI 저장소</h1><p>%s 업데이트</p></header>\n'
+        '<div class="gsw"><a class="btn" href="../index.html">목록</a>'
+        '<a class="btn" href="pc.html" data-view="pc">PC 화면으로 보기</a>'
+        '<a class="btn" href="index.html" data-auto>자동으로 보기</a></div>\n'
+        '<div class="gtabs" role="tablist" aria-label="순위 기간">%s</div>\n<main>%s</main></div>'
+        % (esc(gh["rank"]["updated"]), gh_tabs_html(), gh_panels(gh, "phone")))
+    return shell("AI 현황 · GitHub 인기 AI 저장소 (폰판)", "phone ghphone", CSS_BASE + CSS_GH + CSS_GH_PHONE, body,
+                 JS_COMMON + JS_GH + JS_VIEW, HEAD_PHONE)
+
+
+def build_gh_router():
+    body = (
+        '<main style="max-width:480px;margin:20vh auto 0;padding:0 20px;text-align:center">'
+        '<h1 style="font-size:1.25rem">AI 현황 · GitHub 인기 AI 저장소</h1>'
+        '<p style="color:var(--muted)">알맞은 화면으로 이동하는 중이에요…</p>'
+        '<p>이동하지 않으면 직접 고르세요: <a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p>'
+        '<noscript><p><a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p></noscript>'
+        '</main>')
+    head = DETECT_JS + "\ntry{location.replace((swaiPhone()?'phone.html':'pc.html')+location.hash);}catch(e){}"
+    return shell("AI 현황 · GitHub 인기 AI 저장소", "router", CSS_BASE, body, "", head)
+
+
+def gh_index_card(gh):
+    items = gh["rank"]["daily"]["items"][:3]
+    if items:
+        lis = "".join("<li><b>%s</b><span>%s</span></li>" % (esc(it["name"]), esc(it["value"])) for it in items)
+        mini = '<ul class="mini ghmini">%s</ul>' % lis
+    else:
+        mini = '<p class="empty">%s</p>' % esc(GH_EMPTY)
+    return ('<div class="cardx gh"><div class="lab">GitHub 인기 AI 저장소 · 오늘 TOP 3</div>%s'
+            '<a class="stretch ghgo" href="github/index.html">순위 전체 보기 →</a></div>' % mini)
+
+
 def write(path, text):
     path.write_text(text, encoding="utf-8", newline="\n")
 
@@ -1047,6 +1394,8 @@ def main(argv=None):
         print("오류: 루트 폴더가 없습니다: %s" % root, file=sys.stderr)
         return 1
     issues, errors = load_issues(root)
+    gh, gerrs = load_github(root)
+    errors.extend(gerrs)
     for w in WARNINGS:
         print("경고: " + w, file=sys.stderr)
     if errors:
@@ -1054,13 +1403,19 @@ def main(argv=None):
         for m in errors:
             print("  - " + m, file=sys.stderr)
         return 1
-    site = Site(issues)
+    site = Site(issues, gh)
     for it in issues:
         write(it["dir"] / "pc.html", build_pc(it, site))
         write(it["dir"] / "phone.html", build_phone(it, site))
         write(it["dir"] / "index.html", build_router(it))
+    if gh:
+        gd = gh["dir"]
+        write(gd / "pc.html", build_gh_pc(gh))
+        write(gd / "phone.html", build_gh_phone(gh))
+        write(gd / "index.html", build_gh_router())
     write(root / "index.html", build_index(site))
-    print("완료: 일간 %d개, 주간 %d개 -> %s" % (len(site.days), len(site.weeks), root))
+    print("완료: 일간 %d개, 주간 %d개%s -> %s" % (len(site.days), len(site.weeks),
+                                          ", GitHub 순위 페이지" if gh else "", root))
     return 0
 
 

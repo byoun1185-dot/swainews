@@ -125,7 +125,7 @@ details.rk summary{display:grid;grid-template-columns:2rem 1fr minmax(60px,34%) 
 .hero h1{font-size:2.5rem;letter-spacing:-.02em;line-height:1.2}
 .hero p{color:var(--muted);font-size:1.125rem;margin-top:6px}
 .cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start;padding-bottom:20px}
-@media (max-width:899px){.cols{grid-template-columns:1fr;gap:8px}}
+@media (max-width:899px){.cols{grid-template-columns:minmax(0,1fr);gap:8px}}
 h2.sh{font-size:1.125rem;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
 .cardx{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
 .cardx:hover{border-color:var(--accent)}
@@ -160,6 +160,10 @@ h2.sh{font-size:1.125rem;margin:26px 0 12px;display:flex;align-items:center;gap:
 .wk .stretch{font-size:1.25rem;display:block;margin:2px 0 4px;line-height:1.35}
 .wk .cov{color:var(--muted);font-size:.9375rem;margin-bottom:10px}
 .empty{color:var(--muted);padding:18px;border:1px dashed var(--line);border-radius:var(--r)}
+.gh{margin-top:26px;margin-bottom:6px}
+.gh .lab{color:var(--accent);font-weight:700;font-size:.9375rem;margin-bottom:8px}
+.ghmini li{justify-content:space-between}.ghmini b{overflow-wrap:anywhere}.ghmini span{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ghgo{display:block;margin-top:12px;font-size:.9375rem}
 .foot-note{text-align:center;color:var(--muted);padding:28px 0 48px}
 </style>
 </head>
@@ -169,7 +173,8 @@ h2.sh{font-size:1.125rem;margin:26px 0 12px;display:flex;align-items:center;gap:
 <h2 class="sh">최근 일간</h2><ul class="rows">
 <li class="rowx"><a class="stretch" href="days/2026-12-12/index.html"><span class="d">12월 12일 (토)</span><span class="th">예시: 습관을 바꾸는 작은 요령 (예시 데이터입니다)</span></a></li>
 <li class="rowx"><a class="stretch" href="days/2026-12-11/index.html"><span class="d">12월 11일 (금)</span><span class="th">예시: 일을 먼저 챙겨 주는 AI (예시 데이터입니다)</span></a></li>
-</ul></div><aside class="right"><h2 class="sh">주간 정리</h2>
+</ul></div><aside class="right"><div class="cardx gh"><div class="lab">GitHub 인기 AI 저장소 · 오늘 TOP 3</div><ul class="mini ghmini"><li><b>example/agent-kit</b><span>5,000★</span></li><li><b>example/mcp-hub</b><span>4,650★</span></li><li><b>demo/llm-router</b><span>4,300★</span></li></ul><a class="stretch ghgo" href="github/index.html">순위 전체 보기 →</a></div>
+<h2 class="sh">주간 정리</h2>
 <div class="cardx wk"><div class="top"><span class="tag" style="--tc:#2E5BFF"><i></i>12월 2주</span><span class="badge">최신</span></div><a class="stretch" href="weeks/2026-12-07/index.html">예시: 한 주를 돌아보며 (예시 데이터입니다)</a><div class="cov">12/7 ~ 12/13</div><ul class="mini"><li><i class="tdot" style="--tc:#C2703D" aria-hidden="true"></i><span>예시: 설정을 4단계로 끝내요</span></li><li><i class="tdot" style="--tc:#2F9E7A" aria-hidden="true"></i><span>예시: 카드로 보는 새 기능</span></li><li><i class="tdot" style="--tc:#3B82C4" aria-hidden="true"></i><span>예시: 뒤집어 보는 습관</span></li><li><i class="tdot" style="--tc:#7C9A2E" aria-hidden="true"></i><span>예시: 설치 순위</span></li><li><i class="tdot" style="--tc:#2E5BFF" aria-hidden="true"></i><span>예시: 이번 주 프롬프트 모음</span></li></ul></div></aside></div><p class="foot-note">홈 화면에 추가해 두면 매일 아침 새 소식이 올라와요.</p></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
