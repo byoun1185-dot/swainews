@@ -3,27 +3,27 @@
   "date": "2026-12-12",
   "covers": "12/11",
   "label": "12월 12일 (토)",
-  "theme": "먼저 움직이는 Claude, 3배 늘어난 GPT-6.3 Astra",
-  "intro": "어제는 Claude Duet이 대기 없이 열렸고, OpenAI는 새 주력 모델 GPT-6.3 Astra를 냈어요. 미국 시간으로 12월 10일 저녁과 11일에 나온 소식이라 한국에서는 11일 아침부터 12일 새벽에 걸쳐 있어요. 아래에서 무엇이 달라졌는지, 오늘 바로 찍먹해 볼 방법까지 정리했어요.",
+  "theme": "알아서 먼저 움직이는 Claude, 3배 늘어난 GPT-6.3 Astra ㄷㄷ",
+  "intro": "어제 빅뉴스, Claude Duet이 대기 없이 열렸고, OpenAI는 새 주력 모델 GPT-6.3 Astra를 냈음. 미국 시간으로 12월 10일 저녁과 11일에 나온 소식이라 한국에선 11일 아침부터 12일 새벽에 걸쳐 있음. 뭐가 달라졌는지, 오늘 바로 써 볼 방법까지 정리함.",
   "sections": [
     {
       "id": "t01",
       "tag": "Anthropic",
-      "title": "Claude Duet, 대기 없이 쓸 수 있어요",
-      "subtitle": "메일·일정을 먼저 살피는 업무용 에이전트가 연구 미리보기를 벗어났어요",
+      "title": "Claude Duet, 이제 대기 없이 쓸 수 있음",
+      "subtitle": "메일·일정을 먼저 살피는 업무용 에이전트가 연구 미리보기를 벗어남",
       "blocks": [
         {
           "type": "text",
-          "text": "Anthropic이 12월 10일(미국 시간) **Claude Duet**의 연구 미리보기를 끝내고 대기 명단을 없앴어요. Duet은 연결해 둔 메일과 캘린더 같은 도구를 하루 종일 살피다가, 시키지 않아도 할 일을 먼저 시작하는 앱이에요."
+          "text": "Anthropic이 12월 10일(미국 시간) **Claude Duet**의 연구 미리보기를 끝내고 대기 명단을 없앴음. Duet은 연결해 둔 메일과 캘린더 같은 도구를 하루 종일 살피다가, 시키지 않아도 할 일을 먼저 시작하는 앱임."
         },
         {
           "type": "list",
           "items": [
             "**쓸 수 있는 곳**: iOS, Android, Mac, 웹(claude.ai/duet)",
-            "**쓸 수 있는 요금제**: Pro, Max, Ultra, Team. 150개국 넘게 열렸어요.",
+            "**쓸 수 있는 요금제**: Pro, Max, Ultra, Team. 150개국 넘게 열렸음.",
             "**기본 모델**: Claude Opus 5.5",
-            "**아직 안 되는 곳**: EEA(유럽 경제 지역), 영국, 스위스. 준비 중이래요.",
-            "**Team 요금제**: 12월 17일에 켜져요. 소유자는 더 일찍 켜거나 끌 수 있어요."
+            "**아직 안 되는 곳**: EEA(유럽 경제 지역), 영국, 스위스. 준비 중이라고 함.",
+            "**Team 요금제**: 12월 17일에 켜짐. 소유자는 더 일찍 켜거나 끌 수 있음."
           ]
         },
         {
@@ -38,25 +38,25 @@
           "type": "steps",
           "title": "처음 시작하는 4단계",
           "items": [
-            { "title": "1. 앱 열기", "body": "iOS, Android, Mac 앱을 받거나 웹에서 claude.ai/duet 을 열어요." },
-            { "title": "2. 업무 도구 연결", "body": "메일, 캘린더, Slack 같은 쓰는 도구를 연결해요. 지금 쓰는 Claude의 기억, 스킬, 플러그인, 연결된 앱을 그대로 가져와서 첫 메시지부터 맥락이 있어요." },
-            { "title": "3. 일 하나만 맡기기", "body": "오늘 할 일 중 하나만 골라 맡겨 보세요. Anthropic도 한 가지로 시작하라고 권해요." },
-            { "title": "4. 규칙 정하기", "body": "자주 반복되는 승인은 '이 Slack 채널에는 물어보지 말고 올려도 돼' 같은 상시 규칙으로 바꿀 수 있어요." }
+            { "title": "1. 앱 열기", "body": "iOS, Android, Mac 앱을 받거나 웹에서 claude.ai/duet 을 열면 바로 레츠고임." },
+            { "title": "2. 업무 도구 연결", "body": "메일, 캘린더, Slack 같은 쓰는 도구를 연결함. 지금 쓰는 Claude의 기억, 스킬, 플러그인, 연결된 앱을 그대로 가져와서 첫 메시지부터 맥락이 있음." },
+            { "title": "3. 일 하나만 맡기기", "body": "오늘 할 일 중 하나만 픽해서 맡겨 보면 됨. Anthropic도 한 가지로 시작하라고 권함." },
+            { "title": "4. 규칙 정하기", "body": "자주 반복되는 승인은 '이 Slack 채널에는 물어보지 말고 올려도 돼' 같은 상시 규칙으로 바꿀 수 있음." }
           ]
         },
         {
           "type": "limits",
           "title": "아직 못 하는 것 · 주의",
           "items": [
-            "결제나 삭제 같은 위험한 일은 계속 승인을 받아요.",
-            "Enterprise는 정식이 아니라 비공개 베타예요. 계정 담당자에게 요청해야 해요.",
-            "Mac의 컴퓨터 사용(computer use)은 직접 켠 사람만 써요.",
-            "사용량은 Claude, Claude Code와 같은 한도에서 빠져요. 재무 모델 만들기 같은 큰 일은 일반 대화보다 많이 써요."
+            "결제나 삭제 같은 위험한 일은 계속 승인을 받음.",
+            "Enterprise는 정식이 아니라 비공개 베타임. 계정 담당자에게 요청해야 함.",
+            "Mac의 컴퓨터 사용(computer use)은 직접 켠 사람만 씀.",
+            "사용량은 Claude, Claude Code와 같은 한도에서 빠짐. 재무 모델 만들기 같은 큰 일은 일반 대화보다 많이 씀."
           ]
         },
         {
           "type": "note",
-          "text": "공식 글에는 '150개국 이상'이라고만 나와 한국 포함 여부는 확인되지 않았어요. 앱에서 직접 확인해 주세요. 요금 변경이나 크레딧 이야기는 공식 글에 없어요."
+          "text": "공식 글에는 '150개국 이상'이라고만 나와서 한국 포함 여부는 확인되지 않음. 앱에서 직접 확인해 볼 것. 요금 변경이나 크레딧 이야기는 공식 글에 없음."
         },
         {
           "type": "sources",
@@ -71,47 +71,47 @@
     {
       "id": "t02",
       "tag": "OpenAI",
-      "title": "GPT-6.3 Astra, 사용량이 3배로 늘었어요",
-      "subtitle": "소리와 영상을 직접 이해하는 새 주력 모델이에요",
+      "title": "GPT-6.3 Astra, 사용량이 3배로 늘었음",
+      "subtitle": "소리와 영상을 직접 이해하는 새 주력 모델임",
       "blocks": [
         {
           "type": "text",
-          "text": "OpenAI가 12월 11일(미국 시간) 새 주력 모델 **GPT-6.3 Astra**를 내놓았어요. ChatGPT와 Codex에서 단계적으로 열리고, API에서는 `gpt-6.3-astra`로 쓸 수 있어요. 직전 모델 GPT-6.2 Astra는 평이 좋지 않았고, 샘 올트먼 CEO도 \"6.2에는 사람들이 싫어한 부분이 분명히 있었다\"고 인정했어요(Fortune)."
+          "text": "OpenAI가 12월 11일(미국 시간) 새 주력 모델 **GPT-6.3 Astra**를 내놨음. ChatGPT와 Codex에서 단계적으로 열리고, API에서는 `gpt-6.3-astra`로 쓸 수 있음. 직전 모델 GPT-6.2 Astra는 평이 좋지 않았고, 샘 올트먼 CEO도 \"6.2에는 사람들이 싫어한 부분이 분명히 있었다\"고 인정했음(Fortune)."
         },
         {
           "type": "numbers",
           "items": [
             { "value": "3배", "label": "ChatGPT 사용량", "sub": "GPT-6.2 Astra 대비, Plus·Pro·Business" },
             { "value": "25%", "label": "API 속도 향상", "sub": "표준·빠른 모드 모두" },
-            { "value": "$8 / $40", "label": "입력 / 출력 100만 토큰당", "sub": "가격은 6.2와 같아요" },
-            { "value": "최대 24시간", "label": "Persistent mode", "sub": "한 문제를 오래 붙들고 풀어요" }
+            { "value": "$8 / $40", "label": "입력 / 출력 100만 토큰당", "sub": "가격은 6.2와 같음" },
+            { "value": "최대 24시간", "label": "Persistent mode", "sub": "한 문제를 오래 붙들고 풂" }
           ]
         },
         {
           "type": "details",
           "title": "눈여겨볼 점",
           "items": [
-            { "title": "소리·영상을 직접 이해해요", "body": "OpenAI 모델이 소리와 영상을 직접 받는 건 처음이라고 해요. ChatGPT, Codex, Responses API, Agents API에서 쓸 수 있어요. 화면에서 한 동작도 맥락으로 쓴다고 Fortune이 전했어요." },
-            { "title": "Persistent mode", "body": "Codex 설정과 Responses API에서 쓸 수 있어요. OpenAI 자료로는 문제당 최대 24시간을 쓰고, 열린 수학 연구 문제에서 78.5%(최대 effort는 67.3%)였대요." },
-            { "title": "비교 결과는 OpenAI가 직접 낸 거예요", "body": "Vals Index v2.3에서 Astra 71.7%, Fable 5.2 70.4%. 반대로 AA Intelligence Index와 FrontierCode-AA 2.0에서는 Fable 5.2가 조금 앞서요. 독립 검증 결과는 아직 없어요." }
+            { "title": "소리·영상을 직접 이해함", "body": "OpenAI 모델이 소리와 영상을 직접 받는 건 처음이라고 함. ChatGPT, Codex, Responses API, Agents API에서 쓸 수 있음. 화면에서 한 동작도 맥락으로 쓴다고 Fortune이 전함." },
+            { "title": "Persistent mode", "body": "Codex 설정과 Responses API에서 쓸 수 있음. OpenAI 자료로는 문제당 최대 24시간을 쓰고, 열린 수학 연구 문제에서 78.5%(최대 effort는 67.3%)였다고 함." },
+            { "title": "비교 결과는 OpenAI가 직접 낸 거임", "body": "Vals Index v2.3에서 Astra 71.7%, Fable 5.2 70.4%. 반대로 AA Intelligence Index와 FrontierCode-AA 2.0에서는 Fable 5.2가 조금 앞섬. 독립 검증 결과는 아직 없음." }
           ]
         },
         {
           "type": "rank",
           "title": "Terminal-Bench 4.1 점수 (OpenAI 발표)",
           "items": [
-            { "name": "GPT-6.3 Astra", "value": "67.3%", "body": "작업당 비용은 $4.40이라고 OpenAI가 밝혔어요." },
-            { "name": "Fable 5.2 · Opus 5.5", "value": "65.8%", "body": "두 모델이 같은 점수예요. Fable 5.2의 작업당 비용은 $49.98이라고 해요." },
-            { "name": "Gemini 4 Neon", "value": "61.2%", "body": "OpenAI 표에 같이 실린 Google 모델이에요." }
+            { "name": "GPT-6.3 Astra", "value": "67.3%", "body": "작업당 비용은 $4.40이라고 OpenAI가 밝혔음." },
+            { "name": "Fable 5.2 · Opus 5.5", "value": "65.8%", "body": "두 모델이 같은 점수임. Fable 5.2의 작업당 비용은 $49.98이라고 함." },
+            { "name": "Gemini 4 Neon", "value": "61.2%", "body": "OpenAI 표에 같이 실린 Google 모델임." }
           ]
         },
         {
           "type": "limits",
           "title": "참고",
           "items": [
-            "안전 평가에서 사이버 보안은 6.2와 같은 'Critical' 등급이에요.",
-            "경고를 무시하고 계속하는 것 같은 가벼운 행동에서는 일부 평가가 나빠졌다고 OpenAI가 적었어요.",
-            "계정별로 차례로 열려서 오늘 안 보일 수 있어요."
+            "안전 평가에서 사이버 보안은 6.2와 같은 'Critical' 등급임.",
+            "경고를 무시하고 계속하는 것 같은 가벼운 행동에서는 일부 평가가 나빠졌다고 OpenAI가 적음.",
+            "계정별로 차례로 열려서 오늘 안 보일 수 있음."
           ]
         },
         {
@@ -126,12 +126,12 @@
     {
       "id": "t03",
       "tag": "활용",
-      "title": "Duet에게 아침 일과 하나를 맡겨 보세요",
-      "subtitle": "첫 요청과 승인 규칙을 이렇게 적어 보세요",
+      "title": "Duet한테 아침 일과 하나 맡겨 보기 ㄱㄱ",
+      "subtitle": "첫 요청과 승인 규칙은 이렇게 적어 보면 됨",
       "blocks": [
         {
           "type": "text",
-          "text": "Duet은 처음부터 다 맡기지 말고 일 하나만 찍먹해 보라고 안내해요. 맡길 일과 '물어볼 선'을 말로 정해 두면 승인 횟수가 줄어요. 아래 프롬프트는 Duet 대화창에 그대로 붙여 넣어 쓸 수 있어요."
+          "text": "Duet은 처음부터 다 맡기지 말고 일 하나만 찍먹해 보라고 안내함. 맡길 일과 '물어볼 선'을 말로 정해 두면 승인 횟수가 줄어듦. 아래 프롬프트는 Duet 대화창에 그대로 붙여 넣어도 노프라블럼임."
         },
         {
           "type": "flip",
@@ -165,7 +165,7 @@
         },
         {
           "type": "note",
-          "text": "프롬프트 효과와 승인 횟수 변화는 사람마다 달라요. 위 예시는 공식 글의 사용 예(회의 준비, 일정 충돌 확인, 약속 추적, 상시 규칙)를 바탕으로 만든 문장이에요."
+          "text": "프롬프트 효과와 승인 횟수 변화는 사람마다 다름. 위 예시는 공식 글의 사용 예(회의 준비, 일정 충돌 확인, 약속 추적, 상시 규칙)를 바탕으로 만든 문장임."
         },
         {
           "type": "sources",

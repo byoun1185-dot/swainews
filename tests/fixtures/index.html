@@ -10,14 +10,14 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 :root{--bg:#09090C;--surface:#131318;--surface2:#1B1B22;--text:#F3F3F6;--muted:#9C9CA8;--line:rgba(255,255,255,.09);
 --accent:#C6FF3D;--accent-soft:rgba(198,255,61,.10);--on-accent:#0A0B05;--violet:#8B7CFF;--violet-soft:rgba(139,124,255,.14);
 --gray:#1E1E26;--warn-bg:rgba(255,210,61,.08);--warn-line:#FFD23D;--warn-text:#FFE89A;--r:18px;
 --glow:0 0 0 1px rgba(198,255,61,.55),0 10px 40px -10px rgba(198,255,61,.35);
 --font:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;
---disp:"Space Grotesk","Pretendard Variable",Pretendard,system-ui,sans-serif;color-scheme:dark}
+--disp:"Space Grotesk","Pretendard Variable",Pretendard,system-ui,sans-serif;--mono:"JetBrains Mono","Pretendard Variable",ui-monospace,monospace;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:1rem;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
@@ -428,12 +428,66 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
  entry 100%,exit 0%{opacity:1;translate:0 0;scale:1;rotate:x 0deg;filter:blur(0)}
  exit 100%{opacity:0;translate:0 -40px;scale:.92;rotate:x -10deg;filter:blur(6px)}}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+
+/* ===== 디지털 뉴스 + 도서관 (기사 페이지) ===== */
+.ticker{overflow:hidden;height:30px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(198,255,61,.09),rgba(139,124,255,.06));
+ font-family:var(--mono);font-size:.75rem;color:#D4D4DE;white-space:nowrap;cursor:default}
+.tk-track{display:inline-flex;flex:none}
+.tk-track>span{display:inline-flex;align-items:center;gap:8px;padding:0 22px 0 0}
+.tk-live{color:var(--accent);font-weight:700;letter-spacing:.1em}
+.tk-i b{color:var(--accent);font-weight:700}
+.tk-i::after{content:"/";color:rgba(255,255,255,.25);margin-left:14px}
+@media (prefers-reduced-motion:no-preference){html:not(.still) .tk-track{animation:ticker 38s linear infinite}}
+.ticker:hover .tk-track,.ticker.paused .tk-track{animation-play-state:paused}
+@keyframes ticker{to{translate:-50% 0}}
+body.pc .ticker{flex:none}
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:3px double rgba(255,255,255,.28);border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:6px}
+.mast-brand{font-family:var(--disp);font-weight:700;letter-spacing:.14em;color:var(--accent)}
+.mast-meta{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;color:var(--muted)}
+.cover{position:relative}
+.stamp{position:absolute;right:4px;top:64px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 14px;border:2px solid var(--accent);border-radius:10px;
+ color:var(--accent);font-family:var(--mono);font-size:.625rem;letter-spacing:.08em;rotate:-9deg;opacity:.85;box-shadow:0 0 22px -6px rgba(198,255,61,.6),inset 0 0 12px rgba(198,255,61,.12);pointer-events:none}
+.stamp b{font-family:var(--font);font-size:1.25rem;letter-spacing:.2em;font-weight:800;line-height:1.2}
+body.pc .stamp{right:0;top:22%;scale:1.25}
+@media (prefers-reduced-motion:no-preference){.stamp{animation:stamp-in .5s cubic-bezier(.2,1.6,.4,1) .35s backwards}}
+@keyframes stamp-in{from{scale:2.4;opacity:0;rotate:-24deg}}
+body.pc .cover h1{max-width:15ch}
+body.phone .cover h1{padding-right:84px}
+body.phone .wrap,.smain{overflow-x:clip}
+body.phone .stamp{top:196px;right:0}
+.sec-head .secl,.sec-tab .secl{font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;color:var(--muted)}
+.sec-head .callno,.sec-tab .callno{font-family:var(--mono);font-size:.6875rem;color:var(--muted);margin-left:auto;border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.sec-head .row{flex-wrap:wrap}
+body.phone .sec-head .row{display:none}
+.sec-tab{position:sticky;top:82px;z-index:15;display:flex;align-items:center;gap:8px;margin:0 -16px 18px;padding:8px 16px;
+ background:rgba(9,9,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+.sec-tab b{font-family:var(--disp);color:var(--accent)}
+.sec-tab .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8125rem;font-weight:700;color:#D4D4DE}
+body.phone section.sec{scroll-margin-top:84px;border-top:0;padding-top:24px}
+/* 지난 근황 카드: 도서 목록 카드 */
+.smain .rowx{background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(255,255,255,.04) 27px 28px) 0 46px/100% calc(100% - 46px) no-repeat,
+ linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),var(--surface)}
+.smain .rowx::before{content:"";position:absolute;bottom:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);border:1px solid var(--line);box-shadow:inset 0 1px 3px rgba(0,0,0,.7)}
+.cno{font-family:var(--mono);color:var(--muted);margin-right:8px;font-weight:500}
+/* 기사 속 카드: 서랍에서 꺼내듯 들어오고, 지나가면 살짝 들어감 */
+@media (prefers-reduced-motion:no-preference){
+ @supports ((animation-timeline:view()) and (animation-range:entry)){
+  .blocks .card,.blocks .num,.blocks .flip,.blocks .prompt,.blocks details,.blocks .b-note,.blocks .b-limits,.blocks .cmp .side,.blocks .step-panel{
+   animation:drawer linear both;animation-timeline:view();animation-range:normal}
+  .blocks .b-text,.blocks .b-list,.blocks .b-title,.sec-head p{animation:ink linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+ }
+}
+@keyframes drawer{
+ entry 0%{opacity:0;translate:0 56px;scale:.94;rotate:x 16deg;filter:blur(5px)}
+ entry 100%,exit 0%{opacity:1;translate:0 0;scale:1;rotate:x 0deg;filter:blur(0)}
+ exit 100%{opacity:.2;translate:0 -24px;scale:.95;rotate:x -8deg;filter:blur(2px)}}
+@keyframes ink{from{opacity:0;translate:0 14px;filter:blur(3px)}to{opacity:1;translate:0 0;filter:blur(0)}}
 </style>
 <script>try{if(localStorage.getItem('swai.still')==='1')document.documentElement.classList.add('still');}catch(e){}</script>
 </head>
 <body class="index">
-<section class="zoom" aria-labelledby="zt"><div class="zstage"><div class="zring" aria-hidden="true"></div><div class="zcopy"><div class="logo"><span class="lg-dot" aria-hidden="true"></span>SwAI<b>NEWS</b></div><h1 id="zt">AI판 어제도<br><em class="shine">난리자베스</em>였음</h1><p>밤새 터진 거 대신 다 봐 둠. 아침 7시에 요약.txt로 던져 줌</p><a class="btn primary zgo" href="#today">오늘 근황 바로 보기 ↓</a></div><div class="zhint" aria-hidden="true"><span></span>내리면 시작함</div></div></section><div class="shell" id="main"><nav class="snav" aria-label="바로가기"><a class="snav-logo" href="#today"><span class="lg-dot" aria-hidden="true"></span>SwAI<b>NEWS</b></a><ul><li><a href="#today"><span class="n">01</span><span class="t-long">오늘 뭐 터짐</span><span class="t-short">오늘</span></a></li><li><a href="#daily"><span class="n">02</span><span class="t-long">지난 근황</span><span class="t-short">지난 근황</span><span class="c">2</span></a></li><li><a href="#github"><span class="n">03</span><span class="t-long">깃허브 떡상 AI</span><span class="t-short">깃허브</span></a></li><li><a href="#weekly"><span class="n">04</span><span class="t-long">한 주 결산</span><span class="t-short">주간</span><span class="c">1</span></a></li></ul><div class="snav-set"><button type="button" class="mswitch" role="switch" aria-checked="true"><span class="sw-l">배경 움직임</span><span class="sw-t" aria-hidden="true"><i></i></span></button><p class="snav-upd">매일 아침 7시, 따끈하게 올라옴</p></div></nav><main class="smain"><section class="blk" id="today" aria-labelledby="h-today"><h2 class="sh" id="h-today"><span class="n">01</span>오늘 뭐 터짐</h2><div class="cardx today"><div class="lab">12월 12일 (토) · 12/11 소식</div><a class="stretch" href="days/2026-12-12/index.html">예시: 습관을 바꾸는 작은 요령 (예시 데이터입니다)</a><ul class="mini"><li><i class="tdot" style="--tc:#B98CFF" aria-hidden="true"></i><span>예시: 예전 습관, 이렇게 바꿔요</span></li><li><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i><span>예시: 설치 순위 10개 중 5개</span></li></ul></div></section>
-<section class="blk" id="daily" aria-labelledby="h-daily"><h2 class="sh" id="h-daily"><span class="n">02</span>지난 근황</h2><ul class="rows"><li class="rowx"><a class="stretch" href="days/2026-12-12/index.html"><span class="d">12월 12일 (토)</span><span class="th">예시: 습관을 바꾸는 작은 요령 (예시 데이터입니다)</span><span class="dots"><i class="tdot" style="--tc:#B98CFF" aria-hidden="true"></i><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></span></a></li><li class="rowx"><a class="stretch" href="days/2026-12-11/index.html"><span class="d">12월 11일 (금)</span><span class="th">예시: 일을 먼저 챙겨 주는 AI (예시 데이터입니다)</span><span class="dots"><i class="tdot" style="--tc:#FF8A4C" aria-hidden="true"></i><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></span></a></li></ul></section>
+<section class="zoom" aria-labelledby="zt"><div class="zstage"><div class="zring" aria-hidden="true"></div><div class="zcopy"><div class="logo"><span class="lg-dot" aria-hidden="true"></span>SwAI<b>NEWS</b></div><h1 id="zt">AI판 어제도<br><em class="shine">난리자베스</em>였음</h1><p>밤새 터진 거 대신 다 봐 둠. 아침 7시에 요약.txt로 던져 줌</p><a class="btn primary zgo" href="#today">오늘 근황 레츠고 ↓</a></div><div class="zhint" aria-hidden="true"><span></span>내리면 시작함</div></div></section><div class="shell" id="main"><nav class="snav" aria-label="바로가기"><a class="snav-logo" href="#today"><span class="lg-dot" aria-hidden="true"></span>SwAI<b>NEWS</b></a><ul><li><a href="#today"><span class="n">01</span><span class="t-long">오늘 뭐 터짐</span><span class="t-short">오늘</span></a></li><li><a href="#daily"><span class="n">02</span><span class="t-long">지난 근황</span><span class="t-short">지난 근황</span><span class="c">2</span></a></li><li><a href="#github"><span class="n">03</span><span class="t-long">깃허브 떡상 AI</span><span class="t-short">깃허브</span></a></li><li><a href="#weekly"><span class="n">04</span><span class="t-long">한 주 결산</span><span class="t-short">주간</span><span class="c">1</span></a></li></ul><div class="snav-set"><button type="button" class="mswitch" role="switch" aria-checked="true"><span class="sw-l">배경 움직임</span><span class="sw-t" aria-hidden="true"><i></i></span></button><p class="snav-upd">매일 아침 7시, 따끈하게 올라옴</p></div></nav><main class="smain"><section class="blk" id="today" aria-labelledby="h-today"><h2 class="sh" id="h-today"><span class="n">01</span>오늘 뭐 터짐</h2><div class="cardx today"><div class="lab">12월 12일 (토) · 12/11 소식</div><a class="stretch" href="days/2026-12-12/index.html">예시: 습관을 바꾸는 작은 요령 (예시 데이터입니다)</a><ul class="mini"><li><i class="tdot" style="--tc:#B98CFF" aria-hidden="true"></i><span>예시: 예전 습관, 이렇게 바꿔요</span></li><li><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i><span>예시: 설치 순위 10개 중 5개</span></li></ul></div></section>
+<section class="blk" id="daily" aria-labelledby="h-daily"><h2 class="sh" id="h-daily"><span class="n">02</span>지난 근황</h2><ul class="rows"><li class="rowx"><a class="stretch" href="days/2026-12-12/index.html"><span class="d"><span class="cno">No.02</span>12월 12일 (토)</span><span class="th">예시: 습관을 바꾸는 작은 요령 (예시 데이터입니다)</span><span class="dots"><i class="tdot" style="--tc:#B98CFF" aria-hidden="true"></i><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></span></a></li><li class="rowx"><a class="stretch" href="days/2026-12-11/index.html"><span class="d"><span class="cno">No.01</span>12월 11일 (금)</span><span class="th">예시: 일을 먼저 챙겨 주는 AI (예시 데이터입니다)</span><span class="dots"><i class="tdot" style="--tc:#FF8A4C" aria-hidden="true"></i><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></span></a></li></ul></section>
 <section class="blk" id="github" aria-labelledby="h-github"><h2 class="sh" id="h-github"><span class="n">03</span>깃허브 떡상 AI</h2><div class="cardx gh"><div class="lab">깃허브에서 지금 떡상 중 · 오늘 TOP 3</div><ul class="mini ghmini"><li><b>example/agent-kit</b><span>5,000★</span></li><li><b>example/mcp-hub</b><span>4,650★</span></li><li><b>demo/llm-router</b><span>4,300★</span></li></ul><a class="stretch ghgo" href="github/index.html">순위 전체 구경 ㄱㄱ →</a></div></section>
 <section class="blk" id="weekly" aria-labelledby="h-weekly"><h2 class="sh" id="h-weekly"><span class="n">04</span>한 주 결산</h2><div class="wkgrid"><div class="cardx wk"><div class="top"><span class="tag" style="--tc:#8B7CFF"><i></i>12월 2주</span><span class="badge">NEW</span></div><a class="stretch" href="weeks/2026-12-07/index.html">예시: 한 주를 돌아보며 (예시 데이터입니다)</a><div class="cov">12/7 ~ 12/13</div><ul class="mini"><li><i class="tdot" style="--tc:#FF8A4C" aria-hidden="true"></i><span>예시: 설정을 4단계로 끝내요</span></li><li><i class="tdot" style="--tc:#3DFFB4" aria-hidden="true"></i><span>예시: 카드로 보는 새 기능</span></li><li><i class="tdot" style="--tc:#4CB6FF" aria-hidden="true"></i><span>예시: 뒤집어 보는 습관</span></li><li><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i><span>예시: 설치 순위</span></li><li><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i><span>예시: 이번 주 프롬프트 모음</span></li></ul></div></div></section><div class="fset"><button type="button" class="mswitch" role="switch" aria-checked="true"><span class="sw-l">배경 움직임</span><span class="sw-t" aria-hidden="true"><i></i></span></button></div><p class="foot-note">홈 화면에 박제해 두면 아침마다 알아서 와 있음 ☕</p></main></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -467,6 +521,7 @@ if('IntersectionObserver' in window){
 try{var ph=swaiPhone();Array.prototype.forEach.call(document.querySelectorAll('a[href$="/index.html"]'),function(a){var h=a.getAttribute('href');if(/^(days|weeks|github)\//.test(h))a.setAttribute('href',h.replace(/index\.html$/,ph?'phone.html':'pc.html'));});}catch(e){}
 })();
 
+(function(){var tk=document.querySelector('.ticker');if(tk)tk.addEventListener('click',function(){tk.classList.toggle('paused');});})();
 (function(){try{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;}catch(e){return;}
 var sel='.cardx,.rowx,.toc-card,.card,details.rk,details.dt,.toc a,.prompt,.num';
 document.addEventListener('pointermove',function(e){var t=e.target;if(!t||!t.closest)return;var el=t.closest(sel);if(!el)return;

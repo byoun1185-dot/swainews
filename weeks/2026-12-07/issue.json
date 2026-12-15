@@ -4,17 +4,17 @@
   "covers": "12/7 ~ 12/12",
   "label": "12월 2주",
   "theme": "일을 먼저 시작하는 AI, 그리고 안전 규칙 이야기",
-  "intro": "이번 주는 AI가 시키기 전에 먼저 움직이는 이야기가 많았어요. Claude Duet이 열렸고, Google은 Gemini agent를 전 세계로 넓혔어요. OpenAI는 GPT-6.3 Astra를 냈고, 한쪽에서는 Microsoft와 Anthropic이 안전 규칙을 이야기했어요. 아직 한 주가 끝나지 않아서(12/12까지), 월요일 자동 작성에서 더 채워질 수 있어요.",
+  "intro": "이번 주는 AI가 시키기 전에 먼저 움직이는 이야기가 많았음 ㄷㄷ. Claude Duet이 열렸고, Google은 Gemini agent를 전 세계로 넓혔음. OpenAI는 GPT-6.3 Astra를 냈고, 한쪽에서는 Microsoft와 Anthropic이 안전 규칙을 이야기함. 아직 한 주가 끝나지 않아서(12/12까지), 월요일 자동 작성에서 더 채워질 수 있음.",
   "sections": [
     {
       "id": "t01",
       "tag": "Anthropic",
-      "title": "Claude Duet을 써 볼 차례예요",
-      "subtitle": "12월 10일 연구 미리보기가 끝났어요",
+      "title": "Claude Duet, 이제 써 볼 차례 ㄱㄱ",
+      "subtitle": "12월 10일 연구 미리보기가 끝남",
       "blocks": [
         {
           "type": "text",
-          "text": "Claude Duet은 연결해 둔 메일과 캘린더를 하루 종일 살피고, 시키지 않아도 일을 먼저 시작하는 업무용 에이전트예요. 10월 연구 미리보기로 시작했고, 12월 10일(미국 시간)에 대기 명단 없이 열렸어요. 기본 모델은 Claude Opus 5.5예요."
+          "text": "Claude Duet은 연결해 둔 메일과 캘린더를 하루 종일 살피고, 시키지 않아도 일을 먼저 시작하는 업무용 에이전트임. 10월 연구 미리보기로 시작했고, 12월 10일(미국 시간)에 대기 명단 없이 열림. 기본 모델은 Claude Opus 5.5임."
         },
         {
           "type": "numbers",
@@ -37,7 +37,7 @@
             {
               "value": "12월 17일",
               "label": "Team 요금제에 켜지는 날",
-              "sub": "소유자는 더 일찍 켜거나 끌 수 있어요"
+              "sub": "소유자는 더 일찍 켜거나 끌 수 있음"
             }
           ]
         },
@@ -47,19 +47,19 @@
           "items": [
             {
               "title": "아침 브리프",
-              "body": "우선순위, 밤사이 변화, 회의 준비를 매일 요약해 줘요. 급한 것과 미뤄도 되는 것을 나눠 알려 줘요."
+              "body": "우선순위, 밤사이 변화, 회의 준비를 매일 요약해 줌. 급한 것과 미뤄도 되는 것을 나눠 알려 줌."
             },
             {
               "title": "Tasks 탭",
-              "body": "진행 중, 저장한 일, 지난 일을 한곳에서 봐요. 대화는 Channels, 할 일 관리는 Tasks예요."
+              "body": "진행 중, 저장한 일, 지난 일을 한곳에서 체크함. 대화는 Channels, 할 일 관리는 Tasks임."
             },
             {
               "title": "브라우저 직접 보기",
-              "body": "Duet이 쓰는 원격 브라우저를 지켜보다가 언제든 넘겨받고, 로그인이나 결제 뒤에 다시 넘길 수 있어요."
+              "body": "Duet이 쓰는 원격 브라우저를 지켜보다가 언제든 넘겨받고, 로그인이나 결제 뒤에 다시 넘길 수 있음."
             },
             {
               "title": "Claude와 연결",
-              "body": "Duet 앱에서 Claude 프로젝트나 Claude Code 세션을 시작할 수 있어요. Auto mode가 각 동작을 점검해요."
+              "body": "Duet 앱에서 Claude 프로젝트나 Claude Code 세션을 시작할 수 있음. Auto mode가 각 동작을 점검함."
             }
           ]
         },
@@ -67,15 +67,15 @@
           "type": "limits",
           "title": "아직 못 하는 것",
           "items": [
-            "결제나 삭제 같은 위험한 일은 계속 승인을 받아요.",
-            "Enterprise는 비공개 베타예요.",
-            "사용량은 Claude, Claude Code와 같은 한도예요.",
-            "컴퓨터 사용(computer use)은 Mac에서 직접 켠 사람만 써요."
+            "결제나 삭제 같은 위험한 일은 계속 승인을 받음.",
+            "Enterprise는 비공개 베타임.",
+            "사용량은 Claude, Claude Code와 같은 한도임.",
+            "컴퓨터 사용(computer use)은 Mac에서 직접 켠 사람만 씀."
           ]
         },
         {
           "type": "note",
-          "text": "한국이 지원 국가에 들어가는지, 요금제별 크레딧 같은 혜택이 있는지는 공식 글에는 나오지 않아요. 확인 안 됨."
+          "text": "한국이 지원 국가에 들어가는지, 요금제별 크레딧 같은 혜택이 있는지는 공식 글에는 나오지 않음. 확인 안 됨."
         },
         {
           "type": "sources",
@@ -99,12 +99,12 @@
     {
       "id": "t02",
       "tag": "OpenAI",
-      "title": "GPT-6.3 Astra, 쓸 수 있는 양이 늘었어요",
-      "subtitle": "12월 11일 새 주력 모델이 나왔어요",
+      "title": "GPT-6.3 Astra, 쓸 수 있는 양이 늘었음",
+      "subtitle": "12월 11일 새 주력 모델이 나옴",
       "blocks": [
         {
           "type": "text",
-          "text": "OpenAI가 12월 11일(미국 시간) GPT-6.3 Astra를 냈어요. ChatGPT와 Codex에서 Plus, Pro, Business, Edu, Enterprise 사용자에게 차례로 열리고 API에서는 `gpt-6.3-astra`예요. 직전 GPT-6.2 Astra는 평이 좋지 않았고, 올트먼 CEO도 이를 인정했어요."
+          "text": "OpenAI가 12월 11일(미국 시간) GPT-6.3 Astra를 냈음. ChatGPT와 Codex에서 Plus, Pro, Business, Edu, Enterprise 사용자에게 차례로 열리고 API에서는 `gpt-6.3-astra`임. 직전 GPT-6.2 Astra는 평이 좋지 않았고, 올트먼 CEO도 이를 인정함."
         },
         {
           "type": "compare",
@@ -116,36 +116,36 @@
             "label": "GPT-6.3 Astra 사용량",
             "value": "3배"
           },
-          "note": "Plus, Pro, Business 구독자는 추가 비용 없이 3배를 받아요. API 가격은 6.2와 같아요(입력 $8, 캐시 입력 $0.40, 출력 $40 / 100만 토큰)."
+          "note": "Plus, Pro, Business 구독자는 추가 비용 없이 3배를 받음. API 가격은 6.2와 같음(입력 $8, 캐시 입력 $0.40, 출력 $40 / 100만 토큰)."
         },
         {
           "type": "cards",
           "items": [
             {
               "title": "소리·영상 이해",
-              "body": "OpenAI 모델 중 처음으로 오디오와 화면 속 사용자 동작을 맥락으로 써요.",
+              "body": "OpenAI 모델 중 처음으로 오디오와 화면 속 사용자 동작을 맥락으로 씀.",
               "tag": "새 기능"
             },
             {
               "title": "Persistent mode",
-              "body": "Codex 설정과 Responses API에서 한 문제를 최대 24시간 붙들고 풀어요.",
+              "body": "Codex 설정과 Responses API에서 한 문제를 최대 24시간 붙들고 풂.",
               "tag": "새 기능"
             },
             {
               "title": "속도",
-              "body": "API 표준·빠른 모드가 모두 25% 빨라졌어요.",
+              "body": "API 표준·빠른 모드가 모두 25% 빨라짐.",
               "tag": "API"
             },
             {
               "title": "웹사이트 만들기",
-              "body": "웹사이트 프롬프트 855개에서 평가자가 6.2보다 Astra 결과를 거의 5번 중 4번 골랐다고 해요.",
+              "body": "웹사이트 프롬프트 855개에서 평가자가 6.2보다 Astra 결과를 거의 5번 중 4번 골랐다고 함.",
               "tag": "OpenAI 자료"
             }
           ]
         },
         {
           "type": "note",
-          "text": "비교표와 선호도 수치는 모두 OpenAI가 직접 낸 자료예요. Vals Index v2.3에서는 Astra가 앞서지만 AA Intelligence Index(Fable 5.2 64.8 대 Astra 64.0)와 FrontierCode-AA 2.0에서는 Fable 5.2가 조금 앞서요. 독립 검증 결과는 아직 없어요."
+          "text": "비교표와 선호도 수치는 모두 OpenAI가 직접 낸 자료임. Vals Index v2.3에서는 Astra가 앞서지만 AA Intelligence Index(Fable 5.2 64.8 대 Astra 64.0)와 FrontierCode-AA 2.0에서는 Fable 5.2가 조금 앞섬. 독립 검증 결과는 아직 없음."
         },
         {
           "type": "sources",
@@ -165,12 +165,12 @@
     {
       "id": "t03",
       "tag": "Google",
-      "title": "Gemini agent가 전 세계로 나가요",
-      "subtitle": "12월 9일 Google Cloud가 단계적 출시를 알렸어요",
+      "title": "Gemini agent가 전 세계로 나감",
+      "subtitle": "12월 9일 Google Cloud가 단계적 출시를 알림",
       "blocks": [
         {
           "type": "text",
-          "text": "Google Cloud의 토머스 쿠리안 CEO가 12월 9일 Gemini agent를 전 세계에 단계적으로 내놓는다고 밝혔어요. 10월 Gemini at Work 2026에서 소개한 업무용 에이전트예요. 웹과 모바일부터 열고 데스크톱 앱은 '곧' 나와요."
+          "text": "Google Cloud의 토머스 쿠리안 CEO가 12월 9일 Gemini agent를 전 세계에 단계적으로 내놓는다고 밝힘. 10월 Gemini at Work 2026에서 소개한 업무용 에이전트임. 웹과 모바일부터 열고 데스크톱 앱은 '곧' 나옴."
         },
         {
           "type": "steps",
@@ -178,19 +178,19 @@
           "items": [
             {
               "title": "1. 새 셀프서비스 Workspace 고객",
-              "body": "가장 먼저 쓸 수 있어요."
+              "body": "가장 먼저 쓸 수 있음."
             },
             {
               "title": "2. 기존 Workspace 고객",
-              "body": "이후 몇 주에 걸쳐 열려요. Gemini Beta 프로그램은 더 빨라요."
+              "body": "이후 몇 주에 걸쳐 열림. Gemini Beta 프로그램은 더 빠름."
             },
             {
               "title": "3. minis",
-              "body": "개인용·팀용 mini(특정 일을 맡는 작은 에이전트)는 미리보기이고 앞으로 10일 안에 나가요."
+              "body": "개인용·팀용 mini(특정 일을 맡는 작은 에이전트)는 미리보기이고 앞으로 10일 안에 나감."
             },
             {
               "title": "4. 규제 업종 기능",
-              "body": "데이터 거주지와 규정 준수 관리는 2027년 초에 넓어져요."
+              "body": "데이터 거주지와 규정 준수 관리는 2027년 초에 넓어짐."
             }
           ]
         },
@@ -199,26 +199,26 @@
           "title": "눈여겨볼 점",
           "items": [
             {
-              "title": "다른 회사 모델도 고를 수 있어요",
-              "body": "관리자가 Claude Opus 5.5와 Sonnet 5.5를 지금 켤 수 있고, OpenAI 모델은 다음 주 미리보기로 들어와요."
+              "title": "다른 회사 모델도 고를 수 있음",
+              "body": "관리자가 Claude Opus 5.5와 Sonnet 5.5를 지금 켤 수 있고, OpenAI 모델은 다음 주 미리보기로 들어옴."
             },
             {
               "title": "Google 자체 모델 역할",
-              "body": "어려운 추론은 Gemini 4 Neon, 반복적인 많은 단계는 Gemini 4 Argon과 Hydrogen이 맡아요."
+              "body": "어려운 추론은 Gemini 4 Neon, 반복적인 많은 단계는 Gemini 4 Argon과 Hydrogen이 맡음."
             },
             {
               "title": "요금제",
-              "body": "Team Standard(최대 5석 30일 무료 체험), Team Premium(사용량 5배), Enterprise, 종량제예요. 가격과 한도는 공개되지 않았어요."
+              "body": "Team Standard(최대 5석 30일 무료 체험), Team Premium(사용량 5배), Enterprise, 종량제임. 가격과 한도는 공개되지 않음."
             },
             {
               "title": "team minis",
-              "body": "회사 신원, @agents 이메일, Workspace 계정을 받고 자기에게 공유된 폴더·스레드·Chat 공간만 봐요. Microsoft Entra ID 지원은 '곧'이에요."
+              "body": "회사 신원, @agents 이메일, Workspace 계정을 받고 자기에게 공유된 폴더·스레드·Chat 공간만 봄. Microsoft Entra ID 지원은 '곧'임."
             }
           ]
         },
         {
           "type": "note",
-          "text": "정확도 4배, 지연 최대 33% 감소, 토큰 최대 75% 감소는 Google 자체 벤치마크 수치예요. 이 섹션은 Futurum 분석 기사를 기준으로 정리했어요."
+          "text": "정확도 4배, 지연 최대 33% 감소, 토큰 최대 75% 감소는 Google 자체 벤치마크 수치임. 이 섹션은 Futurum 분석 기사를 기준으로 정리함."
         },
         {
           "type": "sources",
@@ -235,11 +235,11 @@
       "id": "t04",
       "tag": "정책",
       "title": "AI 안전법 요청과 암호 해독 제한",
-      "subtitle": "Microsoft는 법을, Anthropic은 사용 정책을 내놓았어요",
+      "subtitle": "Microsoft는 법을, Anthropic은 사용 정책을 내놓음",
       "blocks": [
         {
           "type": "text",
-          "text": "12월 8일 Microsoft의 브래드 스미스 부회장이 백서 'AI Safety Can't Wait'를 내고, 의회가 2027년 상반기까지 AI 안전법을 통과시켜 달라고 했어요. 같은 날 Anthropic은 Claude로 널리 쓰이는 암호를 깨는 방법을 연구하는 것을 사용 정책으로 막았어요."
+          "text": "12월 8일 Microsoft의 브래드 스미스 부회장이 백서 'AI Safety Can't Wait'를 내고, 의회가 2027년 상반기까지 AI 안전법을 통과시켜 달라고 함. 같은 날 Anthropic은 Claude로 널리 쓰이는 암호를 깨는 방법을 연구하는 것을 사용 정책으로 막음."
         },
         {
           "type": "steps",
@@ -247,23 +247,23 @@
           "items": [
             {
               "title": "1. 위험한 능력에 법적 한계",
-              "body": "암호를 깨려고 만든 AI, 한계 없는 자율 재귀 자기개선 같은 것은 민간에 금지하자는 제안이에요."
+              "body": "암호를 깨려고 만든 AI, 한계 없는 자율 재귀 자기개선 같은 것은 민간에 금지하자는 제안임."
             },
             {
               "title": "2. 출시 전 정부 시험",
-              "body": "최첨단 모델은 출시 전에 시험하고, 너무 위험하면 출시를 멈추거나 미룰 권한을 정부에 주자는 거예요. 오픈 웨이트 모델은 제외예요."
+              "body": "최첨단 모델은 출시 전에 시험하고, 너무 위험하면 출시를 멈추거나 미룰 권한을 정부에 주자는 거임. 오픈 웨이트 모델은 제외임."
             },
             {
               "title": "3. 오용 막기",
-              "body": "클라우드 업체가 은행의 자금세탁 방지처럼 고객 확인(KYC)을 하고, AI 에이전트에는 각자의 신원과 제한된 권한을 주자는 거예요."
+              "body": "클라우드 업체가 은행의 자금세탁 방지처럼 고객 확인(KYC)을 하고, AI 에이전트에는 각자의 신원과 제한된 권한을 주자는 거임."
             },
             {
               "title": "4. 사고 대응",
-              "body": "취약점을 빨리 고치고, 심각한 AI 사고는 정부 기관에 보고해요. 보고 기한은 72시간으로 소개됐어요."
+              "body": "취약점을 빨리 고치고, 심각한 AI 사고는 정부 기관에 보고함. 보고 기한은 72시간으로 소개됨."
             },
             {
               "title": "5. 국제 협력",
-              "body": "공통 안전 기준과 공통 KYC 기준을 만들자는 제안이에요."
+              "body": "공통 안전 기준과 공통 KYC 기준을 만들자는 제안임."
             }
           ]
         },
@@ -273,25 +273,25 @@
           "items": [
             {
               "title": "사용 정책 변경 (12/8)",
-              "body": "'널리 쓰이는 암호를 깨는 새롭거나 개선된 방법'을 개발하는 데 Claude를 쓰는 것을 금지해요. Claude Opus 5.5, Fable 5.2, Mythos 5.2에 안전장치가 켜졌고, Opus 세션의 0.006% 미만에 영향을 줄 것으로 봐요."
+              "body": "'널리 쓰이는 암호를 깨는 새롭거나 개선된 방법'을 개발하는 데 Claude를 쓰는 것을 금지함. Claude Opus 5.5, Fable 5.2, Mythos 5.2에 안전장치가 켜졌고, Opus 세션의 0.006% 미만에 영향을 줄 것으로 봄."
             },
             {
               "title": "막지 않는 것",
-              "body": "앱에 암호화를 넣기, 암호 코드의 버그 찾기, 오래된 암호 설정이나 약한 난수 시드 고치기는 대상이 아니에요. 정상 작업이 잘못 걸리면 Claude Code에서 /feedback으로 알려요."
+              "body": "앱에 암호화를 넣기, 암호 코드의 버그 찾기, 오래된 암호 설정이나 약한 난수 시드 고치기는 대상이 아님. 정상 작업이 잘못 걸리면 Claude Code에서 /feedback으로 알림."
             },
             {
               "title": "Anthropic·OpenAI 공동 성명 (12/5)",
-              "body": "두 회사가 따로 일부 암호의 수학적 약점을 찾았다고 밝혔어요. 즉각 위협은 아니고 NIST 양자 내성 표준에는 영향이 없대요. 두 회사는 2027년 상반기에 자기 시스템을 양자 내성 암호로 옮겨요. 이 성명은 이번 주(12/7) 이전이라 배경으로만 적었어요."
+              "body": "두 회사가 따로 일부 암호의 수학적 약점을 찾았다고 밝힘. 즉각 위협은 아니고 NIST 양자 내성 표준에는 영향이 없다고 함. 두 회사는 2027년 상반기에 자기 시스템을 양자 내성 암호로 옮김. 이 성명은 이번 주(12/7) 이전이라 배경으로만 적음."
             },
             {
               "title": "위험 평가 갱신 (12/10)",
-              "body": "Anthropic이 8월 위험 보고서를 고쳤어요. 정렬 위험은 8월에도 예방 차원에서 '낮음'으로 매겼지만 증거로는 '매우 낮음'이었는데, 이번엔 증거로도 '낮음'이고 8월보다 높아졌다고 했어요. 자동화된 AI 연구개발 위험은 '낮음'에서 '불확실'로 바뀌었어요. 보안을 강화하는 동안 다음 최첨단 모델 사전학습을 1월까지 미루고, 진척이 부족하면 더 미룬다고 했어요."
+              "body": "Anthropic이 8월 위험 보고서를 고침. 정렬 위험은 8월에도 예방 차원에서 '낮음'으로 매겼지만 증거로는 '매우 낮음'이었는데, 이번엔 증거로도 '낮음'이고 8월보다 높아졌다고 함. 자동화된 AI 연구개발 위험은 '낮음'에서 '불확실'로 바뀜. 보안을 강화하는 동안 다음 최첨단 모델 사전학습을 1월까지 미루고, 진척이 부족하면 더 미룬다고 함."
             }
           ]
         },
         {
           "type": "note",
-          "text": "Microsoft 제안은 백서이고 법안이 아니에요. 기사에 따르면 현 미국 행정부는 AI 규제에 반대해서 통과 가능성은 불확실해요."
+          "text": "Microsoft 제안은 백서이고 법안이 아님. 기사에 따르면 현 미국 행정부는 AI 규제에 반대해서 통과 가능성은 불확실함."
         },
         {
           "type": "sources",
@@ -323,12 +323,12 @@
     {
       "id": "t05",
       "tag": "활용",
-      "title": "Slack에서 @Claude를 불러 일을 알잘딱 맡겨 보세요",
-      "subtitle": "Claude Tag in Slack이 12월 8일 정식으로 열렸어요",
+      "title": "Slack에서 @Claude 불러서 일 알잘딱 맡겨 보기",
+      "subtitle": "Claude Tag in Slack이 12월 8일 정식으로 열림",
       "blocks": [
         {
           "type": "text",
-          "text": "Claude Tag in Slack이 공개 베타를 끝내고 Team과 Enterprise 요금제에서 정식으로 열렸어요. Claude가 추가된 채널의 스레드에 @Claude로 요청을 남기면, Claude가 그 스레드에 체크리스트를 올리고 진행에 맞춰 고치면서 결과를 같은 곳에 공유해요."
+          "text": "Claude Tag in Slack이 공개 베타를 끝내고 Team과 Enterprise 요금제에서 정식으로 열림. Claude가 추가된 채널의 스레드에 @Claude로 요청을 남기면, Claude가 그 스레드에 체크리스트를 올리고 진행에 맞춰 고치면서 결과를 같은 곳에 공유함."
         },
         {
           "type": "steps",
@@ -336,19 +336,19 @@
           "items": [
             {
               "title": "1. 소유자가 설정",
-              "body": "Claude 조직의 Owner가 Claude Tag를 설정해요. 일반 사용자는 못 해요."
+              "body": "Claude 조직의 Owner가 Claude Tag를 설정함. 일반 사용자는 못 함."
             },
             {
               "title": "2. 채널에 Claude 추가",
-              "body": "Claude가 추가된 채널에서만 불러낼 수 있어요."
+              "body": "Claude가 추가된 채널에서만 불러낼 수 있음."
             },
             {
               "title": "3. 스레드에서 @Claude",
-              "body": "일이 오가는 스레드에 요청을 남겨요. 대화 맥락이 그 스레드에 이미 있어서 설명이 짧아도 돼요."
+              "body": "일이 오가는 스레드에 요청을 남기면 오케이임. 대화 맥락이 그 스레드에 이미 있어서 설명이 짧아도 됨."
             },
             {
               "title": "4. 체크리스트 확인",
-              "body": "Claude가 올린 체크리스트를 보면서 빠진 것을 같은 스레드에서 바로잡아요."
+              "body": "Claude가 올린 체크리스트를 보면서 빠진 것을 같은 스레드에서 바로잡음."
             }
           ]
         },
@@ -387,14 +387,14 @@
           "type": "limits",
           "title": "알아 둘 점",
           "items": [
-            "Team과 Enterprise 요금제에서만 쓸 수 있어요.",
-            "요금, 사용량 한도, 데이터 처리 조건은 changelog에 없어요. 연결된 관리자 문서를 확인하세요.",
-            "Claude는 추가된 채널에서만 일해요. 비공개 채널에 넣을 때는 공개 범위를 한번 생각해 보세요."
+            "Team과 Enterprise 요금제에서만 쓸 수 있음.",
+            "요금, 사용량 한도, 데이터 처리 조건은 changelog에 없음. 연결된 관리자 문서를 확인할 것.",
+            "Claude는 추가된 채널에서만 일함. 비공개 채널에 넣을 때는 공개 범위를 한번 생각해 볼 것."
           ]
         },
         {
           "type": "note",
-          "text": "프롬프트는 공식 설명(스레드에서 @Claude로 부르면 체크리스트를 올린다)을 바탕으로 만든 예시예요. 실제 응답 형태는 조직 설정에 따라 다를 수 있어요."
+          "text": "프롬프트는 공식 설명(스레드에서 @Claude로 부르면 체크리스트를 올린다)을 바탕으로 만든 예시임. 실제 응답 형태는 조직 설정에 따라 다를 수 있음."
         },
         {
           "type": "sources",
@@ -415,11 +415,11 @@
       "id": "t06",
       "tag": "GitHub",
       "title": "이번 주 GitHub 인기 AI 저장소",
-      "subtitle": "Trending 주간 순위에서 AI 저장소 10개를 골랐어요",
+      "subtitle": "Trending 주간 순위에서 AI 저장소 10개를 골랐음",
       "blocks": [
         {
           "type": "text",
-          "text": "GitHub Trending 주간판에서 AI 관련 저장소만 골라, 이번 주 받은 별이 많은 순서로 놓았어요. 눌러서 무엇을 하는지와 복사용 설치 프롬프트를 보세요."
+          "text": "GitHub Trending 주간판에서 AI 관련 저장소만 골라, 이번 주 받은 별이 많은 순서로 픽해 놓았음. 눌러서 무엇을 하는지와 복사용 설치 프롬프트를 볼 수 있음."
         },
         {
           "type": "rank",
@@ -428,70 +428,70 @@
             {
               "name": "stablyai/orca",
               "value": "19,578★",
-              "body": "Claude Code, Codex, Grok 같은 CLI 코딩 에이전트 여러 개를 동시에 돌리는 앱이에요. 에이전트마다 따로 작업 공간을 주고, 변경 내용을 검토해서 피드백을 보낼 수 있어요. 모바일 앱으로 확인도 해요. 코딩 에이전트를 여러 개 병렬로 쓰는 개발자에게 맞아요. TypeScript, MIT.",
+              "body": "Claude Code, Codex, Grok 같은 CLI 코딩 에이전트 여러 개를 동시에 돌리는 앱임. 에이전트마다 따로 작업 공간을 주고, 변경 내용을 검토해서 피드백을 보낼 수 있음. 모바일 앱으로 확인도 함. 코딩 에이전트를 여러 개 병렬로 쓰는 개발자에게 맞음. TypeScript, MIT.",
               "url": "https://github.com/stablyai/orca",
               "prompt": "GitHub 저장소 stablyai/orca 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘."
             },
             {
               "name": "Niko1221/Strata",
               "value": "9,831★",
-              "body": "큰 AI 모델을 내 컴퓨터에서 돌리는 무료 오픈소스 앱이에요. NVIDIA, AMD, Intel, Apple 하드웨어를 지원하고, 계정 없이 채팅·코딩·이미지 작업을 할 수 있어요. OpenAI·Anthropic 호환 API로 Claude Code, Codex CLI, OpenCode의 로컬 백엔드로도 써요. 로컬 모델을 쉽게 써 보고 싶은 사람에게 맞아요. C++, MIT.",
+              "body": "큰 AI 모델을 내 컴퓨터에서 돌리는 무료 오픈소스 앱임. NVIDIA, AMD, Intel, Apple 하드웨어를 지원하고, 계정 없이 채팅·코딩·이미지 작업을 할 수 있음. OpenAI·Anthropic 호환 API로 Claude Code, Codex CLI, OpenCode의 로컬 백엔드로도 씀. 로컬 모델을 쉽게 써 보고 싶은 사람에게 맞음. C++, MIT.",
               "url": "https://github.com/Niko1221/Strata",
               "prompt": "GitHub 저장소 Niko1221/Strata 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. 설치 후 strata connect 로 Claude Code 연결 안내를 받을 수 있다고 README에 나와 있어요. 그 단계도 알려 줘."
             },
             {
               "name": "magnitudedev/magnitude",
               "value": "7,587★",
-              "body": "모델을 GPU, RAM, SSD에 나눠 올려서 일반 Mac과 PC에서도 돌리게 해 주는 오픈소스 추론 엔진이에요. Apple Silicon, NVIDIA, AMD, Intel, CPU만 있는 PC에서 쓸 수 있고, 한 번의 클릭으로 Pi, OpenCode, Codex 같은 에이전트에 연결해요. 가진 컴퓨터에서 오픈 모델을 직접 돌려 보고 싶은 사람에게 맞아요. Rust, Apache-2.0.",
+              "body": "모델을 GPU, RAM, SSD에 나눠 올려서 일반 Mac과 PC에서도 돌리게 해 주는 오픈소스 추론 엔진임. Apple Silicon, NVIDIA, AMD, Intel, CPU만 있는 PC에서 쓸 수 있고, 한 번의 클릭으로 Pi, OpenCode, Codex 같은 에이전트에 연결함. 가진 컴퓨터에서 오픈 모델을 직접 돌려 보고 싶은 사람에게 맞음. Rust, Apache-2.0.",
               "url": "https://github.com/magnitudedev/magnitude",
               "prompt": "GitHub 저장소 magnitudedev/magnitude 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘."
             },
             {
               "name": "thesysdev/openui",
               "value": "5,928★",
-              "body": "AI 모델이 만든 화면(UI)을 토큰이 들어오는 대로 실시간으로 그려 주는 Generative UI 프레임워크예요. 컴포넌트를 정의하면 시스템 프롬프트를 만들어 주고, React, Vue, Svelte, Angular 등에서 쓸 수 있어요. AI 어시스턴트나 챗 앱을 만드는 개발자에게 맞아요. TypeScript, MIT.",
+              "body": "AI 모델이 만든 화면(UI)을 토큰이 들어오는 대로 실시간으로 그려 주는 Generative UI 프레임워크임. 컴포넌트를 정의하면 시스템 프롬프트를 만들어 주고, React, Vue, Svelte, Angular 등에서 쓸 수 있음. AI 어시스턴트나 챗 앱을 만드는 개발자에게 맞음. TypeScript, MIT.",
               "url": "https://github.com/thesysdev/openui",
               "prompt": "GitHub 저장소 thesysdev/openui 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에 나온 공식 Agent Skill 설치 명령(npx skills add thesysdev/skills --skill openui)도 함께 안내해 줘."
             },
             {
               "name": "langbot-app/LangBot",
               "value": "3,346★",
-              "body": "Discord, Telegram, Slack, 위챗 같은 채팅 앱에서 AI 에이전트를 돌리는 오픈소스 플랫폼이에요. OpenAI, Claude, Gemini, Ollama, Dify, n8n 등과 연결하고 지식 베이스와 플러그인도 있어요. 커뮤니티 질문 응대나 사내 문서 안내 봇을 만들려는 팀에게 맞아요. Python, Apache-2.0.",
+              "body": "Discord, Telegram, Slack, 위챗 같은 채팅 앱에서 AI 에이전트를 돌리는 오픈소스 플랫폼임. OpenAI, Claude, Gemini, Ollama, Dify, n8n 등과 연결하고 지식 베이스와 플러그인도 있음. 커뮤니티 질문 응대나 사내 문서 안내 봇을 만들려는 팀에게 맞음. Python, Apache-2.0.",
               "url": "https://github.com/langbot-app/LangBot",
               "prompt": "GitHub 저장소 langbot-app/LangBot 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에 따르면 LangBot에는 /mcp 주소의 내장 MCP 서버가 있고, 대시보드에서 받은 API 키로 인증해요. 이 부분도 설명해 줘."
             },
             {
               "name": "jesdga95/basalt",
               "value": "3,232★",
-              "body": "NVIDIA Blackwell GPU에서 큰 언어 모델을 로컬로 돌리는 추론 엔진이에요. VRAM에 다 안 들어가는 부분은 시스템 RAM에 두고, OpenAI·Anthropic 호환 API를 열어 줘요. Blackwell 그래픽카드(DGX Spark, RTX Spark 포함)를 가진 사람에게 맞아요. C++, MIT.",
+              "body": "NVIDIA Blackwell GPU에서 큰 언어 모델을 로컬로 돌리는 추론 엔진임. VRAM에 다 안 들어가는 부분은 시스템 RAM에 두고, OpenAI·Anthropic 호환 API를 열어 줌. Blackwell 그래픽카드(DGX Spark, RTX Spark 포함)를 가진 사람에게 맞음. C++, MIT.",
               "url": "https://github.com/jesdga95/basalt",
               "prompt": "GitHub 저장소 jesdga95/basalt 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘."
             },
             {
               "name": "andrewyng/openworker",
               "value": "2,919★",
-              "body": "파일 정리, 조사, 코드 작업을 맡기는 로컬 데스크톱 AI 에이전트예요. 내 모델 키나 Ollama의 로컬 모델을 쓰고, 앱을 만들고 싶은 개발자용 SDK도 있어요. 보고서 초안이나 폴더 정리를 맡기고 싶은 일반 업무 사용자와 개발자에게 맞아요. Python, MIT.",
+              "body": "파일 정리, 조사, 코드 작업을 맡기는 로컬 데스크톱 AI 에이전트임. 내 모델 키나 Ollama의 로컬 모델을 쓰고, 앱을 만들고 싶은 개발자용 SDK도 있음. 보고서 초안이나 폴더 정리를 맡기고 싶은 일반 업무 사용자와 개발자에게 맞음. Python, MIT.",
               "url": "https://github.com/andrewyng/openworker",
               "prompt": "GitHub 저장소 andrewyng/openworker 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘."
             },
             {
               "name": "unslothai/unsloth",
               "value": "2,539★",
-              "body": "LLM과 이미지 생성 모델을 내 컴퓨터에서 실행하고 학습(미세조정)까지 하는 데스크톱 앱이자 라이브러리예요. README에 따르면 미세조정을 VRAM 70% 적게, 2배 빠르게 하고 정확도 손실은 없다고 해요. Windows, Mac, Linux를 지원하고, 내 데이터로 모델을 길들여 보고 싶은 사람에게 맞아요. 라이선스는 Apache-2.0과 AGPL-3.0(Studio 화면 등 일부) 이중이에요.",
+              "body": "LLM과 이미지 생성 모델을 내 컴퓨터에서 실행하고 학습(미세조정)까지 하는 데스크톱 앱이자 라이브러리임. README에 따르면 미세조정을 VRAM 70% 적게, 2배 빠르게 하고 정확도 손실은 없다고 함. Windows, Mac, Linux를 지원하고, 내 데이터로 모델을 길들여 보고 싶은 사람에게 맞음. 라이선스는 Apache-2.0과 AGPL-3.0(Studio 화면 등 일부) 이중임.",
               "url": "https://github.com/unslothai/unsloth",
               "prompt": "GitHub 저장소 unslothai/unsloth 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에 따르면 Windows는 데스크톱 앱(winget install --id UnslothAI.Unsloth -e) 또는 Studio(irm https://unsloth.ai/install.ps1 | iex)로, Mac·Linux는 curl -fsSL https://unsloth.ai/install.sh | sh 로 설치해요. 어느 쪽이 나에게 맞는지 먼저 물어봐 줘."
             },
             {
               "name": "jackwener/OpenCLI",
               "value": "1,558★",
-              "body": "웹사이트를 명령줄 도구처럼 쓰게 하고, AI 에이전트가 로그인된 내 Chrome을 다루게 해 주는 도구예요. 170개 이상의 사이트용 어댑터와 클릭·입력·추출 같은 기본 브라우저 명령이 있어요. Claude Code, Cursor, MCP 도구를 쓰는 개발자에게 맞아요. JavaScript, Apache-2.0. Node.js 20.18.1 이상이 필요해요.",
+              "body": "웹사이트를 명령줄 도구처럼 쓰게 하고, AI 에이전트가 로그인된 내 Chrome을 다루게 해 주는 도구임. 170개 이상의 사이트용 어댑터와 클릭·입력·추출 같은 기본 브라우저 명령이 있음. Claude Code, Cursor, MCP 도구를 쓰는 개발자에게 맞음. JavaScript, Apache-2.0. Node.js 20.18.1 이상이 필요함.",
               "url": "https://github.com/jackwener/OpenCLI",
               "prompt": "GitHub 저장소 jackwener/OpenCLI 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에 나온 에이전트 스킬 설치 명령도 같이 안내해 줘: npx skills add jackwener/opencli"
             },
             {
               "name": "jundot/omlx",
               "value": "1,236★",
-              "body": "Apple Silicon Mac용 LLM 추론 서버예요. 연속 배치와 RAM+SSD 캐시를 쓰고, macOS 메뉴 막대에서 관리해요. OpenAI·Anthropic 호환 API로 Claude Code 같은 코딩 도구와 쓰는 걸 내세워요. 로컬 모델을 Mac에서 돌리려는 사람에게 맞아요. macOS 15 이상, Python, Apache-2.0.",
+              "body": "Apple Silicon Mac용 LLM 추론 서버임. 연속 배치와 RAM+SSD 캐시를 쓰고, macOS 메뉴 막대에서 관리함. OpenAI·Anthropic 호환 API로 Claude Code 같은 코딩 도구와 쓰는 걸 내세움. 로컬 모델을 Mac에서 돌리려는 사람에게 맞음. macOS 15 이상, Python, Apache-2.0.",
               "url": "https://github.com/jundot/omlx",
               "prompt": "GitHub 저장소 jundot/omlx 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘."
             }
@@ -503,21 +503,21 @@
           "items": [
             {
               "title": "Niko1221/Strata",
-              "body": "로컬 모델 앱이에요. 한 번에 설치되고 계정이 없어도 채팅을 해 볼 수 있어서, 내 컴퓨터에서 AI를 돌려 보는 첫 걸음으로 좋아요."
+              "body": "로컬 모델 앱임. 한 번에 설치되고 계정이 없어도 채팅을 해 볼 수 있어서, 내 컴퓨터에서 AI를 돌려 보는 첫 걸음으로 굿굿."
             },
             {
               "title": "andrewyng/openworker",
-              "body": "파일 정리나 조사 같은 일상 업무를 맡기는 데스크톱 앱이에요. 설치 파일을 내려받아 바로 써 볼 수 있어요."
+              "body": "파일 정리나 조사 같은 일상 업무를 맡기는 데스크톱 앱임. 설치 파일을 내려받아 바로 써 볼 수 있음."
             },
             {
               "title": "stablyai/orca",
-              "body": "Claude Code를 이미 쓰고 있다면, 여러 작업을 나눠 맡기고 결과를 한곳에서 검토할 수 있어요."
+              "body": "Claude Code를 이미 쓰고 있다면, 여러 작업을 나눠 맡기고 결과를 한곳에서 검토할 수 있음."
             }
           ]
         },
         {
           "type": "note",
-          "text": "별 수는 12/12 GitHub Trending 주간 기준이에요. 설치 전에 저장소의 라이선스와 보안 안내를 확인하세요."
+          "text": "별 수는 12/12 GitHub Trending 주간 기준임. 설치 전에 저장소의 라이선스와 보안 안내를 확인할 것."
         },
         {
           "type": "sources",

@@ -4,30 +4,30 @@
   "covers": "12/14",
   "label": "12월 15일 (화)",
   "theme": "Gemini agent 등장, Claude는 대화 안에서 디자인·위젯까지",
-  "intro": "어제는 Google이 스스로 움직이는 Gemini agent를 내놓았고, Claude에는 대화 안 디자인 기능과 홈 화면 위젯 베타가 들어왔어요. VS Code에서 터미널 오류를 바로 물어보는 기능도 쓸 수 있어요.",
+  "intro": "어제 Google이 스스로 움직이는 Gemini agent를 내놨고, Claude에는 대화 안 디자인 기능과 홈 화면 위젯 베타가 들어옴. VS Code에서 터미널 오류를 바로 물어보는 기능도 쓸 수 있음.",
   "sections": [
     {
       "id": "t01",
       "tag": "Google",
-      "title": "Gemini agent, 아침 브리핑과 백그라운드 작업을 맡겨 보세요",
-      "subtitle": "Gemini 앱에 스스로 움직이는 Agent 탭과 새 Gemini 4 Live가 나왔어요",
+      "title": "Gemini agent, 아침 브리핑과 백그라운드 작업을 맡겨 보기",
+      "subtitle": "Gemini 앱에 스스로 움직이는 Agent 탭과 새 Gemini 4 Live가 나옴",
       "blocks": [
-        { "type": "text", "text": "Google이 12월 14일 **Gemini agent**와 **Gemini 4 Live**를 공개했어요(The Decoder 기사 기준). Gemini 앱 왼쪽 메뉴의 \"Agent\" 탭에서 열 수 있고, 질문·계획·백그라운드 작업이 한 대화에 이어져요." },
+        { "type": "text", "text": "Google이 12월 14일 **Gemini agent**와 **Gemini 4 Live**를 공개함(The Decoder 기사 기준). Gemini 앱 왼쪽 메뉴의 \"Agent\" 탭에서 열 수 있고, 질문·계획·백그라운드 작업이 한 대화에 이어짐." },
         { "type": "list", "items": [
-          "**아침 브리핑**: 매일 아침 우선순위, 일정 충돌, 중요한 받은편지함·캘린더 항목을 요약해요.",
-          "**먼저 알림**: 낮에는 조용히 있다가 급한 일(곧 낼 청구서, 겹친 약속, 빠진 렌터카 예약 등)만 알려요.",
-          "**Gemini 4 Live**: 카메라나 화면을 공유하며 작업을 시작하면 백그라운드에서 계속 진행해요."
+          "**아침 브리핑**: 매일 아침 우선순위, 일정 충돌, 중요한 받은편지함·캘린더 항목을 요약함.",
+          "**먼저 알림**: 낮에는 조용히 있다가 급한 일(곧 낼 청구서, 겹친 약속, 빠진 렌터카 예약 등)만 알림.",
+          "**Gemini 4 Live**: 카메라나 화면을 공유하며 작업을 시작하면 백그라운드에서 계속 진행함."
         ] },
         { "type": "steps", "title": "써 보는 순서", "items": [
-          { "title": "1. Agent 탭 열기", "body": "Gemini 앱 왼쪽 메뉴에서 Agent를 열어요. 지원 지역은 아래에 있어요." },
-          { "title": "2. 연결할 앱 고르기", "body": "Gmail, Calendar, Drive, Photos 중 쓸 앱만 골라 연결해요(Personal Intelligence)." },
-          { "title": "3. 말투·알림 정하기", "body": "어떤 방식으로 알려 줄지 평소 말처럼 적어 두면 돼요." },
-          { "title": "4. 진행 확인", "body": "\"Activity\"에서 진행 상황을 보고 언제든 직접 이어받을 수 있어요." }
+          { "title": "1. Agent 탭 열기", "body": "Gemini 앱 왼쪽 메뉴에서 Agent를 열면 레츠고. 지원 지역은 아래에 있음." },
+          { "title": "2. 연결할 앱 고르기", "body": "Gmail, Calendar, Drive, Photos 중 쓸 앱만 픽해서 연결함(Personal Intelligence)." },
+          { "title": "3. 말투·알림 정하기", "body": "어떤 방식으로 알려 줄지 평소 말처럼 적어 두면 오케이임." },
+          { "title": "4. 진행 확인", "body": "\"Activity\"에서 진행 상황을 보고 언제든 직접 이어받을 수 있음." }
         ] },
         { "type": "limits", "title": "범위와 주의", "items": [
-          "Agent 탭은 미국, 캐나다, 호주, 한국에 먼저 열려요. 다른 나라는 내년 초 예정이에요.",
-          "Gemini Live 기능은 Android·iOS에서 70개 넘는 언어로 전 세계에 나가요.",
-          "메시지 보내기, 결제 같은 중요한 단계는 음성이나 탭으로 직접 확인해야 해요.",
+          "Agent 탭은 미국, 캐나다, 호주, 한국에 먼저 열림. 다른 나라는 내년 초 예정임.",
+          "Gemini Live 기능은 Android·iOS에서 70개 넘는 언어로 전 세계에 나감.",
+          "메시지 보내기, 결제 같은 중요한 단계는 음성이나 탭으로 직접 확인해야 함.",
           "요금제 조건은 기사에 나오지 않아 확인 안 됨."
         ] },
         { "type": "sources", "items": [
@@ -39,21 +39,21 @@
       "id": "t02",
       "tag": "Anthropic",
       "title": "Claude 업데이트 셋: 대화 안 디자인, Plugins API, 홈 화면 위젯",
-      "subtitle": "12월 13~14일 Anthropic 공지에 올라온 변경이에요",
+      "subtitle": "12월 13~14일 Anthropic 공지에 올라온 변경임",
       "blocks": [
         { "type": "cards", "items": [
-          { "title": "대화 안에서 디자인", "body": "일반 Claude 대화에서 아이디어를 바로 디자인으로 만들 수 있어요. 별도 사이트 claude.ai/design은 12월 14일에 닫혔어요.", "tag": "12/14" },
-          { "title": "조직 Home 페이지", "body": "조직 설정에 다음 할 일을 한 페이지에 모아 보여 주는 Home이 생겼어요.", "tag": "12/14" },
-          { "title": "Plugins API 정식", "body": "베타 헤더 없이 쓸 수 있어요. Enterprise 조직은 플러그인 목록 조회, 자체 파이프라인 새 버전 게시, 사용자 권한 관리를 API로 할 수 있어요.", "tag": "개발자" },
-          { "title": "홈 화면 위젯(베타)", "body": "말로 설명하면 iPhone·iPad 홈 화면 위젯을 만들어 줘요. Pro, Max, Ultra 요금제와 iOS/iPadOS 26.4가 필요해요.", "tag": "12/14" }
+          { "title": "대화 안에서 디자인", "body": "일반 Claude 대화에서 아이디어를 바로 디자인으로 만들 수 있음. 별도 사이트 claude.ai/design은 12월 14일에 닫힘.", "tag": "12/14" },
+          { "title": "조직 Home 페이지", "body": "조직 설정에 다음 할 일을 한 페이지에 모아 보여 주는 Home이 생김.", "tag": "12/14" },
+          { "title": "Plugins API 정식", "body": "베타 헤더 없이 쓸 수 있음. Enterprise 조직은 플러그인 목록 조회, 자체 파이프라인 새 버전 게시, 사용자 권한 관리를 API로 할 수 있음.", "tag": "개발자" },
+          { "title": "홈 화면 위젯(베타)", "body": "말로 설명하면 iPhone·iPad 홈 화면 위젯을 만들어 줌. Pro, Max, Ultra 요금제와 iOS/iPadOS 26.4가 필요함.", "tag": "12/14" }
         ] },
         { "type": "limits", "title": "위젯의 한계(MacRumors 기사 기준)", "items": [
-          "위젯 하나는 연결된 앱 하나 또는 허용한 웹사이트만 써요.",
-          "앱을 닫아 두면 보통 15~60분마다 새로고침하고, 앱을 7일 안 열면 갱신이 멈춰요.",
-          "위젯 하나가 기기당 하루 30번까지 Claude를 호출해요. 사용 한도에도 포함돼요.",
-          "대부분의 금융·건강·피트니스 앱은 쓸 수 없어요."
+          "위젯 하나는 연결된 앱 하나 또는 허용한 웹사이트만 씀.",
+          "앱을 닫아 두면 보통 15~60분마다 새로고침하고, 앱을 7일 안 열면 갱신이 멈춤.",
+          "위젯 하나가 기기당 하루 30번까지 Claude를 호출함. 사용 한도에도 포함됨.",
+          "대부분의 금융·건강·피트니스 앱은 쓸 수 없음."
         ] },
-        { "type": "note", "text": "Plugins API에서 `content_scan.reason` 값이 하이픈 대신 밑줄(예: credential_exposure)로 바뀌었어요. 이 값을 비교하는 코드가 있으면 확인하세요." },
+        { "type": "note", "text": "Plugins API에서 `content_scan.reason` 값이 하이픈 대신 밑줄(예: credential_exposure)로 바뀜. 이 값을 비교하는 코드가 있으면 확인할 것." },
         { "type": "sources", "items": [
           { "title": "Releasebot: Anthropic 12월 업데이트 모음(공식 릴리스 노트 인용)", "url": "https://releasebot.io/updates/anthropic" },
           { "title": "MacRumors: Claude custom Home Screen widgets", "url": "https://www.macrumors.com/2026/12/14/claude-custom-home-screen-widgets-iphone/" }
@@ -63,19 +63,19 @@
     {
       "id": "t03",
       "tag": "활용",
-      "title": "VS Code에서 \"빌드 왜 실패했어?\"라고 바로 물어보세요",
-      "subtitle": "오류를 복사해 붙이지 않아도 Claude가 터미널 기록을 읽어요",
+      "title": "VS Code에서 \"빌드 왜 실패했어?\" 바로 물어보기 꿀팁",
+      "subtitle": "오류를 복사해 붙이지 않아도 Claude가 터미널 기록을 읽음",
       "blocks": [
-        { "type": "text", "text": "12월 13일부터 Claude Code VS Code 확장에서 Claude가 최근 터미널 명령과 출력, 열려 있는 탭을 참고할 수 있어요." },
+        { "type": "text", "text": "12월 13일부터 Claude Code VS Code 확장에서 Claude가 최근 터미널 명령과 출력, 열려 있는 탭을 참고할 수 있음." },
         { "type": "steps", "title": "써 보는 순서", "items": [
-          { "title": "1. 평소처럼 실행", "body": "터미널에서 빌드나 테스트를 돌려 오류를 만나요." },
-          { "title": "2. 채팅창에 물어보기", "body": "아래 프롬프트처럼 붙여넣기 없이 물어봐요." },
-          { "title": "3. 접근 범위 정하기", "body": "모든 조회에 승인을 받게 하거나, 터미널·탭 접근을 끌 수 있어요." }
+          { "title": "1. 평소처럼 실행", "body": "터미널에서 빌드나 테스트를 돌려 오류를 만남." },
+          { "title": "2. 채팅창에 물어보기", "body": "아래 프롬프트처럼 붙여넣기 없이 물어보면 노프라블럼임." },
+          { "title": "3. 접근 범위 정하기", "body": "모든 조회에 승인을 받게 하거나, 터미널·탭 접근을 끌 수 있음." }
         ] },
         { "type": "limits", "title": "주의", "items": [
-          "Auto, Plan, Bypass 권한 모드에서는 묻지 않고 조회할 수 있어요. Manual, Accept edits 모드에서는 먼저 물어요.",
-          "제3자 제공자를 쓰거나 텔레메트리를 끈 환경 등 일부 설정에서는 쓸 수 없어요.",
-          "터미널에 비밀번호·키가 찍혔다면 접근을 끄거나 승인 모드로 쓰세요."
+          "Auto, Plan, Bypass 권한 모드에서는 묻지 않고 조회할 수 있음. Manual, Accept edits 모드에서는 먼저 물음.",
+          "제3자 제공자를 쓰거나 텔레메트리를 끈 환경 등 일부 설정에서는 쓸 수 없음.",
+          "터미널에 비밀번호·키가 찍혔다면 접근을 끄거나 승인 모드로 쓸 것."
         ] },
         { "type": "prompts", "items": [
           { "title": "빌드 실패 원인", "text": "방금 터미널에서 실패한 빌드의 원인을 찾아 줘. 가장 가능성 높은 원인 하나와 고치는 방법을 먼저 알려 주고, 파일을 바꾸기 전에 나에게 확인받아 줘." },
