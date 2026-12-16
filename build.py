@@ -517,12 +517,21 @@ body.pc{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .top .brand{font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top a{text-decoration:none;font-weight:600;font-size:.9375rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 .top a:hover{border-color:var(--accent)}
-.deck{flex:1;min-height:0;position:relative}
-.slide{height:100%;overflow-y:auto;overscroll-behavior:contain}
-.slide[hidden]{display:none}
-@media (prefers-reduced-motion:no-preference){.slide:not([hidden]){animation:fadein .25s ease}}
-@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.slide-in{max-width:1200px;margin:0 auto;padding:36px 96px 48px}
+.deck{flex:1;min-height:0;position:relative;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y proximity}
+.deck:focus{outline:none}
+.slide{min-height:100%;display:flex;flex-direction:column;scroll-snap-align:start}
+.slide+.slide{border-top:1px solid var(--line)}
+.slide-in{flex:1 0 auto;width:100%;max-width:1200px;margin:0 auto;padding:36px 96px 48px}
+.next-cue{align-self:center;margin:0 0 30px;display:inline-flex;align-items:center;gap:10px;max-width:min(560px,90%);padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font:inherit;font-size:.875rem;cursor:pointer}
+.next-cue b{color:var(--text);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next-cue .nx{font-family:var(--mono);letter-spacing:.12em;font-size:.75rem;color:var(--accent);white-space:nowrap}
+.next-cue i{font-style:normal;color:var(--accent)}
+.next-cue:hover{border-color:var(--accent);color:var(--text)}
+.next-cue .mouse{flex:none;width:16px;height:24px;border:1.5px solid var(--muted);border-radius:9px;position:relative}
+.next-cue .mouse::after{content:"";position:absolute;left:50%;top:5px;width:2px;height:5px;border-radius:2px;background:var(--accent);translate:-50% 0}
+@media (prefers-reduced-motion:no-preference){html:not(.still) .next-cue i{display:inline-block;animation:cue-bob 1.6s ease-in-out infinite}html:not(.still) .next-cue .mouse::after{animation:cue-wheel 1.6s ease-in infinite}}
+@keyframes cue-bob{50%{translate:0 4px}}
+@keyframes cue-wheel{0%{opacity:0;translate:-50% 0}30%{opacity:1}100%{opacity:0;translate:-50% 8px}}
 .cover{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px}
 .cover .kicker{color:var(--accent);font-weight:700}
 .cover h1{font-size:3.25rem;line-height:1.2;letter-spacing:-.02em;max-width:18ch}
@@ -555,11 +564,7 @@ body.pc{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .dot:hover::before{background:var(--muted)}
 .dot[aria-current=true]::before{background:var(--accent);transform:scale(1.3)}
 #counter{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.875rem;min-width:4.5em;text-align:center}
-.side-btn{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.5rem;line-height:1;display:grid;place-items:center;z-index:10;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.side-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
-.side-btn:disabled{opacity:.3;cursor:default}
-.side-btn.l{left:24px}.side-btn.r{right:24px}
-@media (max-width:1000px){.slide-in{padding:28px 24px 40px}.side-btn{display:none}.cover h1{font-size:2.4rem}.cmp{grid-template-columns:1fr}}
+@media (max-width:1000px){.slide-in{padding:28px 24px 40px}.cover h1{font-size:2.4rem}.cmp{grid-template-columns:1fr}}
 """
 
 CSS_PHONE = r"""
@@ -729,8 +734,6 @@ body.pc .cover .intro{color:#C9C9D3}
 .toc-card .no{font-size:1.5rem}
 .dot::before{background:#2E2E38}
 .dot[aria-current=true]::before{background:var(--accent);box-shadow:0 0 12px var(--accent)}
-.side-btn{background:rgba(255,255,255,.05);backdrop-filter:blur(10px);border-color:var(--line);color:var(--text);box-shadow:none}
-.side-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);box-shadow:0 0 24px -6px rgba(198,255,61,.6)}
 /* phone */
 body.phone div.bar{background:rgba(9,9,12,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 body.phone .bar-title{font-family:var(--disp);letter-spacing:.02em}
@@ -924,7 +927,8 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
 }
 @keyframes rise{from{opacity:0;translate:0 32px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
 /* PC 장표 넘김: 안쪽으로 빨려 들어가듯 */
-@media (prefers-reduced-motion:no-preference){body.pc .slide:not([hidden]){animation:slide-in 1.1s cubic-bezier(.16,1,.3,1)}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){body.pc .slide>.slide-in{animation:pc-enter linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}
+@keyframes pc-enter{from{opacity:.15;scale:.96;filter:blur(6px)}to{opacity:1;scale:1;filter:none}}
 @keyframes slide-in{from{opacity:0;scale:1.035;filter:blur(8px)}to{opacity:1;scale:1;filter:blur(0)}}
 /* 폰 읽기 진행 막대 */
 @supports ((animation-timeline:scroll()) and (animation-range:0% 100%)){
@@ -1162,41 +1166,50 @@ qa('.copy').forEach(function(b){
 
 JS_PC = r"""
 (function(){
+var deck=document.getElementById('deck');
 var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
 var dots=Array.prototype.slice.call(document.querySelectorAll('.dot'));
-var prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter');
+var counter=document.getElementById('counter');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 var cur=-1;
+function clamp(i){return Math.max(0,Math.min(slides.length-1,i));}
 function fromHash(){var n=parseInt((location.hash||'').slice(1),10);return(n>=1&&n<=slides.length)?n-1:0;}
-function show(i){
-  i=Math.max(0,Math.min(slides.length-1,i));
+function mark(i){
   if(i===cur)return;cur=i;
-  slides.forEach(function(s,k){s.hidden=k!==i;});
   dots.forEach(function(d,k){if(k===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});
-  slides[i].scrollTop=0;
   counter.textContent=(i+1)+' / '+slides.length;
-  prev.disabled=i===0;next.disabled=i===slides.length-1;
-  try{history.replaceState(null,'','#'+(i+1));}catch(e){location.hash='#'+(i+1);}
+  try{history.replaceState(null,'','#'+(i+1));}catch(e){}
 }
-prev.addEventListener('click',function(){show(cur-1);});
-next.addEventListener('click',function(){show(cur+1);});
-dots.forEach(function(d,k){d.addEventListener('click',function(){show(k);});});
+function go(i,instant){
+  i=clamp(i);
+  deck.scrollTo({top:slides[i].offsetTop,behavior:(instant||reduce.matches)?'auto':'smooth'});
+  mark(i);
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mark(slides.indexOf(e.target));});},
+    {root:deck,rootMargin:'-45% 0px -54% 0px',threshold:0});
+  slides.forEach(function(s){io.observe(s);});
+}else{
+  deck.addEventListener('scroll',function(){var y=deck.scrollTop+deck.clientHeight/2,k=0;
+    slides.forEach(function(s,j){if(s.offsetTop<=y)k=j;});mark(k);},{passive:true});
+}
+dots.forEach(function(d,k){d.addEventListener('click',function(){go(k);});});
 Array.prototype.forEach.call(document.querySelectorAll('[data-go]'),function(b){
-  b.addEventListener('click',function(){show(parseInt(b.getAttribute('data-go'),10)-1);});
+  b.addEventListener('click',function(){go(parseInt(b.getAttribute('data-go'),10)-1);deck.focus({preventScroll:true});});
 });
-window.addEventListener('hashchange',function(){show(fromHash());});
+window.addEventListener('hashchange',function(){go(fromHash());});
 document.addEventListener('keydown',function(e){
   if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;
   var t=e.target,tn=t&&t.tagName;
   if(tn==='INPUT'||tn==='TEXTAREA'||tn==='SELECT'||(t&&t.isContentEditable))return;
-  var k=e.key;
-  if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();show(cur+1);}
-  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1);}
-  else if(k===' '||k==='Spacebar'){
-    if(tn==='BUTTON'||tn==='A'||tn==='SUMMARY')return;
-    e.preventDefault();show(e.shiftKey?cur-1:cur+1);
-  }
+  if(t&&t.closest&&t.closest('[role=tablist]'))return;
+  if(e.key==='ArrowRight'){e.preventDefault();go(cur+1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);}
 });
-show(fromHash());
+var i0=fromHash();
+if(i0)deck.scrollTop=slides[i0].offsetTop;
+mark(i0);
+if(!document.activeElement||document.activeElement===document.body)deck.focus({preventScroll:true});
 })();
 """
 
@@ -1432,15 +1445,18 @@ def build_pc(issue, site):
         '<section class="slide" id="s%d" aria-label="끝"><div class="slide-in endwrap"><h2>%s</h2>'
         '<p>%s · 끝까지 읽어 줘서 쌩큐베리감사</p>%s<div class="upd">%s</div></div></section>'
         % (n, end_text(issue), esc(d["label"]), end_nav(issue, site, "pc", toc_btn), fmt_updated(d.get("updated"))))
+    for k in range(len(slides) - 1):
+        nxt = esc(re.sub(r"[*`]", "", titles[k + 1]))
+        cue = ('<span class="mouse" aria-hidden="true"></span><span class="nx">휠 내리면 다음 장</span><b>%s</b>' % nxt if k == 0
+               else '<span class="nx">NEXT</span><b>%s</b><i aria-hidden="true">↓</i>' % nxt)
+        slides[k] = slides[k][:-len("</section>")] + '<button type="button" class="next-cue" data-go="%d">%s</button></section>' % (k + 2, cue)
     dots = "".join('<button type="button" class="dot" aria-label="%d번째 장: %s"></button>' % (k + 1, esc(t))
                    for k, t in enumerate(titles))
     body = (
         '<header class="top"><a href="../../index.html">목록</a><span class="brand">스와이 · %s</span>'
         '<a href="phone.html" data-view="phone">폰으로 보기</a>'
         '<a href="index.html" data-auto>자동으로 보기</a></header>\n%s\n'
-        '<main class="deck" id="deck">%s</main>\n'
-        '<button type="button" id="prev" class="side-btn l" aria-label="이전 장">‹</button>'
-        '<button type="button" id="next" class="side-btn r" aria-label="다음 장">›</button>\n'
+        '<main class="deck" id="deck" tabindex="-1">%s</main>\n'
         '<footer class="foot"><nav class="dots" aria-label="장 이동">%s</nav><span id="counter" aria-live="polite"></span></footer>'
         % (esc(d["label"]), ticker(issue), "\n".join(slides), dots))
     return shell("스와이 · %s (컴퓨터판)" % d["label"], "pc", CSS_BASE + CSS_PC, body, JS_COMMON + JS_PC + JS_VIEW, HEAD_PC)
