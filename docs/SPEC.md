@@ -12,7 +12,8 @@
 ## 1. 폴더 구조
 ```
 swainews/
-├ index.html              ← build.py 생성. 첫 화면(반응형 한 장): 오늘 일간 + 최근 일간 + 주간 목록
+├ index.html              ← build.py 생성. 첫 화면 = 3D 도서관(library3d.py + lab/library3d.js, 2026-12-17부터). 실패하면 클래식으로 대체
+├ classic.html            ← build.py 생성. 예전 네온 첫 화면(반응형 한 장): 오늘 일간 + 최근 일간 + 주간 목록 (아래 "목록" 절)
 ├ build.py                ← issues/**/issue.json → 각 pc.html, phone.html + index.html
 ├ days/2026-12-12/        ← 폴더 이름 = 올린 날짜 (내용은 전날 소식)
 │  ├ issue.json  pc.html  phone.html

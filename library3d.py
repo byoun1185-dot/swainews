@@ -9,7 +9,7 @@ build.py 가 만든 Site 와 build 모듈(B)을 받아 HTML 한 장을 돌려준
 import json
 import re
 
-P = "../"  # lab/ 아래에 놓이므로 사이트 루트로 한 칸 올라감
+P = "../"  # 사이트 루트까지의 길. 첫 화면(index.html)으로 만들 땐 build_library 가 "" 로 바꿈
 THREE = "https://cdn.jsdelivr.net/npm/three@0.170.0/"
 PINS = ("#FF5D8F", "#5FD4FF", "#FFD36B", "#C6FF3D", "#8B7CFF")
 
@@ -170,7 +170,7 @@ function sync(){var on=!H.classList.contains('still');Array.prototype.forEach.ca
 Array.prototype.forEach.call(sws,function(b){b.addEventListener('click',function(){var st=H.classList.toggle('still');try{localStorage.setItem('swai.still',st?'1':'0');}catch(e){}sync();});});
 sync();
 /* 기기에 맞는 화면으로 바로 연결 */
-try{var ph=swaiPhone();Array.prototype.forEach.call(document.querySelectorAll('a[href$="/index.html"]'),function(a){var h=a.getAttribute('href');if(/^\.\.\/(days|weeks)\//.test(h))a.setAttribute('href',h.replace(/index\.html$/,ph?'phone.html':'pc.html'));});}catch(e){}
+try{var ph=swaiPhone();Array.prototype.forEach.call(document.querySelectorAll('a[href$="/index.html"]'),function(a){var h=a.getAttribute('href');if(/^(\.\.\/)?(days|weeks)\//.test(h))a.setAttribute('href',h.replace(/index\.html$/,ph?'phone.html':'pc.html'));});}catch(e){}
 /* 일간/주간 탭 */
 var tabs=[].slice.call(document.querySelectorAll('.l3-tabs [role=tab]'));
 function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
@@ -231,7 +231,11 @@ setTimeout(function(){if(!window.__l3ready)H.classList.add('l3-nogl');},30000);
 """
 
 
-def build_library(B, site):
+def build_library(B, site, home=False):
+    """home=True 면 사이트 첫 화면(index.html)용, 아니면 lab/library.html 용."""
+    global P
+    P = "" if home else "../"
+    js = "lab/library3d.js" if home else "library3d.js"
     days, weeks = list(site.days), list(site.weeks)
     today = days[-1] if days else None
     week = weeks[-1] if weeks else None
@@ -274,11 +278,13 @@ def build_library(B, site):
     books = json.dumps({"%s/%s" % (i["kind"], i["date"]): _book(B, i) for i in issues}, ensure_ascii=False).replace("</", "<\\/")
     # modulepreload 는 "three" 이름표가 없는 본체만. 나머지는 'three'를 불러서, 미리 해석되면 이름표 지도보다 먼저 실패할 수 있음
     # → 내려받기만 미리(preload, 해석 안 함) 해 둠
+    foot = ('예전 화면이 편하면 → <a href="classic.html">클래식 첫 화면</a>' if home
+            else '🧪 3D 시험용 화면 · <a href="../">첫 화면 보기</a>')
     pre = '<link rel="modulepreload" href="%sbuild/three.module.js">' % THREE + "".join('<link rel="preload" as="script" crossorigin href="%s%s">' % (THREE, f) for f in ("examples/jsm/postprocessing/EffectComposer.js", "examples/jsm/postprocessing/UnrealBloomPass.js",
             "examples/jsm/postprocessing/RenderPass.js", "examples/jsm/postprocessing/OutputPass.js", "examples/jsm/postprocessing/Pass.js",
             "examples/jsm/postprocessing/ShaderPass.js", "examples/jsm/postprocessing/MaskPass.js", "examples/jsm/shaders/CopyShader.js",
             "examples/jsm/shaders/LuminosityHighPassShader.js", "examples/jsm/shaders/OutputShader.js",
-            "examples/jsm/geometries/RoundedBoxGeometry.js", "examples/jsm/environments/RoomEnvironment.js")) + '<link rel="preload" as="script" crossorigin href="library3d.js">'
+            "examples/jsm/geometries/RoundedBoxGeometry.js", "examples/jsm/environments/RoomEnvironment.js")) + '<link rel="preload" as="script" crossorigin href="%s">' % js
     bk = ('<dialog class="bk" id="bk" aria-label="책 여는 중"><div class="bk-book" id="bk-book" aria-hidden="true">'
           '<div class="bk-pg bk-l bk-blank"></div><div class="bk-pg bk-r bk-blank"></div></div></dialog>')
 
@@ -305,12 +311,12 @@ def build_library(B, site):
         '</div></div></section>'
         '<section class="l3-stop l3-stacks last" id="stacks" data-stop="3" aria-labelledby="l3-h3"><div class="l3-stick"><div class="l3-card">'
         '<h2 class="l3-hd" id="l3-h3"><span class="f">3F</span>서가 · 지난 호<small>%d권 입고</small></h2><div class="l3-in">%s</div></div>'
-        '<div class="l3-foot">%s<p>🧪 3D 시험용 화면 · <a href="%s">지금 첫 화면 보기</a></p></div>'
+        '<div class="l3-foot">%s<p>%s</p></div>'
         '</div></section>'
         '</main>'
         '%s<script id="l3-books" type="application/json">%s</script>'
         '<script id="l3-data" type="application/json">%s</script>'
         '<script type="importmap">{"imports":{"three":"%sbuild/three.module.js","three/addons/":"%sexamples/jsm/"}}</script>'
-        '%s<script type="module" src="library3d.js"></script>'
-        % (desk, npast, board, P, npast, shelf, SW, P, bk, books, data, THREE, THREE, pre))
-    return B.shell("스와이 · 3D 도서관 (시험용)", "router", B.CSS_BASE + B.CSS_SHELF + CSS, body, B.DETECT_JS + JS + B.JS_SHELF)
+        '%s<script type="module" src="%s"></script>'
+        % (desk, npast, board, P, npast, shelf, SW, foot, bk, books, data, THREE, THREE, pre, js))
+    return B.shell("스와이 · AI판 소식 도서관" if home else "스와이 · 3D 도서관 (시험용)", "router", B.CSS_BASE + B.CSS_SHELF + CSS, body, B.DETECT_JS + JS + B.JS_SHELF)

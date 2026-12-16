@@ -2102,7 +2102,7 @@ def build_404():
             '<p style="color:var(--muted);margin:0 0 24px">주소가 한 글자 틀렸을 수도 있음. 아래에서 골라 가기</p>'
             '<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'
             '<a class="btn primary" data-root href="/">첫 화면으로</a>'
-            '<a class="btn" data-root href="/lab/library.html">🧪 도서관 시안 보기</a></p></main>')
+            '<a class="btn" data-root href="/classic.html">🗂 클래식 첫 화면</a></p></main>')
     js = ("(function(){var pre=/github\\.io$/.test(location.hostname)?'/swainews':'';"
           "Array.prototype.forEach.call(document.querySelectorAll('a[data-root]'),function(a){a.setAttribute('href',pre+a.getAttribute('href'));});})();")
     return shell("스와이 · 없는 페이지", "router", CSS_BASE, body, js)
@@ -2140,14 +2140,22 @@ def main(argv=None):
         write(gd / "pc.html", build_gh_pc(gh))
         write(gd / "phone.html", build_gh_phone(gh))
         write(gd / "index.html", build_gh_router())
-    write(root / "index.html", build_index(site))
-    write(root / "404.html", build_404())
-    try:  # 3D 도서관 첫 화면 시안(lab/library.html + lab/library3d.js). 실패해도 매일 빌드는 계속
+    # 첫 화면 = 3D 도서관(library3d.py + lab/library3d.js). 예전 네온 첫 화면은 classic.html 로 유지.
+    # 3D 첫 화면 생성이 실패하면 네온 첫 화면을 index.html 로 써서 사이트가 비지 않게 함
+    classic = build_index(site)
+    write(root / "classic.html", classic)
+    try:
         import library3d
-        (root / "lab").mkdir(exist_ok=True)
-        write(root / "lab" / "library.html", library3d.build_library(sys.modules[__name__], site))
+        write(root / "index.html", library3d.build_library(sys.modules[__name__], site, home=True))
     except Exception as ex:  # noqa: BLE001
-        print("경고: 도서관 시안 생성 건너뜀: %s" % ex, file=sys.stderr)
+        print("경고: 3D 첫 화면 생성 실패 → 클래식 첫 화면 사용: %s" % ex, file=sys.stderr)
+        write(root / "index.html", classic)
+    (root / "lab").mkdir(exist_ok=True)
+    write(root / "lab" / "library.html",  # 예전 시험 주소는 첫 화면으로 보냄
+          '<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><title>스와이</title>'
+          '<meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../">'
+          '<p><a href="../">스와이 첫 화면으로 →</a></p></html>\n')
+    write(root / "404.html", build_404())
     print("완료: 일간 %d개, 주간 %d개%s -> %s" % (len(site.days), len(site.weeks),
                                           ", GitHub 순위 페이지" if gh else "", root))
     return 0
