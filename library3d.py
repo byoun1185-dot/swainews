@@ -130,34 +130,16 @@ html.l3-nogl .l3-stop{height:auto}
 html.l3-nogl .l3-stick{position:relative;height:auto;padding-top:24px}
 html.l3-nogl .l3-stop.away .l3-card,html.l3-nogl .l3-stop.away .l3-hero{opacity:1;translate:none}
 @media (prefers-reduced-motion:reduce){.l3-scroll{animation:none}html{scroll-behavior:auto}}
-/* ===== 책 펼쳐 읽기 (촤라락) ===== */
-dialog.bk{--pw:min(440px,44vw);--ph:min(620px,calc(100svh - 150px));position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#1D1726;overflow:hidden}
-dialog.bk[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-dialog.bk::backdrop{background:rgba(12,8,4,.76);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.bk-book{position:relative;width:calc(var(--pw) * 2);height:var(--ph);perspective:2600px;touch-action:pan-y}
-.bk-book::after{content:"";position:absolute;left:4%;right:4%;bottom:-26px;height:40px;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:-1}
-.bk-pg,.bk-f,.bk-b{background:#F7F0DE;color:#1D1726}
-.bk-pg{position:absolute;top:0;width:var(--pw);height:100%;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
-.bk-l{left:0;border-radius:16px 3px 3px 16px;background:linear-gradient(to left,rgba(110,70,30,.22),rgba(110,70,30,0) 10%),#F7F0DE}
-.bk-r{left:var(--pw);border-radius:3px 16px 16px 3px;background:linear-gradient(to right,rgba(110,70,30,.24),rgba(110,70,30,0) 10%),#F7F0DE}
-.bk-book.closed .bk-l{visibility:hidden}
-.bk-leaf{position:absolute;top:0;width:var(--pw);height:100%;transform-style:preserve-3d;transform-origin:left center;will-change:transform}
-.bk-f,.bk-b{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:3px 16px 16px 3px}
-.bk-b{transform:rotateY(180deg);border-radius:16px 3px 3px 16px}
-.bk-sh{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to right,rgba(40,20,0,.5),rgba(40,20,0,.08) 55%,rgba(255,255,255,.18))}
-.bk-blank{background:repeating-linear-gradient(transparent 0 25px,rgba(70,45,20,.13) 25px 27px) 34px 58px/calc(100% - 68px) calc(100% - 100px) no-repeat,#F4ECD7}
-.bk-cov{color:#F3ECFF;background:radial-gradient(120% 80% at 30% 20%,#6A52E8,#3A2A9A 55%,#231868)}
-.bk-cov-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:34px}
-.bk-cov::before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(198,255,61,.55);border-radius:10px;pointer-events:none}
-.bk-cov .k{font:700 .75rem var(--mono);letter-spacing:.14em;color:#C6FF3D;margin:0}
-.bk-cov h3{margin:0;font:800 clamp(1.3rem,3.2vw,1.75rem)/1.3 var(--disp,inherit);letter-spacing:-.02em}
-.bk-cov .c{margin:auto 0 0;font-size:2.4rem}
-.bk-endp{background:radial-gradient(circle at 30% 30%,#4E3AC0 0 2px,transparent 3px) 0 0/22px 22px,radial-gradient(circle at 70% 70%,#C6FF3D 0 1.5px,transparent 2.5px) 0 0/22px 22px,#2C1F7A}
-@media (max-width:767px){
-  dialog.bk{--pw:min(420px,calc(100vw - 40px));--ph:min(620px,calc(100svh - 120px))}
-  .bk-book{width:var(--pw)}
-  .bk-l{display:none}
-  .bk-r{left:0;border-radius:4px 16px 16px 4px}
+/* ===== 책 펼치기: 3D 서가에서 책이 날아와 펼쳐지는 동안 글자·안내는 잠깐 숨김 ===== */
+html.l3-fly .l3-stop,html.l3-fly .l3-guide,html.l3-fly #l3-say,html.l3-fly body>header,html.l3-fly .top,html.l3-fly div.bar{opacity:0!important;pointer-events:none!important;transition:opacity .25s}
+#bk-fade{position:fixed;inset:0;z-index:2147483647;background:#0A0B08;opacity:0;pointer-events:none;transition:opacity .32s ease-in}
+#bk-fade.on{opacity:1}
+/* 폰: 3D가 매 장면 다시 그려질 때마다 뒤쪽 흐림을 새로 계산하느라 버벅여서 흐림 대신 진한 배경 */
+@media (pointer:coarse){
+  .l3-card{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(14,12,20,.93)}
+  .l3-foot{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(14,12,20,.9)}
+  .l3-guide{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(14,12,20,.85)}
+  body.router div.bar,body.router .top{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(9,9,12,.94)}
 }
 """
 
@@ -177,51 +159,19 @@ function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-sele
 tabs.forEach(function(t,k){t.addEventListener('click',function(){if(!t.disabled)pick(t);});
   t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();
     var n=tabs[(k+d+tabs.length)%tabs.length];if(n.disabled)return;pick(n);n.focus();});});
-/* 책 펼치기 전환: 기사 링크를 누르면 책 표지가 열리고 종이가 촤라락 넘어간 뒤, 책 속으로 들어가듯 기사 화면으로 이동 */
+/* 책 펼치기: 기사 링크를 누르면 3D 서가에서 책 한 권이 빠져나와 눈앞에서 펼쳐지고, 종이가 촤라락 넘어간 뒤 책 속으로 들어가며 기사 화면으로 */
 (function(){
-var dlg=document.getElementById('bk');if(!dlg||!dlg.showModal||!document.body.animate)return;
 var BK={};try{BK=JSON.parse(document.getElementById('l3-books').textContent||'{}');}catch(e){}
-var book=document.getElementById('bk-book'),mq=matchMedia('(max-width:767px)'),rm=matchMedia('(prefers-reduced-motion: reduce)'),timers=[];
-/* 누를 때 한 번 나오는 전환이라 '배경 움직임' 스위치와 상관없이 재생. 기기의 '동작 줄이기'만 존중 */
-function quiet(){return rm.matches;}
-function leaf(ph,front,fcls,bcls){var d=document.createElement('div');d.className='bk-leaf';d.style.left=ph?'0':'var(--pw)';
-  d.innerHTML='<div class="bk-f '+fcls+'">'+front+'<i class="bk-sh"></i></div><div class="bk-b '+bcls+'"><i class="bk-sh"></i></div>';book.appendChild(d);return d;}
-function turn(d,to,dur,delay,fade){var o={duration:dur,delay:delay,easing:'cubic-bezier(.42,.02,.28,1)',fill:'both'};
-  var k=[{transform:'rotateY(0deg)'},{transform:'rotateY('+to+'deg)'}];if(fade){k[0].opacity=1;k.splice(1,0,{opacity:1,offset:.55});k[2].opacity=0;}
-  var sh=d.querySelectorAll('.bk-sh');sh[0].animate([{opacity:0},{opacity:.5,offset:.5},{opacity:.5}],o);sh[1].animate([{opacity:.5},{opacity:.5,offset:.5},{opacity:0}],o);
-  d.animate(k,o);}
-function later(f,ms){timers.push(setTimeout(f,ms));}
-function clear(){timers.forEach(clearTimeout);timers=[];book.getAnimations({subtree:true}).forEach(function(a){a.cancel();});
-  [].slice.call(book.querySelectorAll('.bk-leaf')).forEach(function(d){d.remove();});book.classList.remove('closed');}
-function open(key,href){
-  clear();var c=BK[key],ph=mq.matches;
-  dlg.setAttribute('aria-label',c.ck+' 여는 중');dlg.showModal();H.classList.add('bk-open');
-  var S=ph?'0':'-25%',N=ph?6:8,t0=420,cv=680,gap=ph?80:70,dur=ph?520:600,end=t0+cv*0.62+(N-1)*gap+dur;
-  book.classList.add('closed');
-  book.animate([{transform:'translateX('+S+') translateY(40px) scale(.72)',opacity:0,easing:'cubic-bezier(.2,.8,.2,1)'},
-    {transform:'translateX('+S+') translateY(0) scale(1)',opacity:1,offset:t0/(t0+cv),easing:'cubic-bezier(.45,0,.25,1)'},
-    {transform:'translateX(0) translateY(0) scale(1)',opacity:1}],{duration:t0+cv,fill:'both'});
-  var cov=leaf(ph,'<div class="bk-cov-in"><p class="k">SwAI 도서관 · 대출 중</p><h3>'+c.t+'</h3><p class="k">'+c.ck.replace(/</g,'&lt;')+'</p><p class="c" aria-hidden="true">🐈‍⬛</p></div>','bk-cov','bk-endp');
-  cov.style.zIndex=50;turn(cov,ph?-165:-180,cv,t0,ph);later(function(){cov.style.zIndex=60;},t0+cv/2);
-  for(var i=0;i<N;i++)(function(i){var d=leaf(ph,'','bk-blank','bk-blank');d.style.zIndex=40-i;
-    var st=t0+cv*0.62+i*gap;turn(d,ph?-165:-180,dur,st,ph);later(function(){d.style.zIndex=61+i;},st+dur/2);})(i);
-  /* 다 넘어가면 책 속으로 쑥 들어가며 기사 화면으로 */
-  later(function(){book.animate([{transform:'scale(1)',opacity:1,filter:'blur(0)'},{transform:'scale(2.6)',opacity:0,filter:'blur(6px)'}],{duration:420,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
-    dlg.animate([{background:'rgba(10,11,8,0)'},{background:'rgba(10,11,8,1)'}],{duration:420,fill:'forwards'});},end);
-  later(function(){ /* 어두운 막으로 덮고 책(최상위 대화상자)은 닫은 뒤 이동 → 사이트 기본 화면 전환도 그대로 재생 */
-    var f=document.createElement('div');f.id='bk-fade';f.style.cssText='position:fixed;inset:0;background:#0A0B08;z-index:2147483647';
-    document.body.appendChild(f);dlg.close();requestAnimationFrame(function(){location.href=href;});},end+400);
-}
-dlg.addEventListener('close',function(){clear();H.classList.remove('bk-open');dlg.getAnimations().forEach(function(a){a.cancel();});});
-dlg.addEventListener('click',function(){dlg.close();});
-/* 뒤로 가기로 돌아오면 책은 닫힌 상태로 */
-addEventListener('pageshow',function(e){if(!e.persisted)return;if(dlg.open)dlg.close();var f=document.getElementById('bk-fade');if(f)f.remove();});
+var rm=matchMedia('(prefers-reduced-motion: reduce)');
+addEventListener('pageshow',function(e){if(e.persisted&&window.__l3bookReset)window.__l3bookReset();});
 document.addEventListener('click',function(e){
   if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  var a=e.target.closest&&e.target.closest('a[href]');if(!a||dlg.contains(a))return;
-  var m=/(?:^|\/)(days|weeks)\/(\d{4}-\d{2}-\d{2})\//.exec(a.getAttribute('href'));if(!m||!BK[m[1]+'/'+m[2]]||quiet())return;
-  e.preventDefault();var dw=a.closest('dialog');if(dw&&dw.open)dw.close();
-  open(m[1]+'/'+m[2],a.href);
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var m=/(?:^|\/)(days|weeks)\/(\d{4}-\d{2}-\d{2})\//.exec(a.getAttribute('href'));
+  /* 누를 때 한 번 나오는 전환이라 '배경 움직임' 스위치와 상관없이 재생. 기기의 '동작 줄이기'만 존중 */
+  if(!m||!BK[m[1]+'/'+m[2]]||rm.matches||!window.__l3book||H.classList.contains('l3-nogl'))return;
+  var dw=a.closest('dialog');
+  if(window.__l3book(BK[m[1]+'/'+m[2]],a.href)){e.preventDefault();if(dw&&dw.open)dw.close();}
 });
 })();
 /* 3D 장면 준비가 6초 안에 안 되면 카드만 보여 줌 */
@@ -284,9 +234,8 @@ def build_library(B, site, home=False):
             "examples/jsm/postprocessing/RenderPass.js", "examples/jsm/postprocessing/OutputPass.js", "examples/jsm/postprocessing/Pass.js",
             "examples/jsm/postprocessing/ShaderPass.js", "examples/jsm/postprocessing/MaskPass.js", "examples/jsm/shaders/CopyShader.js",
             "examples/jsm/shaders/LuminosityHighPassShader.js", "examples/jsm/shaders/OutputShader.js",
-            "examples/jsm/geometries/RoundedBoxGeometry.js", "examples/jsm/environments/RoomEnvironment.js")) + '<link rel="preload" as="script" crossorigin href="%s">' % js
-    bk = ('<dialog class="bk" id="bk" aria-label="책 여는 중"><div class="bk-book" id="bk-book" aria-hidden="true">'
-          '<div class="bk-pg bk-l bk-blank"></div><div class="bk-pg bk-r bk-blank"></div></div></dialog>')
+            "examples/jsm/geometries/RoundedBoxGeometry.js", "examples/jsm/environments/RoomEnvironment.js", "examples/jsm/utils/BufferGeometryUtils.js")) + '<link rel="preload" as="script" crossorigin href="%s">' % js
+    bk = ''
 
     body = (
         '<canvas id="l3-cv" aria-hidden="true"></canvas><div id="l3-load">도서관 불 켜는 중…</div>'
