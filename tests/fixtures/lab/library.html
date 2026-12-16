@@ -350,17 +350,17 @@ body.lib{overflow-x:clip}
 .lb-bk .cv small{display:block;font-family:var(--mono);font-size:.75rem;color:var(--c);margin-top:8px;letter-spacing:.1em}
 /* 움직임: 스크롤 연동(걷기) */
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
- .lb-door{height:270svh;view-timeline:--door block}
- .lb-dstage{position:sticky;top:0;height:100svh}
- .lb-leaf.l{animation:lb-open-l linear both;animation-timeline:--door;animation-range:contain 6% contain 40%}
- .lb-leaf.r{animation:lb-open-r linear both;animation-timeline:--door;animation-range:contain 6% contain 40%}
- .lb-glow{animation:lb-glow linear both;animation-timeline:--door;animation-range:contain 6% contain 45%}
- .lb-facade{animation:lb-push linear both;animation-timeline:--door;animation-range:contain 32% contain 100%}
- .lb-copy{animation:lb-fade linear both;animation-timeline:--door;animation-range:contain 0% contain 16%}
- .lb-floor{animation:lb-step linear both;animation-timeline:scroll(root)}
- .lb-ceil{animation:lb-step linear both;animation-timeline:scroll(root)}
- .lb-art,.lb-cork,.lb-case{animation:lb-walk linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
- .lb-zh,.lb-bubble,.lb-card,.lb-ways,.lb-boardgo{animation:lb-in linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+ html:not(.lb-jsfx) .lb-door{height:270svh;view-timeline:--door block}
+ html:not(.lb-jsfx) .lb-dstage{position:sticky;top:0;height:100svh}
+ html:not(.lb-jsfx) .lb-leaf.l{animation:lb-open-l linear both;animation-timeline:--door;animation-range:contain 6% contain 40%}
+ html:not(.lb-jsfx) .lb-leaf.r{animation:lb-open-r linear both;animation-timeline:--door;animation-range:contain 6% contain 40%}
+ html:not(.lb-jsfx) .lb-glow{animation:lb-glow linear both;animation-timeline:--door;animation-range:contain 6% contain 45%}
+ html:not(.lb-jsfx) .lb-facade{animation:lb-push linear both;animation-timeline:--door;animation-range:contain 32% contain 100%}
+ html:not(.lb-jsfx) .lb-copy{animation:lb-fade linear both;animation-timeline:--door;animation-range:contain 0% contain 16%}
+ html:not(.lb-jsfx) .lb-floor{animation:lb-step linear both;animation-timeline:scroll(root)}
+ html:not(.lb-jsfx) .lb-ceil{animation:lb-step linear both;animation-timeline:scroll(root)}
+ html:not(.lb-jsfx) .lb-art,html:not(.lb-jsfx) .lb-cork,html:not(.lb-jsfx) .lb-case{animation:lb-walk linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+ html:not(.lb-jsfx) .lb-zh,html:not(.lb-jsfx) .lb-bubble,html:not(.lb-jsfx) .lb-card,html:not(.lb-jsfx) .lb-ways,html:not(.lb-jsfx) .lb-boardgo{animation:lb-in linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
 }}
 @keyframes lb-open-l{to{transform:rotateY(-108deg)}}
 @keyframes lb-open-r{to{transform:rotateY(108deg)}}
@@ -370,6 +370,10 @@ body.lib{overflow-x:clip}
 @keyframes lb-step{to{background-position:0 3600px}}
 @keyframes lb-walk{entry 0%{opacity:0;scale:.55;filter:blur(8px)}entry 100%{opacity:1;scale:1;filter:none}exit 0%{opacity:1;scale:1;filter:none}exit 100%{opacity:0;scale:1.6;filter:blur(6px)}}
 @keyframes lb-in{from{opacity:0;translate:0 40px;scale:.95}to{opacity:1;translate:0 0;scale:1}}
+/* 스크롤 연동 CSS를 못 쓰는 브라우저(iOS 26 이전 사파리 등): 스크립트가 같은 움직임을 대신 그림 */
+html.lb-jsfx .lb-door{height:270svh}
+html.lb-jsfx .lb-dstage{position:sticky;top:0;height:100svh}
+html.lb-jsfx .lb-leaf,html.lb-jsfx .lb-facade,html.lb-jsfx .lb-copy,html.lb-jsfx .lb-art,html.lb-jsfx .lb-cork,html.lb-jsfx .lb-case{will-change:transform,opacity}
 /* 움직임: 계속 도는 것(배경 움직임 끄기·동작 줄이기면 멈춤) */
 @media (prefers-reduced-motion:no-preference){
  html:not(.still) .lb-eye{animation:lb-blink 4.2s infinite}
@@ -735,6 +739,7 @@ addEventListener('DOMContentLoaded',function(){
     b.textContent=['[스와이 점검]','기기: '+navigator.userAgent.replace(/^Mozilla\/5\.0 /,''),
       '처음 class: '+head0,'지금 class: '+(H.className||'(없음)'),'움직임 끄기 저장값: '+st,
       '동작 줄이기: '+matchMedia('(prefers-reduced-motion: reduce)').matches,'IO 지원: '+('IntersectionObserver' in window),
+      '스크롤 연동 CSS: '+(!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')))+(H.classList.contains('lb-jsfx')?' (스크립트로 대신 움직이는 중)':''),
       '커서 스크립트 실행: '+(H.getAttribute('data-bld')?'예':'아니오'),'커서 지금/최대: '+n+'/'+mx,
       '완성된 칸: '+document.querySelectorAll('.bld-done').length,'오류: '+(errs.length?errs.join(' | '):'없음')].join('\n');}
   f();setInterval(f,400);
@@ -820,6 +825,30 @@ function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-sele
 tabs.forEach(function(t,k){t.addEventListener('click',function(){if(!t.disabled)pick(t);});
   t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();
     var n=tabs[(k+d+tabs.length)%tabs.length];if(n.disabled)return;pick(n);n.focus();});});
+/* 스크롤 연동 CSS 대체: 지원 안 하는 브라우저에서 같은 움직임을 스크립트로 */
+(function(){
+var SDA=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()'));
+if(/[?&]nosda/.test(location.search))SDA=false;
+if(SDA||reduce)return;
+root.classList.add('lb-jsfx');
+var door=document.getElementById('door'),L=door.querySelector('.lb-leaf.l'),R=door.querySelector('.lb-leaf.r'),G=door.querySelector('.lb-glow'),
+  F=door.querySelector('.lb-facade'),C=door.querySelector('.lb-copy'),fl=document.querySelector('.lb-floor'),ce=document.querySelector('.lb-ceil');
+var walk=[].slice.call(document.querySelectorAll('.lb-art,.lb-cork,.lb-case')),ins=[].slice.call(document.querySelectorAll('.lb-zh,.lb-bubble,.lb-card,.lb-ways,.lb-boardgo'));
+function cl(v){return v<0?0:v>1?1:v;}function seg(p,a,b){return cl((p-a)/(b-a));}
+var raf=0;
+function draw(){raf=0;var H=innerHeight,r=door.getBoundingClientRect(),tot=Math.max(1,door.offsetHeight-H),p=cl(-r.top/tot);
+  var o=seg(p,.06,.40);L.style.transform='rotateY('+(-108*o)+'deg)';R.style.transform='rotateY('+(108*o)+'deg)';
+  G.style.opacity=.35+.65*seg(p,.06,.45);
+  var q=seg(p,.32,1);F.style.transform='scale('+(1+5*q)+')';F.style.opacity=q<.75?1:1-(q-.75)/.25;
+  var c=seg(p,0,.16);C.style.opacity=1-c;C.style.transform='translateY('+(-36*c)+'px)';
+  var sh=Math.max(1,root.scrollHeight-H),bp='0 '+(scrollY/sh*3600)+'px';fl.style.backgroundPosition=bp;ce.style.backgroundPosition=bp;
+  walk.forEach(function(el){var b=el.getBoundingClientRect(),h=Math.min(b.height,H),e=cl((H-b.top)/h),x=cl(-b.top/h);
+    if(x>0){el.style.opacity=1-x;el.style.transform='scale('+(1+.6*x)+')';}else{el.style.opacity=e;el.style.transform='scale('+(.55+.45*e)+')';}});
+  ins.forEach(function(el){if(el._done)return;var b=el.getBoundingClientRect(),e=cl((H-b.top)/Math.min(b.height,H)/.85);
+    el.style.opacity=e;el.style.transform='translateY('+(40*(1-e))+'px) scale('+(.95+.05*e)+')';if(e>=1){el._done=1;el.style.transform='';}});}
+function req(){if(!raf)raf=requestAnimationFrame(draw);}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);draw();
+})();
 /* 책 펼치며 입장 */
 function openBook(a,src){
   var href=a.href;if(reduce){location.href=href;return;}

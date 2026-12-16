@@ -542,6 +542,7 @@ addEventListener('DOMContentLoaded',function(){
     b.textContent=['[스와이 점검]','기기: '+navigator.userAgent.replace(/^Mozilla\/5\.0 /,''),
       '처음 class: '+head0,'지금 class: '+(H.className||'(없음)'),'움직임 끄기 저장값: '+st,
       '동작 줄이기: '+matchMedia('(prefers-reduced-motion: reduce)').matches,'IO 지원: '+('IntersectionObserver' in window),
+      '스크롤 연동 CSS: '+(!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')))+(H.classList.contains('lb-jsfx')?' (스크립트로 대신 움직이는 중)':''),
       '커서 스크립트 실행: '+(H.getAttribute('data-bld')?'예':'아니오'),'커서 지금/최대: '+n+'/'+mx,
       '완성된 칸: '+document.querySelectorAll('.bld-done').length,'오류: '+(errs.length?errs.join(' | '):'없음')].join('\n');}
   f();setInterval(f,400);
