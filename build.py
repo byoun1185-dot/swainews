@@ -780,7 +780,7 @@ BUILD_JS = r"""
 var H=document.documentElement;
 if(!H.classList.contains('bld-on'))return;
 var CARD='.blocks .card,.blocks .num,.blocks .flip,.blocks .prompt,.blocks details,.blocks .b-note,.blocks .b-limits,.blocks .cmp .side,.blocks .step-panel,.toc-card,details.rk,details.dt,.gh-side',TEXT='.cover h1,.blocks .b-text,.blocks .b-title,.blocks .b-list,.sec-head h2,.sec-head p,.blk h2.sh',ALL=CARD+','+TEXT;
-var P=[{n:'Claude',c:'#C6FF3D',f:'#0A0B05'},{n:'편집장',c:'#8B7CFF',f:'#fff'},{n:'SwAI봇',c:'#4CB6FF',f:'#04121D'},{n:'디자이너',c:'#FF5C8A',f:'#fff'},{n:'리서처',c:'#3DFFB4',f:'#04140D'},{n:'인턴',c:'#FFD23D',f:'#1A1400'}];
+var P=[{n:'Claude',c:'#C6FF3D',f:'#0A0B05'},{n:'편집장',c:'#8B7CFF',f:'#fff'},{n:'스와이봇',c:'#4CB6FF',f:'#04121D'},{n:'디자이너',c:'#FF5C8A',f:'#fff'},{n:'리서처',c:'#3DFFB4',f:'#04140D'},{n:'인턴',c:'#FFD23D',f:'#1A1400'}];
 var CARD_L=['카드 배치 중…','레이아웃 잡는 중…','블록 끌어오는 중…'],DONE_L=['완성 ✓','굿굿 ✓','배치 완료 ✓'];
 var layer=document.createElement('div');layer.className='mc-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
 H.setAttribute('data-bld','1');
@@ -1376,13 +1376,13 @@ def vol_no(issue, site):
 
 def masthead(issue, site):
     day = dt.date.fromisoformat(issue["date"])
-    return ('<div class="mast"><span class="mast-brand">SwAI NEWS</span><span class="mast-meta">VOL.%02d · %s %s · %s EDITION</span></div>'
+    return ('<div class="mast"><span class="mast-brand">스와이</span><span class="mast-meta">VOL.%02d · %s %s · %s EDITION</span></div>'
             % (vol_no(issue, site), day.strftime("%Y.%m.%d"), ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")[day.weekday()],
                "DAILY" if issue["type"] == "daily" else "WEEKLY"))
 
 
 def stamp(issue):
-    return ('<div class="stamp" aria-hidden="true"><span>SwAI 도서관</span><b>%s</b><span>%s</span></div>'
+    return ('<div class="stamp" aria-hidden="true"><span>스와이 도서관</span><b>%s</b><span>%s</span></div>'
             % ("입고" if issue["type"] == "daily" else "결산", issue["date"].replace("-", ".")))
 
 
@@ -1435,7 +1435,7 @@ def build_pc(issue, site):
     dots = "".join('<button type="button" class="dot" aria-label="%d번째 장: %s"></button>' % (k + 1, esc(t))
                    for k, t in enumerate(titles))
     body = (
-        '<header class="top"><a href="../../index.html">목록</a><span class="brand">SwAI · %s</span>'
+        '<header class="top"><a href="../../index.html">목록</a><span class="brand">스와이 · %s</span>'
         '<a href="phone.html" data-view="phone">폰으로 보기</a>'
         '<a href="index.html" data-auto>자동으로 보기</a></header>\n%s\n'
         '<main class="deck" id="deck">%s</main>\n'
@@ -1443,7 +1443,7 @@ def build_pc(issue, site):
         '<button type="button" id="next" class="side-btn r" aria-label="다음 장">›</button>\n'
         '<footer class="foot"><nav class="dots" aria-label="장 이동">%s</nav><span id="counter" aria-live="polite"></span></footer>'
         % (esc(d["label"]), ticker(issue), "\n".join(slides), dots))
-    return shell("SwAI NEWS · %s (컴퓨터판)" % d["label"], "pc", CSS_BASE + CSS_PC, body, JS_COMMON + JS_PC + JS_VIEW, HEAD_PC)
+    return shell("스와이 · %s (컴퓨터판)" % d["label"], "pc", CSS_BASE + CSS_PC, body, JS_COMMON + JS_PC + JS_VIEW, HEAD_PC)
 
 
 def build_phone(issue, site):
@@ -1463,7 +1463,7 @@ def build_phone(issue, site):
            render_blocks(s, cx)) for i, s in enumerate(secs))
     body = (
         '<div class="bar"><div class="bar-in"><a class="bar-back" href="../../index.html" aria-label="목록">‹</a>'
-        '<span class="bar-title">SwAI · %s</span>'
+        '<span class="bar-title">스와이 · %s</span>'
         '<button type="button" class="bar-toc" id="tocBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">목차</button></div>%s</div>\n'
         '<dialog id="sheet" aria-label="목차"><div class="sheet-in"><div class="sheet-head"><h2>목차</h2>'
         '<button type="button" class="sheet-close" aria-label="닫기">×</button></div><ol>%s</ol></div></dialog>\n'
@@ -1478,7 +1478,7 @@ def build_phone(issue, site):
            rich(d["intro"]), toc_items, secs_html, end_text(issue), esc(d["label"]),
            end_nav(issue, site, "phone", '<a class="btn grow" href="pc.html" data-view="pc">컴퓨터로 보기</a>'),
            fmt_updated(d.get("updated"))))
-    return shell("SwAI NEWS · %s (폰판)" % d["label"], "phone", CSS_BASE + CSS_PHONE, body, JS_COMMON + JS_PHONE + JS_VIEW, HEAD_PHONE)
+    return shell("스와이 · %s (폰판)" % d["label"], "phone", CSS_BASE + CSS_PHONE, body, JS_COMMON + JS_PHONE + JS_VIEW, HEAD_PHONE)
 
 
 def card_link(issue, text, cls="stretch"):
@@ -1489,13 +1489,13 @@ def build_router(issue):
     d = issue["data"]
     body = (
         '<main style="max-width:480px;margin:20vh auto 0;padding:0 20px;text-align:center">'
-        '<h1 style="font-size:1.25rem">SwAI NEWS · %s</h1>'
+        '<h1 style="font-size:1.25rem">스와이 · %s</h1>'
         '<p style="color:var(--muted)">알맞은 화면으로 가는 중…</p>'
         '<p>안 넘어가면 직접 골라 줘: <a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p>'
         '<noscript><p><a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p></noscript>'
         '</main>' % esc(d["label"]))
     head = DETECT_JS + "\ntry{location.replace((swaiPhone()?'phone.html':'pc.html')+location.hash);}catch(e){}"
-    return shell("SwAI NEWS · %s" % d["label"], "router", CSS_BASE, body, "", head)
+    return shell("스와이 · %s" % d["label"], "router", CSS_BASE, body, "", head)
 
 
 def build_index(site):
@@ -1545,14 +1545,14 @@ def build_index(site):
         return ('<li><a href="#%s"><span class="n">%s</span><span class="t-long">%s</span><span class="t-short">%s</span>%s</a></li>'
                 % (sid, n, long_, short, c))
     nav = ('<nav class="snav" aria-label="바로가기">'
-           '<a class="snav-logo" href="#today"><span class="lg-dot" aria-hidden="true"></span>SwAI<b>NEWS</b></a><ul>'
+           '<a class="snav-logo" href="#today"><span class="lg-dot" aria-hidden="true"></span>스와이</a><ul>'
            + nav_item("today", "01", "오늘 뭐 터짐", "오늘")
            + nav_item("daily", "02", "지난 근황", "지난 근황", len(site.days))
            + nav_item("github", "03", "깃허브 떡상 AI", "깃허브")
            + nav_item("weekly", "04", "한 주 결산", "주간", len(site.weeks))
            + '</ul><div class="snav-set">%s<p class="snav-upd">매일 아침 7시, 따끈하게 올라옴</p></div></nav>' % SW)
     body = ('<section class="zoom" aria-labelledby="zt"><div class="zstage"><div class="zring" aria-hidden="true"></div><div class="zcopy">'
-            '<div class="logo"><span class="lg-dot" aria-hidden="true"></span>SwAI<b>NEWS</b></div>'
+            '<div class="logo"><span class="lg-dot" aria-hidden="true"></span>스와이</div>'
             '<h1 id="zt">AI판 어제도<br><em class="shine">난리자베스</em>였음</h1>'
             '<p>밤새 터진 거 대신 다 봐 둠. 아침 7시에 요약.txt로 던져 줌</p>'
             '<a class="btn primary zgo" href="#today">오늘 근황 레츠고 ↓</a></div>'
@@ -1561,7 +1561,7 @@ def build_index(site):
             '<div class="fset">%s</div>'
             '<p class="foot-note">홈 화면에 박제해 두면 아침마다 알아서 와 있음 ☕</p></main></div>'
             % (nav, "\n".join(secs), SW))
-    return shell("SwAI NEWS · AI판 근황 요약.txt", "index", CSS_BASE + CSS_INDEX, body, DETECT_JS + JS_INDEX)
+    return shell("스와이 · AI판 근황 요약.txt", "index", CSS_BASE + CSS_INDEX, body, DETECT_JS + JS_INDEX)
 
 
 # ----------------------------------------------------------------------------
@@ -1864,34 +1864,34 @@ def build_gh_pc(gh):
         '<main class="gpage"><header class="ghead"><h1>요즘 깃허브에서 떡상한 AI</h1><p>%s 업데이트</p></header>\n'
         '<div class="gtabs" role="tablist" aria-label="순위 기간">%s</div>\n%s</main>'
         % (esc(gh["rank"]["updated"]), gh_tabs_html(), gh_panels(gh, "pc")))
-    return shell("SwAI NEWS · 깃허브 떡상 AI (컴퓨터판)", "pc ghpc", CSS_BASE + CSS_GH + CSS_GH_PC, body,
+    return shell("스와이 · 깃허브 떡상 AI (컴퓨터판)", "pc ghpc", CSS_BASE + CSS_GH + CSS_GH_PC, body,
                  JS_COMMON + JS_GH + JS_VIEW, HEAD_PC)
 
 
 def build_gh_phone(gh):
     body = (
         '<div class="gwrap"><div class="gbar"><a class="gback" href="../index.html" aria-label="목록">‹</a>'
-        '<span class="ttl">SwAI · 깃허브</span></div>\n'
+        '<span class="ttl">스와이 · 깃허브</span></div>\n'
         '<header class="ghead"><h1>요즘 깃허브에서 떡상한 AI</h1><p>%s 업데이트</p></header>\n'
         '<div class="gsw"><a class="btn" href="../index.html">목록</a>'
         '<a class="btn" href="pc.html" data-view="pc">PC 화면으로 보기</a>'
         '<a class="btn" href="index.html" data-auto>자동으로 보기</a></div>\n'
         '<div class="gtabs" role="tablist" aria-label="순위 기간">%s</div>\n<main>%s</main></div>'
         % (esc(gh["rank"]["updated"]), gh_tabs_html(), gh_panels(gh, "phone")))
-    return shell("SwAI NEWS · 깃허브 떡상 AI (폰판)", "phone ghphone", CSS_BASE + CSS_GH + CSS_GH_PHONE, body,
+    return shell("스와이 · 깃허브 떡상 AI (폰판)", "phone ghphone", CSS_BASE + CSS_GH + CSS_GH_PHONE, body,
                  JS_COMMON + JS_GH + JS_VIEW, HEAD_PHONE)
 
 
 def build_gh_router():
     body = (
         '<main style="max-width:480px;margin:20vh auto 0;padding:0 20px;text-align:center">'
-        '<h1 style="font-size:1.25rem">SwAI NEWS · 깃허브 떡상 AI</h1>'
+        '<h1 style="font-size:1.25rem">스와이 · 깃허브 떡상 AI</h1>'
         '<p style="color:var(--muted)">알맞은 화면으로 가는 중…</p>'
         '<p>안 넘어가면 직접 골라 줘: <a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p>'
         '<noscript><p><a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p></noscript>'
         '</main>')
     head = DETECT_JS + "\ntry{location.replace((swaiPhone()?'phone.html':'pc.html')+location.hash);}catch(e){}"
-    return shell("SwAI NEWS · 깃허브 떡상 AI", "router", CSS_BASE, body, "", head)
+    return shell("스와이 · 깃허브 떡상 AI", "router", CSS_BASE, body, "", head)
 
 
 def gh_index_card(gh):
