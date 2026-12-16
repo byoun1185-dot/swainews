@@ -1409,13 +1409,13 @@ def vol_no(issue, site):
 
 def masthead(issue, site):
     day = dt.date.fromisoformat(issue["date"])
-    return ('<div class="mast"><span class="mast-brand">스와이</span><span class="mast-meta">VOL.%02d · %s %s · %s EDITION</span></div>'
+    return ('<div class="mast"><span class="mast-brand">SwAI</span><span class="mast-meta">VOL.%02d · %s %s · %s EDITION</span></div>'
             % (vol_no(issue, site), day.strftime("%Y.%m.%d"), ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")[day.weekday()],
                "DAILY" if issue["type"] == "daily" else "WEEKLY"))
 
 
 def stamp(issue):
-    return ('<div class="stamp" aria-hidden="true"><span>스와이 도서관</span><b>%s</b><span>%s</span></div>'
+    return ('<div class="stamp" aria-hidden="true"><span>SwAI 도서관</span><b>%s</b><span>%s</span></div>'
             % ("입고" if issue["type"] == "daily" else "결산", issue["date"].replace("-", ".")))
 
 
@@ -1581,14 +1581,14 @@ def build_index(site):
         return ('<li><a href="#%s"><span class="n">%s</span><span class="t-long">%s</span><span class="t-short">%s</span>%s</a></li>'
                 % (sid, n, long_, short, c))
     nav = ('<nav class="snav" aria-label="바로가기">'
-           '<a class="snav-logo" href="#today"><span class="lg-dot" aria-hidden="true"></span>스와이</a><ul>'
+           '<a class="snav-logo" href="#today"><span class="lg-dot" aria-hidden="true"></span><span>Sw<b>AI</b></span></a><ul>'
            + nav_item("today", "01", "오늘 뭐 터짐", "오늘")
            + nav_item("daily", "02", "지난 근황", "지난 근황", len(site.days))
            + nav_item("github", "03", "깃허브 떡상 AI", "깃허브")
            + nav_item("weekly", "04", "한 주 결산", "주간", len(site.weeks))
            + '</ul><div class="snav-set">%s<p class="snav-upd">매일 아침 7시, 따끈하게 올라옴</p></div></nav>' % SW)
     body = ('<section class="zoom" aria-labelledby="zt"><div class="zstage"><div class="zring" aria-hidden="true"></div><div class="zcopy">'
-            '<div class="logo"><span class="lg-dot" aria-hidden="true"></span>스와이</div>'
+            '<div class="logo"><span class="lg-dot" aria-hidden="true"></span><span>Sw<b>AI</b></span></div>'
             '<h1 id="zt">AI판 어제도<br><em class="shine">난리자베스</em>였음</h1>'
             '<p>밤새 터진 거 대신 다 봐 둠. 아침 7시에 요약.txt로 던져 줌</p>'
             '<a class="btn primary zgo" href="#today">오늘 근황 레츠고 ↓</a></div>'
