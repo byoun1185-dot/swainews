@@ -1,0 +1,214 @@
+"""3D 도서관 첫 화면 시안 → lab/library.html
+
+build.py 가 만든 Site 와 build 모듈(B)을 받아 HTML 한 장을 돌려준다.
+3D 장면(Three.js)은 lab/library3d.js 가 그린다. 이 파일은 스크롤 정거장과 실제 소식 카드만 만든다.
+정거장: 정문(문 열고 입장) → 사서 데스크(검은 고양이 사서, 일간/주간) → 인기 대출 게시판(깃허브 떡상)
+       → 서가(지난 호 책장 + 목차 서랍).
+실패해도 매일 빌드를 막지 않도록 build.py 쪽에서 try 로 감싸 부른다.
+"""
+import json
+import re
+
+P = "../"  # lab/ 아래에 놓이므로 사이트 루트로 한 칸 올라감
+THREE = "https://cdn.jsdelivr.net/npm/three@0.170.0/"
+PINS = ("#FF5D8F", "#5FD4FF", "#FFD36B", "#C6FF3D", "#8B7CFF")
+
+
+def _up(html_text):
+    return re.sub(r'href="(days|weeks|github)/', r'href="%s\1/' % P, html_text)
+
+
+def _first_sentence(s):
+    return re.split(r"(?<=[.!?。])\s+|(?<=임\.)\s*|(?<=음\.)\s*", s.strip(), maxsplit=1)[0]
+
+
+def _issue_panel(B, it, pid, tid, hidden):
+    d = it["data"]
+    lis = "".join("<li>%s<span>%s</span></li>" % (B.dot_html(s["tag"]), B.rich(s["title"])) for s in d["sections"])
+    wk = it["type"] == "weekly"
+    ck = ("주간 · %s · %s" % (d["label"], d["covers"])) if wk else ("일간 · %s · %s 소식" % (d["label"], d["covers"]))
+    return ('<div class="l3-pnl" role="tabpanel" id="%s" aria-labelledby="%s"%s><p class="l3-ck">%s</p><h3>%s</h3><ul class="l3-li">%s</ul>'
+            '<a class="l3-open" href="%s%s/%s/index.html">펼쳐 보기 →</a></div>'
+            % (pid, tid, " hidden" if hidden else "", B.esc(ck), B.rich(d["theme"]), lis, P, it["kind"], it["date"]))
+
+
+CSS = r"""
+html{scroll-behavior:smooth}
+body.router{background:#120c08}
+#l3-cv{position:fixed;inset:0;width:100vw;height:100svh;display:block;z-index:0}
+#l3-load{position:fixed;inset:0;display:grid;place-items:center;z-index:1;color:var(--muted);font:600 .875rem var(--mono);background:radial-gradient(120% 90% at 50% 40%,#22301c,#0b0f08);transition:opacity .7s}
+#l3-load.off{opacity:0;pointer-events:none}
+.l3{position:relative;z-index:2}
+.l3-stop{position:relative;height:170svh}
+.l3-stop:not(.last){touch-action:pan-y}
+.l3-stop.last{height:auto;min-height:100svh}
+.l3-stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(18px,4vw) max(22px,env(safe-area-inset-bottom));pointer-events:none}
+.l3-stop.last .l3-stick{position:relative;height:auto;min-height:100svh}
+.l3-card{pointer-events:auto;width:min(440px,100%);background:rgba(14,12,20,.78);border:1px solid rgba(255,255,255,.1);border-radius:22px;
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 20px 60px -20px rgba(0,0,0,.7);
+  transition:opacity .45s,translate .45s;overflow:hidden}
+.l3-stop.away .l3-card,.l3-stop.away .l3-hero{opacity:0;translate:0 24px;pointer-events:none}
+.l3-hd{padding:16px 18px 0;margin:0;font:700 1.125rem/1.3 var(--disp,inherit);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.l3-hd small{font:600 .75rem var(--mono);color:var(--muted);letter-spacing:.04em}
+.l3-hd .f{font:700 .75rem var(--mono);color:#0A0B05;background:var(--accent);border-radius:6px;padding:3px 6px}
+/* 정문 */
+.l3-hero{pointer-events:auto;align-self:flex-start;margin:0 0 auto;padding-top:max(70px,12svh);max-width:560px;transition:opacity .5s,translate .5s;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.l3-kick{display:inline-flex;align-items:center;gap:8px;font:700 .75rem var(--mono);letter-spacing:.14em;color:var(--accent);background:rgba(10,12,8,.55);padding:7px 11px;border-radius:999px;margin:0}
+.l3-hero h1{font:700 clamp(2.1rem,7vw,4rem)/1.05 var(--disp,inherit);letter-spacing:-.03em;margin:14px 0 10px;color:#fff}
+.l3-hero h1 em{font-style:normal;color:var(--accent)}
+.l3-hero p{margin:0 0 18px;color:#EDEAF8;font-size:1.0625rem}
+.l3-enter{display:inline-flex;gap:8px;align-items:center;text-decoration:none;background:var(--accent);color:#0A0B05;font-weight:800;border-radius:999px;padding:12px 20px}
+.l3-scroll{pointer-events:none;align-self:center;font:600 .75rem var(--mono);letter-spacing:.12em;color:#fff;opacity:.85;margin-bottom:8px;animation:l3-b 1.6s ease-in-out infinite}
+@keyframes l3-b{50%{translate:0 6px}}
+/* 사서 말풍선 (3D 고양이 머리 위) */
+#l3-say{position:fixed;left:0;top:0;z-index:3;transform:translate(-50%,-100%);max-width:min(280px,72vw);background:#FFFDF2;color:#1A1424;
+  font-weight:800;font-size:.9375rem;line-height:1.4;padding:10px 14px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:opacity .3s;pointer-events:none}
+#l3-say::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#FFFDF2}
+#l3-say.on{opacity:1}
+/* 일간/주간 탭 */
+.l3-tabs{display:flex;border-bottom:1px solid var(--line);margin-top:10px}
+.l3-tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;background:none;color:var(--muted);font:inherit;font-weight:800;cursor:pointer;position:relative;touch-action:manipulation}
+.l3-tabs button small{font:600 .6875rem var(--mono)}
+.l3-tabs button[aria-selected=true]{color:var(--text)}
+.l3-tabs button[aria-selected=true]::after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:2px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.l3-tabs button:disabled{opacity:.4;cursor:not-allowed}
+.l3-pnl{padding:14px 18px 18px;display:grid;gap:9px}
+.l3-pnl[hidden]{display:none}
+.l3-ck{font:600 .75rem var(--mono);color:var(--accent);letter-spacing:.06em;margin:0}
+.l3-pnl h3{margin:0;font-size:1.125rem;line-height:1.4}
+.l3-li{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.l3-li li{display:flex;gap:10px;align-items:baseline;color:#C9C9D6;font-size:.9063rem;line-height:1.45}
+.l3-open{justify-self:start;text-decoration:none;background:var(--accent);color:#0A0B05;font-weight:800;border-radius:999px;padding:10px 18px;font-size:.9375rem;margin-top:4px}
+.l3-ways{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 16px}
+.l3-way{pointer-events:auto;text-decoration:none;color:var(--text);font-weight:700;font-size:.875rem;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:8px 13px}
+/* 게시판 */
+.l3-notes{list-style:none;margin:0;padding:12px 18px 6px;display:grid;gap:6px}
+.l3-notes a{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;text-decoration:none;color:var(--text);padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04)}
+.l3-notes .rk{font:800 .875rem var(--mono);color:var(--pin)}
+.l3-notes b{font-size:.9375rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l3-notes .stv{font:600 .75rem var(--mono);color:var(--muted)}
+.l3-notes p{grid-column:2/4;margin:0;color:#B9B8C8;font-size:.8125rem;line-height:1.4}
+/* 서가 */
+.l3-stacks .l3-card{width:min(1000px,100%);margin:0 auto}
+.l3-stacks .l3-in{padding:6px 14px 14px}
+.l3-foot{pointer-events:auto;width:min(440px,100%);margin:14px auto 0;display:grid;gap:8px;text-align:center;color:var(--muted);font-size:.8125rem;
+  background:rgba(14,12,20,.7);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px 16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.l3-foot p{margin:0}
+.l3-foot a{color:var(--text)}
+/* 안내 점 */
+.l3-guide{position:fixed;z-index:4;right:max(12px,env(safe-area-inset-right));top:50%;translate:0 -50%;display:grid;gap:6px;margin:0;padding:8px;list-style:none;
+  background:rgba(14,12,20,.6);border:1px solid rgba(255,255,255,.08);border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.l3-guide a{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;text-decoration:none;font-size:1rem;opacity:.55;transition:opacity .2s,background .2s}
+.l3-guide a[aria-current]{opacity:1;background:rgba(198,255,61,.18);box-shadow:inset 0 0 0 1px var(--accent)}
+.l3-guide a:focus-visible,.l3-way:focus-visible,.l3-open:focus-visible,.l3-enter:focus-visible,.l3-tabs button:focus-visible,.l3-notes a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:767px){
+  .l3-guide{top:auto;bottom:auto;top:max(10px,env(safe-area-inset-top));right:50%;translate:50% 0;display:flex}
+  .l3-guide a{width:32px;height:32px}
+  .l3-hero{padding-top:max(76px,14svh)}
+  .l3-card{width:100%}
+  .l3-desk .l3-card .l3-li li:nth-child(n+3){display:none}
+  .l3-notes p{display:none}
+  .l3-stop.last .l3-stick{padding-top:64px}
+}
+@media (min-width:768px){ .l3-board .l3-stick{align-items:flex-end} }
+/* WebGL 없거나 3D 실패: 카드만 차례로 */
+html.l3-nogl #l3-cv,html.l3-nogl #l3-load{display:none}
+html.l3-nogl .l3-stop{height:auto}
+html.l3-nogl .l3-stick{position:relative;height:auto;padding-top:24px}
+html.l3-nogl .l3-stop.away .l3-card,html.l3-nogl .l3-stop.away .l3-hero{opacity:1;translate:none}
+@media (prefers-reduced-motion:reduce){.l3-scroll{animation:none}html{scroll-behavior:auto}}
+"""
+
+JS = r"""
+(function(){
+var H=document.documentElement;
+/* 배경 움직임 스위치 */
+var sws=document.querySelectorAll('.mswitch');
+function sync(){var on=!H.classList.contains('still');Array.prototype.forEach.call(sws,function(b){b.setAttribute('aria-checked',on?'true':'false');});}
+Array.prototype.forEach.call(sws,function(b){b.addEventListener('click',function(){var st=H.classList.toggle('still');try{localStorage.setItem('swai.still',st?'1':'0');}catch(e){}sync();});});
+sync();
+/* 기기에 맞는 화면으로 바로 연결 */
+try{var ph=swaiPhone();Array.prototype.forEach.call(document.querySelectorAll('a[href$="/index.html"]'),function(a){var h=a.getAttribute('href');if(/^\.\.\/(days|weeks)\//.test(h))a.setAttribute('href',h.replace(/index\.html$/,ph?'phone.html':'pc.html'));});}catch(e){}
+/* 일간/주간 탭 */
+var tabs=[].slice.call(document.querySelectorAll('.l3-tabs [role=tab]'));
+function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+tabs.forEach(function(t,k){t.addEventListener('click',function(){if(!t.disabled)pick(t);});
+  t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();
+    var n=tabs[(k+d+tabs.length)%tabs.length];if(n.disabled)return;pick(n);n.focus();});});
+/* 3D 장면 준비가 6초 안에 안 되면 카드만 보여 줌 */
+setTimeout(function(){if(!window.__l3ready){H.classList.add('l3-nogl');}},6000);
+})();
+"""
+
+
+def build_library(B, site):
+    days, weeks = list(site.days), list(site.weeks)
+    today = days[-1] if days else None
+    week = weeks[-1] if weeks else None
+
+    # 사서 데스크: 일간/주간 고르는 카드
+    if today or week:
+        first = today or week
+        t_d = ('<button type="button" role="tab" id="l3-t-d" aria-controls="l3-p-d" aria-selected="%s"%s%s>📰 일간 <small>%s</small></button>'
+               % ("true" if today else "false", "" if today else " disabled", "" if today else ' tabindex="-1"',
+                  B.esc(today["data"]["label"]) if today else "없음"))
+        t_w = ('<button type="button" role="tab" id="l3-t-w" aria-controls="l3-p-w" aria-selected="%s" tabindex="%s"%s>🗓 주간 <small>%s</small></button>'
+               % ("true" if first is week else "false", "0" if first is week else "-1", "" if week else " disabled",
+                  B.esc(week["data"]["label"]) if week else "아직 없음"))
+        panels = (_issue_panel(B, today, "l3-p-d", "l3-t-d", False) if today else '<div class="l3-pnl" role="tabpanel" id="l3-p-d" aria-labelledby="l3-t-d" hidden></div>')
+        panels += (_issue_panel(B, week, "l3-p-w", "l3-t-w", first is not week) if week else '<div class="l3-pnl" role="tabpanel" id="l3-p-w" aria-labelledby="l3-t-w" hidden></div>')
+        desk = '<div class="l3-tabs" role="tablist" aria-label="뭐 읽을지 고르기">%s%s</div>%s' % (t_d, t_w, panels)
+        say = "어서 와냥! 오늘 뭐 읽을래?"
+    else:
+        desk = '<p class="l3-pnl">아직 입고된 호 없음</p>'
+        say = "아직 입고된 책이 없다냥… 내일 아침 7시에 다시 와!"
+
+    # 인기 대출 게시판: 깃허브 오늘 TOP 5 (3D 게시판 메모에도 같은 데이터)
+    notes, gh = "", []
+    if site.gh:
+        repos = site.gh["repos"]
+        for k, it in enumerate(site.gh["rank"]["daily"]["items"][:5]):
+            body = repos.get(it["name"], {}).get("body", "")
+            gh.append({"n": it["name"], "v": it["value"]})
+            notes += ('<li><a href="%sgithub/index.html" style="--pin:%s"><span class="rk">%d</span><b>%s</b>'
+                      '<span class="stv">%s</span><p>%s</p></a></li>'
+                      % (P, PINS[k % len(PINS)], k + 1, B.esc(it["name"]), B.esc(it["value"]), B.esc(_first_sentence(body))))
+    board = ('<ol class="l3-notes">%s</ol>' % notes) if notes else '<p class="l3-pnl">%s</p>' % B.esc(B.GH_EMPTY)
+
+    shelf = _up(B.shelf_html(site))
+    npast = len(B.past_issues(site))
+    SW = ('<button type="button" class="mswitch" role="switch" aria-checked="true">'
+          '<span class="sw-l">배경 움직임</span><span class="sw-t" aria-hidden="true"><i></i></span></button>')
+    data = json.dumps({"gh": gh, "say": say, "npast": npast}, ensure_ascii=False).replace("</", "<\\/")
+
+    body = (
+        '<canvas id="l3-cv" aria-hidden="true"></canvas><div id="l3-load">도서관 불 켜는 중…</div>'
+        '<div id="l3-say" role="status" aria-live="polite"></div>'
+        '<nav aria-label="관내 안내"><ol class="l3-guide">'
+        '<li><a href="#door" aria-label="정문" title="정문">🚪</a></li><li><a href="#desk" aria-label="사서 데스크" title="사서 데스크">🐈‍⬛</a></li>'
+        '<li><a href="#board" aria-label="인기 대출 게시판" title="인기 대출 게시판">🔥</a></li><li><a href="#stacks" aria-label="서가 · 지난 호" title="서가 · 지난 호">📚</a></li></ol></nav>'
+        '<main class="l3">'
+        '<section class="l3-stop l3-door" id="door" data-stop="0" aria-labelledby="l3-h"><div class="l3-stick">'
+        '<div class="l3-hero"><p class="l3-kick"><span>Sw<b>AI</b> 도서관 · 24시 운영</span></p>'
+        '<h1 id="l3-h">AI판 소식,<br>다 여기 <em>꽂혀 있음</em></h1>'
+        '<p>밤새 터진 건 고양이 사서가 아침 7시에 입고해 둠. 내리면 문 열림 🚪</p>'
+        '<a class="l3-enter" href="#desk">문 열고 입장 ↓</a></div>'
+        '<p class="l3-scroll" aria-hidden="true">SCROLL ↓</p></div></section>'
+        '<section class="l3-stop l3-desk" id="desk" data-stop="1" aria-labelledby="l3-h1"><div class="l3-stick"><div class="l3-card">'
+        '<h2 class="l3-hd" id="l3-h1"><span class="f">1F</span>사서 데스크<small>고양이 누르면 대답함</small></h2>%s'
+        '<div class="l3-ways"><a class="l3-way" href="#board">🔥 깃허브 떡상</a><a class="l3-way" href="#stacks">📚 지난 호 %d권</a></div>'
+        '</div></div></section>'
+        '<section class="l3-stop l3-board" id="board" data-stop="2" aria-labelledby="l3-h2"><div class="l3-stick"><div class="l3-card">'
+        '<h2 class="l3-hd" id="l3-h2"><span class="f">2F</span>인기 대출 게시판<small>깃허브 오늘 떡상 AI</small></h2>%s'
+        '<div class="l3-ways"><a class="l3-way" href="%sgithub/index.html">순위 전체 구경 ㄱㄱ →</a></div>'
+        '</div></div></section>'
+        '<section class="l3-stop l3-stacks last" id="stacks" data-stop="3" aria-labelledby="l3-h3"><div class="l3-stick"><div class="l3-card">'
+        '<h2 class="l3-hd" id="l3-h3"><span class="f">3F</span>서가 · 지난 호<small>%d권 입고</small></h2><div class="l3-in">%s</div></div>'
+        '<div class="l3-foot">%s<p>🧪 3D 시험용 화면 · <a href="%s">지금 첫 화면 보기</a></p></div>'
+        '</div></section>'
+        '</main>'
+        '<script id="l3-data" type="application/json">%s</script>'
+        '<script type="importmap">{"imports":{"three":"%sbuild/three.module.js","three/addons/":"%sexamples/jsm/"}}</script>'
+        '<script type="module" src="library3d.js"></script>'
+        % (desk, npast, board, P, npast, shelf, SW, P, data, THREE, THREE))
+    return B.shell("스와이 · 3D 도서관 (시험용)", "router", B.CSS_BASE + B.CSS_SHELF + CSS, body, B.DETECT_JS + JS + B.JS_SHELF)
