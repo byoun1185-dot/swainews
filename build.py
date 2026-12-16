@@ -2125,6 +2125,12 @@ def main(argv=None):
         write(gd / "phone.html", build_gh_phone(gh))
         write(gd / "index.html", build_gh_router())
     write(root / "index.html", build_index(site))
+    try:  # 도서관 첫 화면 시안(lab/library.html). 실패해도 매일 빌드는 계속
+        import library
+        (root / "lab").mkdir(exist_ok=True)
+        write(root / "lab" / "library.html", library.build_library(sys.modules[__name__], site))
+    except Exception as ex:  # noqa: BLE001
+        print("경고: 도서관 시안 생성 건너뜀: %s" % ex, file=sys.stderr)
     print("완료: 일간 %d개, 주간 %d개%s -> %s" % (len(site.days), len(site.weeks),
                                           ", GitHub 순위 페이지" if gh else "", root))
     return 0
