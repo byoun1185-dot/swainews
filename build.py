@@ -1743,7 +1743,8 @@ def build_index(site):
             '<div class="logo"><span class="lg-dot" aria-hidden="true"></span><span>Sw<b>AI</b></span></div>'
             '<h1 id="zt">AI판 어제도<br><em class="shine">난리자베스</em>였음</h1>'
             '<p>밤새 터진 거 대신 다 봐 둠. 아침 7시에 요약.txt로 던져 줌</p>'
-            '<a class="btn primary zgo" href="#today">오늘 근황 레츠고 ↓</a></div>'
+            '<a class="btn primary zgo" href="#today">오늘 근황 레츠고 ↓</a>'
+            '<p style="margin:14px 0 0"><a href="lab/library.html" style="color:var(--accent);font-weight:700;font-size:.875rem">🧪 새 도서관 첫 화면 미리보기 (시험용) →</a></p></div>'
             '<div class="zhint" aria-hidden="true"><span></span>내리면 시작함</div></div></section>'
             '<div class="shell" id="main">%s<main class="smain">%s'
             '<div class="fset">%s</div>'
@@ -2093,6 +2094,21 @@ def gh_index_card(gh):
             '<a class="stretch ghgo" href="github/index.html">순위 전체 구경 ㄱㄱ →</a></div>' % mini)
 
 
+def build_404():
+    """없는 주소용. 이 파일이 있으면 Cloudflare Pages가 엉뚱한 주소에 첫 화면을 대신 보여 주지 않는다.
+    어느 주소에서든 열리므로 링크는 사이트 루트 기준(/)으로, GitHub Pages 예비 주소면 /swainews 를 붙인다."""
+    body = ('<main style="max-width:520px;margin:18vh auto 0;padding:0 20px;text-align:center">'
+            '<p style="font-family:var(--disp);letter-spacing:.1em;color:var(--accent);margin:0 0 10px">404 · 없는 페이지</p>'
+            '<h1 style="font-size:clamp(1.5rem,5vw,2.25rem);margin:0 0 12px">여긴 아무것도 안 꽂혀 있음 📭</h1>'
+            '<p style="color:var(--muted);margin:0 0 24px">주소가 한 글자 틀렸을 수도 있음. 아래에서 골라 가기</p>'
+            '<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'
+            '<a class="btn primary" data-root href="/">첫 화면으로</a>'
+            '<a class="btn" data-root href="/lab/library.html">🧪 도서관 시안 보기</a></p></main>')
+    js = ("(function(){var pre=/github\\.io$/.test(location.hostname)?'/swainews':'';"
+          "Array.prototype.forEach.call(document.querySelectorAll('a[data-root]'),function(a){a.setAttribute('href',pre+a.getAttribute('href'));});})();")
+    return shell("스와이 · 없는 페이지", "router", CSS_BASE, body, js)
+
+
 def write(path, text):
     path.write_text(text, encoding="utf-8", newline="\n")
 
@@ -2126,6 +2142,7 @@ def main(argv=None):
         write(gd / "phone.html", build_gh_phone(gh))
         write(gd / "index.html", build_gh_router())
     write(root / "index.html", build_index(site))
+    write(root / "404.html", build_404())
     try:  # 도서관 첫 화면 시안(lab/library.html). 실패해도 매일 빌드는 계속
         import library
         (root / "lab").mkdir(exist_ok=True)
