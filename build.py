@@ -775,7 +775,7 @@ body.phone .gtab[aria-selected=true]{background:var(--accent);color:var(--on-acc
 """
 
 STILL_JS = "try{if(localStorage.getItem('swai.still')==='1')document.documentElement.classList.add('still');}catch(e){}" + \
-    "try{var H=document.documentElement;if(!H.classList.contains('still')&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){H.classList.add('bld-on');" \
+    "try{var H=document.documentElement;if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){H.classList.add('bld-on');" \
     "addEventListener('load',function(){setTimeout(function(){if(!H.hasAttribute('data-bld'))H.classList.remove('bld-on');},1500);});}}catch(e){}"
 
 DBG_JS = r"""
