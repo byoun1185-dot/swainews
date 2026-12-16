@@ -528,6 +528,25 @@ body.phone .mc{scale:.86;transform-origin:0 0}
 @keyframes mc-blink{50%{opacity:0}}
 </style>
 <script>try{if(localStorage.getItem('swai.still')==='1')document.documentElement.classList.add('still');}catch(e){}try{var H=document.documentElement;if(!H.classList.contains('still')&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){H.classList.add('bld-on');addEventListener('load',function(){setTimeout(function(){if(!H.hasAttribute('data-bld'))H.classList.remove('bld-on');},1500);});}}catch(e){}
+
+if(/[?&]dbg/.test(location.search)){(function(){
+var H=document.documentElement,errs=[],mx=0,head0=H.className||'(없음)';
+addEventListener('error',function(e){errs.push((e.message||'error')+(e.lineno?' @'+e.lineno:''));});
+addEventListener('unhandledrejection',function(e){var r=e.reason;errs.push('promise: '+(r&&r.message||r));});
+addEventListener('DOMContentLoaded',function(){
+  var b=document.createElement('pre');
+  b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;margin:0;padding:10px 12px;background:rgba(0,0,0,.9);color:#C6FF3D;font:12px/1.55 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all;border:1px solid #C6FF3D;border-radius:12px;pointer-events:none';
+  document.body.appendChild(b);
+  function f(){var n=document.querySelectorAll('.mc').length;if(n>mx)mx=n;var st;try{st=localStorage.getItem('swai.still');}catch(e){st='읽기 실패';}
+    b.textContent=['[스와이 점검]','기기: '+navigator.userAgent.replace(/^Mozilla\/5\.0 /,''),
+      '처음 class: '+head0,'지금 class: '+(H.className||'(없음)'),'움직임 끄기 저장값: '+st,
+      '동작 줄이기: '+matchMedia('(prefers-reduced-motion: reduce)').matches,'IO 지원: '+('IntersectionObserver' in window),
+      '커서 스크립트 실행: '+(H.getAttribute('data-bld')?'예':'아니오'),'커서 지금/최대: '+n+'/'+mx,
+      '완성된 칸: '+document.querySelectorAll('.bld-done').length,'오류: '+(errs.length?errs.join(' | '):'없음')].join('\n');}
+  f();setInterval(f,400);
+});
+})();}
+
 function swaiPhone(){
 var p=null;try{p=localStorage.getItem('swai.view');}catch(e){}
 if(p==='phone')return true;if(p==='pc')return false;
@@ -681,7 +700,8 @@ var sel='.cardx,.rowx,.toc-card,.card,details.rk,details.dt,.toc a,.prompt,.num'
 document.addEventListener('pointermove',function(e){var t=e.target;if(!t||!t.closest)return;var el=t.closest(sel);if(!el)return;
 var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');},{passive:true});
 })();
-
+</script>
+<script>
 (function(){
 var H=document.documentElement;
 if(!H.classList.contains('bld-on'))return;

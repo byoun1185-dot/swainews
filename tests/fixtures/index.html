@@ -518,7 +518,26 @@ body.phone .mc{scale:.86;transform-origin:0 0}
 .mc-caret.blink{animation:mc-blink .5s steps(1) 3}
 @keyframes mc-blink{50%{opacity:0}}
 </style>
-<script>try{if(localStorage.getItem('swai.still')==='1')document.documentElement.classList.add('still');}catch(e){}try{var H=document.documentElement;if(!H.classList.contains('still')&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){H.classList.add('bld-on');addEventListener('load',function(){setTimeout(function(){if(!H.hasAttribute('data-bld'))H.classList.remove('bld-on');},1500);});}}catch(e){}</script>
+<script>try{if(localStorage.getItem('swai.still')==='1')document.documentElement.classList.add('still');}catch(e){}try{var H=document.documentElement;if(!H.classList.contains('still')&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){H.classList.add('bld-on');addEventListener('load',function(){setTimeout(function(){if(!H.hasAttribute('data-bld'))H.classList.remove('bld-on');},1500);});}}catch(e){}
+
+if(/[?&]dbg/.test(location.search)){(function(){
+var H=document.documentElement,errs=[],mx=0,head0=H.className||'(없음)';
+addEventListener('error',function(e){errs.push((e.message||'error')+(e.lineno?' @'+e.lineno:''));});
+addEventListener('unhandledrejection',function(e){var r=e.reason;errs.push('promise: '+(r&&r.message||r));});
+addEventListener('DOMContentLoaded',function(){
+  var b=document.createElement('pre');
+  b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;margin:0;padding:10px 12px;background:rgba(0,0,0,.9);color:#C6FF3D;font:12px/1.55 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all;border:1px solid #C6FF3D;border-radius:12px;pointer-events:none';
+  document.body.appendChild(b);
+  function f(){var n=document.querySelectorAll('.mc').length;if(n>mx)mx=n;var st;try{st=localStorage.getItem('swai.still');}catch(e){st='읽기 실패';}
+    b.textContent=['[스와이 점검]','기기: '+navigator.userAgent.replace(/^Mozilla\/5\.0 /,''),
+      '처음 class: '+head0,'지금 class: '+(H.className||'(없음)'),'움직임 끄기 저장값: '+st,
+      '동작 줄이기: '+matchMedia('(prefers-reduced-motion: reduce)').matches,'IO 지원: '+('IntersectionObserver' in window),
+      '커서 스크립트 실행: '+(H.getAttribute('data-bld')?'예':'아니오'),'커서 지금/최대: '+n+'/'+mx,
+      '완성된 칸: '+document.querySelectorAll('.bld-done').length,'오류: '+(errs.length?errs.join(' | '):'없음')].join('\n');}
+  f();setInterval(f,400);
+});
+})();}
+</script>
 </head>
 <body class="index">
 <section class="zoom" aria-labelledby="zt"><div class="zstage"><div class="zring" aria-hidden="true"></div><div class="zcopy"><div class="logo"><span class="lg-dot" aria-hidden="true"></span>스와이</div><h1 id="zt">AI판 어제도<br><em class="shine">난리자베스</em>였음</h1><p>밤새 터진 거 대신 다 봐 둠. 아침 7시에 요약.txt로 던져 줌</p><a class="btn primary zgo" href="#today">오늘 근황 레츠고 ↓</a></div><div class="zhint" aria-hidden="true"><span></span>내리면 시작함</div></div></section><div class="shell" id="main"><nav class="snav" aria-label="바로가기"><a class="snav-logo" href="#today"><span class="lg-dot" aria-hidden="true"></span>스와이</a><ul><li><a href="#today"><span class="n">01</span><span class="t-long">오늘 뭐 터짐</span><span class="t-short">오늘</span></a></li><li><a href="#daily"><span class="n">02</span><span class="t-long">지난 근황</span><span class="t-short">지난 근황</span><span class="c">2</span></a></li><li><a href="#github"><span class="n">03</span><span class="t-long">깃허브 떡상 AI</span><span class="t-short">깃허브</span></a></li><li><a href="#weekly"><span class="n">04</span><span class="t-long">한 주 결산</span><span class="t-short">주간</span><span class="c">1</span></a></li></ul><div class="snav-set"><button type="button" class="mswitch" role="switch" aria-checked="true"><span class="sw-l">배경 움직임</span><span class="sw-t" aria-hidden="true"><i></i></span></button><p class="snav-upd">매일 아침 7시, 따끈하게 올라옴</p></div></nav><main class="smain"><section class="blk" id="today" aria-labelledby="h-today"><h2 class="sh" id="h-today"><span class="n">01</span>오늘 뭐 터짐</h2><div class="cardx today"><div class="lab">12월 12일 (토) · 12/11 소식</div><a class="stretch" href="days/2026-12-12/index.html">예시: 습관을 바꾸는 작은 요령 (예시 데이터입니다)</a><ul class="mini"><li><i class="tdot" style="--tc:#B98CFF" aria-hidden="true"></i><span>예시: 예전 습관, 이렇게 바꿔요</span></li><li><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i><span>예시: 설치 순위 10개 중 5개</span></li></ul></div></section>

@@ -778,6 +778,26 @@ STILL_JS = "try{if(localStorage.getItem('swai.still')==='1')document.documentEle
     "try{var H=document.documentElement;if(!H.classList.contains('still')&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){H.classList.add('bld-on');" \
     "addEventListener('load',function(){setTimeout(function(){if(!H.hasAttribute('data-bld'))H.classList.remove('bld-on');},1500);});}}catch(e){}"
 
+DBG_JS = r"""
+if(/[?&]dbg/.test(location.search)){(function(){
+var H=document.documentElement,errs=[],mx=0,head0=H.className||'(없음)';
+addEventListener('error',function(e){errs.push((e.message||'error')+(e.lineno?' @'+e.lineno:''));});
+addEventListener('unhandledrejection',function(e){var r=e.reason;errs.push('promise: '+(r&&r.message||r));});
+addEventListener('DOMContentLoaded',function(){
+  var b=document.createElement('pre');
+  b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;margin:0;padding:10px 12px;background:rgba(0,0,0,.9);color:#C6FF3D;font:12px/1.55 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all;border:1px solid #C6FF3D;border-radius:12px;pointer-events:none';
+  document.body.appendChild(b);
+  function f(){var n=document.querySelectorAll('.mc').length;if(n>mx)mx=n;var st;try{st=localStorage.getItem('swai.still');}catch(e){st='읽기 실패';}
+    b.textContent=['[스와이 점검]','기기: '+navigator.userAgent.replace(/^Mozilla\/5\.0 /,''),
+      '처음 class: '+head0,'지금 class: '+(H.className||'(없음)'),'움직임 끄기 저장값: '+st,
+      '동작 줄이기: '+matchMedia('(prefers-reduced-motion: reduce)').matches,'IO 지원: '+('IntersectionObserver' in window),
+      '커서 스크립트 실행: '+(H.getAttribute('data-bld')?'예':'아니오'),'커서 지금/최대: '+n+'/'+mx,
+      '완성된 칸: '+document.querySelectorAll('.bld-done').length,'오류: '+(errs.length?errs.join(' | '):'없음')].join('\n');}
+  f();setInterval(f,400);
+});
+})();}
+"""
+
 BUILD_JS = r"""
 (function(){
 var H=document.documentElement;
@@ -1280,11 +1300,11 @@ try{var ph=swaiPhone();Array.prototype.forEach.call(document.querySelectorAll('a
 # 페이지 조립
 # ----------------------------------------------------------------------------
 def shell(title, body_class, css, body, js, head=""):
-    head = STILL_JS + ("\n" + head if head else "")
+    head = STILL_JS + "\n" + DBG_JS + ("\n" + head if head else "")
     css = css + CSS_NEON + ("" if body_class == "router" else CSS_FX)
     js = js + ("" if body_class == "router" else SPOT_JS)
     if body_class.split()[0] in ("pc", "phone"):
-        js = js + BUILD_JS
+        js = js + "</script>\n<script>" + BUILD_JS  # 별도 태그: 앞 스크립트 오류가 커서 연출을 막지 않게
     return ("<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
             "<meta name=\"color-scheme\" content=\"dark\">\n<meta name=\"theme-color\" content=\"#09090C\">\n"
