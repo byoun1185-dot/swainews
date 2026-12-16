@@ -29,6 +29,7 @@ h1{font:700 clamp(24px,4.6vw,38px)/1.15 "Space Grotesk",system-ui,sans-serif;mar
 #bubble.on{opacity:1}
 #loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font:500 14px "JetBrains Mono",monospace;z-index:1;transition:opacity .6s}
 #loading.off{opacity:0;pointer-events:none}
+@media (pointer:coarse){#stage{height:86svh;min-height:520px}#stage canvas{touch-action:none}}
 .info{max-width:760px;margin:0 auto;padding:34px 20px 70px;color:var(--mut)}
 .info h2{color:var(--fg);font:700 22px/1.3 "Space Grotesk",system-ui,sans-serif;margin:0 0 10px}
 .info li{margin:4px 0}
@@ -400,10 +401,11 @@ const v = new THREE.Vector3();
 function draw(dt) {
   const t = clock.getElapsedTime(), m = RM ? 0 : 1;
   ptrS.lerp(ptr, RM ? 1 : Math.min(1, dt * 4));
-  cam.position.set(base.x + ptrS.x * 0.9 + Math.sin(t * 0.25) * 0.15 * m, base.y + ptrS.y * 0.35 + Math.sin(t * 0.33) * 0.06 * m, base.z);
-  cam.lookAt(look);
-  head.rotation.y = ptrS.x * 0.45; head.rotation.x = -ptrS.y * 0.18 + Math.sin(t * 0.9) * 0.02 * m; head.rotation.z = Math.sin(t * 0.6) * 0.04 * m;
-  eyes.forEach(e => { e.userData.pupil.position.x = ptrS.x * 0.02; e.userData.pupil.position.y = ptrS.y * 0.02; });
+  const yaw = ptrS.x * 0.42 + Math.sin(t * 0.25) * 0.03 * m, dz = base.z;
+  cam.position.set(Math.sin(yaw) * dz, base.y + ptrS.y * 1.25 + Math.sin(t * 0.33) * 0.06 * m, Math.cos(yaw) * dz * 0.92 + dz * 0.08);
+  cam.lookAt(look.x - ptrS.x * 0.25, look.y - ptrS.y * 0.25, look.z);
+  head.rotation.y = ptrS.x * 0.6; head.rotation.x = -ptrS.y * 0.25 + Math.sin(t * 0.9) * 0.02 * m; head.rotation.z = Math.sin(t * 0.6) * 0.04 * m;
+  eyes.forEach(e => { e.userData.pupil.position.x = ptrS.x * 0.03; e.userData.pupil.position.y = ptrS.y * 0.03; });
   if (m) {
     if (t > nextBlink) { const k = t - nextBlink; const s = k < 0.07 ? 1 - k / 0.07 : k < 0.14 ? (k - 0.07) / 0.07 : 1; eyes.forEach(e => e.scale.y = Math.max(0.08, s)); if (k > 0.14) nextBlink = t + 2.5 + Math.random() * 3; }
     if (t > nextTwitch) { const k = t - nextTwitch; ears[1].rotation.x = Math.sin(k * 30) * 0.25 * Math.max(0, 1 - k * 3); if (k > 0.4) { ears[1].rotation.x = 0; nextTwitch = t + 4 + Math.random() * 4; } }
