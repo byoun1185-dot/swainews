@@ -377,11 +377,13 @@ def build_library(B, site):
     data = json.dumps({"gh": gh, "say": say, "npast": npast}, ensure_ascii=False).replace("</", "<\\/")
     issues = sorted(days + weeks, key=lambda i: i["date"], reverse=True)[:BOOK_MAX]
     books = json.dumps({"%s/%s" % (i["kind"], i["date"]): _book(B, i) for i in issues}, ensure_ascii=False).replace("</", "<\\/")
-    pre = "".join('<link rel="modulepreload" href="%s%s">' % (THREE, f) for f in ("build/three.module.js", "examples/jsm/postprocessing/EffectComposer.js", "examples/jsm/postprocessing/UnrealBloomPass.js",
+    # modulepreload 는 "three" 이름표가 없는 본체만. 나머지는 'three'를 불러서, 미리 해석되면 이름표 지도보다 먼저 실패할 수 있음
+    # → 내려받기만 미리(preload, 해석 안 함) 해 둠
+    pre = '<link rel="modulepreload" href="%sbuild/three.module.js">' % THREE + "".join('<link rel="preload" as="script" crossorigin href="%s%s">' % (THREE, f) for f in ("examples/jsm/postprocessing/EffectComposer.js", "examples/jsm/postprocessing/UnrealBloomPass.js",
             "examples/jsm/postprocessing/RenderPass.js", "examples/jsm/postprocessing/OutputPass.js", "examples/jsm/postprocessing/Pass.js",
             "examples/jsm/postprocessing/ShaderPass.js", "examples/jsm/postprocessing/MaskPass.js", "examples/jsm/shaders/CopyShader.js",
             "examples/jsm/shaders/LuminosityHighPassShader.js", "examples/jsm/shaders/OutputShader.js",
-            "examples/jsm/geometries/RoundedBoxGeometry.js", "examples/jsm/environments/RoomEnvironment.js")) + '<link rel="modulepreload" href="library3d.js">'
+            "examples/jsm/geometries/RoundedBoxGeometry.js", "examples/jsm/environments/RoomEnvironment.js")) + '<link rel="preload" as="script" crossorigin href="library3d.js">'
     bk = ('<dialog class="bk" id="bk" aria-label="책 미리보기"><div class="bk-book" id="bk-book">'
           '<div class="bk-pg bk-l"><div class="bk-in"></div></div><div class="bk-pg bk-r"><div class="bk-in"></div></div></div>'
           '<div class="bk-bar"><button type="button" class="bk-nav" data-d="-1" aria-label="이전 쪽">‹</button>'
