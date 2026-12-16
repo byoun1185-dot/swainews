@@ -234,7 +234,7 @@ body.phone .gtab[aria-selected=true]{background:var(--accent);color:var(--on-acc
 .gh-side li b{color:var(--accent)}
 .gh-month h3{font-family:var(--disp);letter-spacing:.01em}
 </style>
-<script>try{if(localStorage.getItem('swai.still')==='1')document.documentElement.classList.add('still');}catch(e){}
+<script>try{if(localStorage.getItem('swai.still')==='1')document.documentElement.classList.add('still');}catch(e){}try{var H=document.documentElement;if(!H.classList.contains('still')&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){H.classList.add('bld-on');addEventListener('load',function(){setTimeout(function(){if(!H.hasAttribute('data-bld'))H.classList.remove('bld-on');},1500);});}}catch(e){}
 function swaiPhone(){
 var p=null;try{p=localStorage.getItem('swai.view');}catch(e){}
 if(p==='phone')return true;if(p==='pc')return false;
