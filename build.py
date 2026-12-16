@@ -949,6 +949,27 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
 /* PC 장표 넘김: 안쪽으로 빨려 들어가듯 */
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){body.pc .slide>.slide-in{animation:pc-enter linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}
 @keyframes pc-enter{from{opacity:.15;scale:.96;filter:blur(6px)}to{opacity:1;scale:1;filter:none}}
+/* 책장 넘기기: 윗장이 책등(왼쪽)을 축으로 들리며 넘어가고, 아랫장은 그 그림자가 걷히며 드러남 */
+body.pc .deck{overflow-x:hidden}
+body.pc .slide,body.phone section.sec{position:relative}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+ body.pc .slide,body.phone section.sec{view-timeline:--pg block;transform-origin:0% 100%;z-index:var(--zi,auto);
+  animation:page-turn linear both;animation-timeline:--pg;animation-range:exit 20% exit 100%}
+ body.phone section.sec{animation-range:exit 40% exit 100%}
+ body.pc .slide::after,body.phone section.sec::after{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.2) 38%,rgba(255,255,255,.08) 86%,rgba(255,255,255,.32) 98.6%,rgba(0,0,0,.35));
+  animation:page-shade linear both;animation-timeline:--pg;animation-range:exit 20% exit 100%}
+ body.phone section.sec::after{animation-range:exit 40% exit 100%}
+ body.pc .slide::before,body.phone section.sec::before{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.18) 30%,transparent 60%);
+  animation:page-under linear both;animation-timeline:--pg;animation-range:entry 0% entry 85%}
+}}
+@keyframes page-turn{from{transform:perspective(1600px) rotateY(0deg);background-color:rgba(13,13,18,0);}
+ 10%{background-color:rgba(13,13,18,.97)}
+ 65%{opacity:1}
+ to{transform:perspective(1600px) rotateY(-82deg) translateX(-2%);background-color:rgba(13,13,18,.97);opacity:.15}}
+@keyframes page-shade{to{opacity:1}}
+@keyframes page-under{from{opacity:1}to{opacity:0}}
 @keyframes slide-in{from{opacity:0;scale:1.035;filter:blur(8px)}to{opacity:1;scale:1;filter:blur(0)}}
 /* 폰 읽기 진행 막대 */
 @supports ((animation-timeline:scroll()) and (animation-range:0% 100%)){
@@ -1470,6 +1491,7 @@ def build_pc(issue, site):
         cue = ('<span class="mouse" aria-hidden="true"></span><span class="nx">휠 내리면 다음 장</span><b>%s</b>' % nxt if k == 0
                else '<span class="nx">NEXT</span><b>%s</b><i aria-hidden="true">↓</i>' % nxt)
         slides[k] = slides[k][:-len("</section>")] + '<button type="button" class="next-cue" data-go="%d">%s</button></section>' % (k + 2, cue)
+    slides = [s.replace('<section class="slide"', '<section class="slide" style="--zi:%d"' % (len(slides) - k), 1) for k, s in enumerate(slides)]
     dots = "".join('<button type="button" class="dot" aria-label="%d번째 장: %s"></button>' % (k + 1, esc(t))
                    for k, t in enumerate(titles))
     body = (
@@ -1492,9 +1514,9 @@ def build_phone(issue, site):
         '<li><a href="#%s"><span class="no">%02d</span><span>%s</span></a></li>'
         % (esc(s["id"]), i + 1, rich(s["title"])) for i, s in enumerate(secs))
     secs_html = "\n".join(
-        '<section class="sec" id="%s" aria-labelledby="%s-h"><div class="sec-tab" aria-hidden="true"><span class="secl">SECTION</span>'
+        '<section class="sec" style="--zi:%d" id="%s" aria-labelledby="%s-h"><div class="sec-tab" aria-hidden="true"><span class="secl">SECTION</span>'
         '<b>%02d</b><span class="tt">%s</span><span class="callno">No.%s</span></div>%s<div class="blocks">%s</div></section>'
-        % (esc(s["id"]), esc(s["id"]), i + 1, esc(re.sub(r"[*`]", "", s["title"])), esc(call_no(issue, i)),
+        % (len(secs) - i, esc(s["id"]), esc(s["id"]), i + 1, esc(re.sub(r"[*`]", "", s["title"])), esc(call_no(issue, i)),
            sec_head(i, s, call_no(issue, i)).replace("<h2>", '<h2 id="%s-h">' % esc(s["id"])),
            render_blocks(s, cx)) for i, s in enumerate(secs))
     body = (
