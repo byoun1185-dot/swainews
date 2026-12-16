@@ -137,13 +137,16 @@ details.rk summary{display:grid;grid-template-columns:2rem 1fr minmax(60px,34%) 
 .lab h1{font-family:var(--disp);font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.03em;margin:0 0 6px}
 .lab .lead{color:var(--muted);margin:0 0 26px}
 .opt{border:1px solid var(--line);border-radius:20px;padding:22px 18px 26px;margin:0 0 28px;background:rgba(255,255,255,.025);position:relative;overflow:hidden}
-.opt h2{display:flex;align-items:center;gap:10px;font-size:1.25rem;margin:0 0 4px}
-.opt h2 .ab{font-family:var(--disp);background:var(--accent);color:#0A0B05;border-radius:8px;padding:1px 9px;font-size:.95rem}
-.opt .how{color:var(--muted);font-size:.9375rem;margin:0 0 18px}
-/* A: 가로 책장 */
+.opt .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px}
+.opt h2{font-size:1.25rem;margin:0}
+.opt .how{color:var(--muted);font-size:.9375rem;margin:0 0 6px}
+.tocb{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--accent);color:var(--accent);background:rgba(198,255,61,.07);border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;font-size:.875rem;cursor:pointer;touch-action:manipulation}
+.tocb:hover{background:rgba(198,255,61,.14)}
+.tocb:focus-visible,.navb:focus-visible,.book:focus-visible,.drawer a:focus-visible,.drawer .x:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .shelfwrap{position:relative}
-.shelf{display:flex;align-items:flex-end;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px calc(50% - 32px) 0;scrollbar-width:none;overscroll-behavior-x:contain}
+.shelf{display:flex;align-items:flex-end;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px calc(50% - 32px) 0;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:manipulation}
 .shelf::-webkit-scrollbar{display:none}
+.shelf:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
 .plank{height:12px;margin:0 -18px;border-radius:3px;background:linear-gradient(180deg,#26203F,#15121F);box-shadow:0 0 0 1px rgba(139,124,255,.35),0 10px 30px -8px rgba(139,124,255,.55)}
 .book{flex:none;scroll-snap-align:center;width:64px;height:var(--h);border-radius:6px 6px 3px 3px;position:relative;text-decoration:none;color:var(--text);
  background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 22%,rgba(0,0,0,.25) 90%),color-mix(in srgb,var(--c) 22%,#121218);
@@ -159,27 +162,37 @@ details.rk summary{display:grid;grid-template-columns:2rem 1fr minmax(60px,34%) 
 .book.wk.on{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet),0 18px 40px -10px rgba(139,124,255,.7)}
 .book.ghost{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.04) 6px 7px);border:1px dashed var(--line);color:var(--muted);scroll-snap-align:none}
 .book.ghost b{font-family:var(--font);font-size:.7rem}
-.navb{position:absolute;top:44%;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(9,9,12,.7);backdrop-filter:blur(8px);color:var(--text);font-size:1.2rem;z-index:2;cursor:pointer}
+/* 맨 앞 '목차' 카드 상자(카드 목록함) */
+.book.toc{width:96px;height:132px;border-radius:8px;cursor:pointer;font:inherit;padding:12px 8px;gap:6px;justify-content:center;
+ background:linear-gradient(180deg,#22252B,#15171C);border:1px solid var(--accent);color:var(--accent)}
+.book.toc .drw{display:block;width:100%;height:30px;border:1px solid rgba(198,255,61,.55);border-radius:4px;position:relative}
+.book.toc .drw::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:5px;translate:-50% -50%;border-radius:3px;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.book.toc b{writing-mode:horizontal-tb;font-family:var(--font);font-size:.95rem;font-weight:900}
+.book.toc small{font-size:.65rem;color:var(--muted);letter-spacing:.02em}
+.book.toc.on{--c:var(--accent)}
+.navb{position:absolute;top:44%;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(9,9,12,.7);backdrop-filter:blur(8px);color:var(--text);font-size:1.2rem;z-index:2;cursor:pointer;touch-action:manipulation}
 .navb:hover{border-color:var(--accent);color:var(--accent)}.navb.l{left:0}.navb.r{right:0}
 .pick{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(9,9,12,.6);display:grid;gap:6px;min-height:132px}
 .pick .k{font-family:var(--mono);font-size:.75rem;color:var(--accent);letter-spacing:.1em}
 .pick h3{margin:0;font-size:1.0625rem}.pick p{margin:0;color:#C9C9D6;font-size:.9375rem;line-height:1.55}
-.pick .go{justify-self:start;margin-top:6px;text-decoration:none;background:var(--accent);color:#0A0B05;font-weight:800;border-radius:999px;padding:8px 16px;font-size:.875rem}
-/* B: 옆 서랍 */
-.openb{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);color:var(--accent);background:rgba(198,255,61,.07);border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer}
-.openb:hover{background:rgba(198,255,61,.14)}
-.fake{display:flex;gap:10px;margin-top:16px;color:var(--muted);font-size:.875rem;align-items:center}
+.pick .go{justify-self:start;margin-top:6px;text-decoration:none;background:var(--accent);color:#0A0B05;font-weight:800;border-radius:999px;padding:8px 16px;font-size:.875rem;border:0;font-family:inherit;cursor:pointer}
+.hint{display:none;align-items:center;gap:8px;color:var(--muted);font-size:.8125rem;margin:10px 0 0}
+.hint .mouse{width:14px;height:21px;border:1.5px solid currentColor;border-radius:8px;position:relative;flex:none}
+.hint .mouse::after{content:"";position:absolute;left:50%;top:4px;width:2px;height:5px;translate:-50% 0;border-radius:2px;background:var(--accent)}
+@media (hover:hover) and (pointer:fine){.hint{display:flex}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 dialog.drawer{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;width:min(420px,88vw);border:0;border-left:1px solid var(--line);padding:0;
  background:rgba(12,12,17,.985);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--text)}
 dialog.drawer::backdrop{background:rgba(0,0,0,.55)}
 @media (prefers-reduced-motion:no-preference){dialog.drawer[open]{animation:drw .42s cubic-bezier(.2,1,.3,1)}dialog.drawer[open]::backdrop{animation:fdin .3s}}
 @keyframes drw{from{translate:100% 0}}@keyframes fdin{from{opacity:0}}
-.drawer .dh{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:inherit}
+.drawer .dh{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:inherit;z-index:1}
 .drawer .dh h3{margin:0;font-size:1.125rem}.drawer .dh small{display:block;color:var(--muted);font-weight:500;font-size:.8rem;margin-top:2px}
 .drawer .x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--text);font-size:1.2rem;cursor:pointer}
 .drawer ul{list-style:none;margin:0;padding:8px 10px 30px}
 .drawer li a{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 10px;border-radius:14px;text-decoration:none;color:var(--text);border:1px solid transparent}
-.drawer li a:hover{border-color:var(--line);background:rgba(255,255,255,.04)}
+.drawer li a:hover,.drawer li a[aria-current]{border-color:var(--line);background:rgba(255,255,255,.04)}
+.drawer li a[aria-current]{border-color:rgba(198,255,61,.5)}
 .drawer .dt b{display:block;font-family:var(--disp);font-size:1.15rem;line-height:1.1}.drawer .dt small{color:var(--muted);font-size:.75rem}
 .drawer .tx{font-size:.9rem;line-height:1.45;display:grid;gap:5px}
 .drawer .tx em{font-style:normal;justify-self:start;font-family:var(--mono);font-size:.65rem;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:0 6px}
@@ -548,28 +561,53 @@ addEventListener('DOMContentLoaded',function(){
 </script>
 </head>
 <body class="lab">
-<main class="lab"><h1>지난 이슈 고르기 · 시안 2개</h1><p class="lead">시험용 화면이에요. 첫 화면과는 아직 연결 안 됐고, 지난 호는 실제 데이터예요. 둘 다 직접 눌러 보고 골라 주세요.</p><section class="opt"><h2><span class="ab">A</span>가로로 넘기는 책장</h2><p class="how">책장을 옆으로 밀어서(PC는 ‹ › 버튼이나 키보드 ←→) 고르면 가운데 책이 살짝 빠져나와요. 가운데 책을 한 번 더 누르면 입장.</p><div class="shelfwrap"><button class="navb l" type="button" aria-label="이전 책">‹</button><div class="shelf" id="shelf" tabindex="0" aria-label="지난 이슈 책장"><a class="book" href="../days/2026-12-15/index.html" style="--c:#4CB6FF;--h:196px" data-label="12월 15일 (화)" data-theme="Gemini agent 등장, Claude는 대화 안에서 디자인·위젯까지" data-tags="Google,Anthropic,활용" data-kind="일간"><span class="bands"><i style="--tc:#4CB6FF"></i><i style="--tc:#FF8A4C"></i><i style="--tc:#C6FF3D"></i></span><b>12.15</b><span class="sp">화</span><span class="no">No.1215</span></a><a class="book" href="../days/2026-12-14/index.html" style="--c:#3DFFB4;--h:219px" data-label="12월 14일 (월)" data-theme="20분 만에 스캐너 배운 AI, 반복 작업은 스킬로 ㄱㄱ" data-tags="OpenAI,Anthropic,활용" data-kind="일간"><span class="bands"><i style="--tc:#3DFFB4"></i><i style="--tc:#FF8A4C"></i><i style="--tc:#C6FF3D"></i></span><b>12.14</b><span class="sp">월</span><span class="no">No.1214</span></a><a class="book" href="../days/2026-12-13/index.html" style="--c:#3DFFB4;--h:208px" data-label="12월 13일 (일)" data-theme="오래 붙드는 AI, 멈춘 작업도 이어가는 Claude Code" data-tags="OpenAI,정책,활용" data-kind="일간"><span class="bands"><i style="--tc:#3DFFB4"></i><i style="--tc:#FFD23D"></i><i style="--tc:#C6FF3D"></i></span><b>12.13</b><span class="sp">일</span><span class="no">No.1213</span></a><a class="book" href="../days/2026-12-12/index.html" style="--c:#FF8A4C;--h:197px" data-label="12월 12일 (토)" data-theme="알아서 먼저 움직이는 Claude, 3배 늘어난 GPT-6.3 Astra ㄷㄷ" data-tags="Anthropic,OpenAI,활용" data-kind="일간"><span class="bands"><i style="--tc:#FF8A4C"></i><i style="--tc:#3DFFB4"></i><i style="--tc:#C6FF3D"></i></span><b>12.12</b><span class="sp">토</span><span class="no">No.1212</span></a><a class="book wk" href="../weeks/2026-12-07/index.html" style="--c:#FF8A4C;--h:236px" data-label="12월 2주" data-theme="일을 먼저 시작하는 AI, 그리고 안전 규칙 이야기" data-tags="Anthropic,OpenAI,Google,정책,활용,GitHub" data-kind="주간"><span class="bands"><i style="--tc:#FF8A4C"></i><i style="--tc:#3DFFB4"></i><i style="--tc:#4CB6FF"></i><i style="--tc:#FFD23D"></i></span><b>WEEKLY</b><span class="sp">12월 2주</span><span class="no">No.1207</span></a><span class="book ghost" style="--h:190px" aria-hidden="true"><b>곧 입고</b></span><span class="book ghost" style="--h:207px" aria-hidden="true"><b>곧 입고</b></span><span class="book ghost" style="--h:194px" aria-hidden="true"><b>곧 입고</b></span></div><button class="navb r" type="button" aria-label="다음 책">›</button><div class="plank" aria-hidden="true"></div></div><div class="pick" id="pick" aria-live="polite"><span class="k"></span><h3></h3><p></p><a class="go" href="#">펼쳐 보기 →</a></div></section><section class="opt"><h2><span class="ab">B</span>옆에서 나오는 서랍</h2><p class="how">버튼을 누르면 오른쪽에서 목록 서랍이 밀려 나와요. 목록에서 골라 입장, 바깥을 누르거나 ×로 닫기.</p><button class="openb" id="openb" type="button">📚 지난 이슈 꺼내기</button><div class="fake">← 도서관 장면 안에서는 이 버튼이 서가 앞에 놓이는 식</div></section></main><dialog class="drawer" id="drawer" aria-label="지난 이슈"><div class="dh"><h3>지난 이슈<small>최신순 · 5권</small></h3><button class="x" type="button" aria-label="닫기">×</button></div><ul><li><a href="../days/2026-12-15/index.html"><span class="dt"><b>12/15</b><small>화요일</small></span><span class="tx"><em class="kd">일간</em>Gemini agent 등장, Claude는 대화 안에서 디자인·위젯까지<span class="dots"><i class="tdot" style="--tc:#4CB6FF" aria-hidden="true"></i><i class="tdot" style="--tc:#FF8A4C" aria-hidden="true"></i><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></span></span><i class="arr" aria-hidden="true">→</i></a></li><li><a href="../days/2026-12-14/index.html"><span class="dt"><b>12/14</b><small>월요일</small></span><span class="tx"><em class="kd">일간</em>20분 만에 스캐너 배운 AI, 반복 작업은 스킬로 ㄱㄱ<span class="dots"><i class="tdot" style="--tc:#3DFFB4" aria-hidden="true"></i><i class="tdot" style="--tc:#FF8A4C" aria-hidden="true"></i><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></span></span><i class="arr" aria-hidden="true">→</i></a></li><li><a href="../days/2026-12-13/index.html"><span class="dt"><b>12/13</b><small>일요일</small></span><span class="tx"><em class="kd">일간</em>오래 붙드는 AI, 멈춘 작업도 이어가는 Claude Code<span class="dots"><i class="tdot" style="--tc:#3DFFB4" aria-hidden="true"></i><i class="tdot" style="--tc:#FFD23D" aria-hidden="true"></i><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></span></span><i class="arr" aria-hidden="true">→</i></a></li><li><a href="../days/2026-12-12/index.html"><span class="dt"><b>12/12</b><small>토요일</small></span><span class="tx"><em class="kd">일간</em>알아서 먼저 움직이는 Claude, 3배 늘어난 GPT-6.3 Astra ㄷㄷ<span class="dots"><i class="tdot" style="--tc:#FF8A4C" aria-hidden="true"></i><i class="tdot" style="--tc:#3DFFB4" aria-hidden="true"></i><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></span></span><i class="arr" aria-hidden="true">→</i></a></li><li><a href="../weeks/2026-12-07/index.html"><span class="dt"><b>12월 2주</b><small>주간호</small></span><span class="tx"><em class="kd w">주간</em>일을 먼저 시작하는 AI, 그리고 안전 규칙 이야기<span class="dots"><i class="tdot" style="--tc:#FF8A4C" aria-hidden="true"></i><i class="tdot" style="--tc:#3DFFB4" aria-hidden="true"></i><i class="tdot" style="--tc:#4CB6FF" aria-hidden="true"></i><i class="tdot" style="--tc:#FFD23D" aria-hidden="true"></i><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i><i class="tdot" style="--tc:#E6E6F0" aria-hidden="true"></i></span></span><i class="arr" aria-hidden="true">→</i></a></li></ul></dialog>
+<main class="lab"><h1>지난 이슈 · A+B 섞은 시안</h1><p class="lead">시험용 화면이에요. 첫 화면과는 아직 연결 안 됐고, 지난 호는 실제 데이터예요.</p><section class="opt" aria-labelledby="sh-t"><div class="hd"><h2 id="sh-t">서가 · 지난 이슈</h2><button class="tocb" id="tocb" type="button" aria-haspopup="dialog">☰ 목차</button></div><p class="how">책장을 옆으로 밀거나, 책 위에서 휠을 굴려서 골라요. 가운데 책을 한 번 더 누르면 입장. 맨 앞 <b>목차</b>를 누르면 전체 목록 서랍이 나와요.</p><div class="shelfwrap"><button class="navb l" type="button" aria-label="이전 책">‹</button><div class="shelf" id="shelf" tabindex="0" role="region" aria-label="지난 이슈 책장"><button type="button" class="book toc" aria-haspopup="dialog" aria-label="목차: 지난 이슈 전체 목록 열기"><span class="drw" aria-hidden="true"></span><b>목차</b><small>전체 5권</small></button><a class="book" href="../days/2026-12-15/index.html" aria-label="12월 15일 (화) — Gemini agent 등장, Claude는 대화 안에서 디자인·위젯까지" style="--c:#4CB6FF;--h:196px" data-label="12월 15일 (화)" data-theme="Gemini agent 등장, Claude는 대화 안에서 디자인·위젯까지" data-tags="Google,Anthropic,활용" data-kind="일간"><span class="bands"><i style="--tc:#4CB6FF"></i><i style="--tc:#FF8A4C"></i><i style="--tc:#C6FF3D"></i></span><b>12.15</b><span class="sp">화</span><span class="no">No.1215</span></a><a class="book" href="../days/2026-12-14/index.html" aria-label="12월 14일 (월) — 20분 만에 스캐너 배운 AI, 반복 작업은 스킬로 ㄱㄱ" style="--c:#3DFFB4;--h:219px" data-label="12월 14일 (월)" data-theme="20분 만에 스캐너 배운 AI, 반복 작업은 스킬로 ㄱㄱ" data-tags="OpenAI,Anthropic,활용" data-kind="일간"><span class="bands"><i style="--tc:#3DFFB4"></i><i style="--tc:#FF8A4C"></i><i style="--tc:#C6FF3D"></i></span><b>12.14</b><span class="sp">월</span><span class="no">No.1214</span></a><a class="book" href="../days/2026-12-13/index.html" aria-label="12월 13일 (일) — 오래 붙드는 AI, 멈춘 작업도 이어가는 Claude Code" style="--c:#3DFFB4;--h:208px" data-label="12월 13일 (일)" data-theme="오래 붙드는 AI, 멈춘 작업도 이어가는 Claude Code" data-tags="OpenAI,정책,활용" data-kind="일간"><span class="bands"><i style="--tc:#3DFFB4"></i><i style="--tc:#FFD23D"></i><i style="--tc:#C6FF3D"></i></span><b>12.13</b><span class="sp">일</span><span class="no">No.1213</span></a><a class="book" href="../days/2026-12-12/index.html" aria-label="12월 12일 (토) — 알아서 먼저 움직이는 Claude, 3배 늘어난 GPT-6.3 Astra ㄷㄷ" style="--c:#FF8A4C;--h:197px" data-label="12월 12일 (토)" data-theme="알아서 먼저 움직이는 Claude, 3배 늘어난 GPT-6.3 Astra ㄷㄷ" data-tags="Anthropic,OpenAI,활용" data-kind="일간"><span class="bands"><i style="--tc:#FF8A4C"></i><i style="--tc:#3DFFB4"></i><i style="--tc:#C6FF3D"></i></span><b>12.12</b><span class="sp">토</span><span class="no">No.1212</span></a><a class="book wk" href="../weeks/2026-12-07/index.html" aria-label="주간 12월 2주 — 일을 먼저 시작하는 AI, 그리고 안전 규칙 이야기" style="--c:#FF8A4C;--h:236px" data-label="12월 2주" data-theme="일을 먼저 시작하는 AI, 그리고 안전 규칙 이야기" data-tags="Anthropic,OpenAI,Google,정책,활용,GitHub" data-kind="주간"><span class="bands"><i style="--tc:#FF8A4C"></i><i style="--tc:#3DFFB4"></i><i style="--tc:#4CB6FF"></i><i style="--tc:#FFD23D"></i></span><b>WEEKLY</b><span class="sp">12월 2주</span><span class="no">No.1207</span></a><span class="book ghost" style="--h:190px" aria-hidden="true"><b>곧 입고</b></span><span class="book ghost" style="--h:207px" aria-hidden="true"><b>곧 입고</b></span><span class="book ghost" style="--h:194px" aria-hidden="true"><b>곧 입고</b></span></div><button class="navb r" type="button" aria-label="다음 책">›</button><div class="plank" aria-hidden="true"></div></div><p class="hint"><span class="mouse" aria-hidden="true"></span>책 위에서 휠 굴리면 옆으로 넘어가요 · 끝에 닿으면 페이지가 내려가요</p><div class="pick" id="pick"><span class="k"></span><h3></h3><p></p><a class="go" href="#">펼쳐 보기 →</a></div><p class="sr" id="st" role="status" aria-live="polite"></p></section></main><dialog class="drawer" id="drawer" aria-label="지난 이슈 목차"><div class="dh"><h3>목차 · 지난 이슈<small>최신순 · 5권</small></h3><button class="x" type="button" aria-label="닫기">×</button></div><ul><li><a href="../days/2026-12-15/index.html"><span class="dt"><b>12/15</b><small>화요일</small></span><span class="tx"><em class="kd">일간</em>Gemini agent 등장, Claude는 대화 안에서 디자인·위젯까지<span class="dots"><i class="tdot" style="--tc:#4CB6FF" aria-hidden="true"></i><i class="tdot" style="--tc:#FF8A4C" aria-hidden="true"></i><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></span></span><i class="arr" aria-hidden="true">→</i></a></li><li><a href="../days/2026-12-14/index.html"><span class="dt"><b>12/14</b><small>월요일</small></span><span class="tx"><em class="kd">일간</em>20분 만에 스캐너 배운 AI, 반복 작업은 스킬로 ㄱㄱ<span class="dots"><i class="tdot" style="--tc:#3DFFB4" aria-hidden="true"></i><i class="tdot" style="--tc:#FF8A4C" aria-hidden="true"></i><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></span></span><i class="arr" aria-hidden="true">→</i></a></li><li><a href="../days/2026-12-13/index.html"><span class="dt"><b>12/13</b><small>일요일</small></span><span class="tx"><em class="kd">일간</em>오래 붙드는 AI, 멈춘 작업도 이어가는 Claude Code<span class="dots"><i class="tdot" style="--tc:#3DFFB4" aria-hidden="true"></i><i class="tdot" style="--tc:#FFD23D" aria-hidden="true"></i><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></span></span><i class="arr" aria-hidden="true">→</i></a></li><li><a href="../days/2026-12-12/index.html"><span class="dt"><b>12/12</b><small>토요일</small></span><span class="tx"><em class="kd">일간</em>알아서 먼저 움직이는 Claude, 3배 늘어난 GPT-6.3 Astra ㄷㄷ<span class="dots"><i class="tdot" style="--tc:#FF8A4C" aria-hidden="true"></i><i class="tdot" style="--tc:#3DFFB4" aria-hidden="true"></i><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></span></span><i class="arr" aria-hidden="true">→</i></a></li><li><a href="../weeks/2026-12-07/index.html"><span class="dt"><b>12월 2주</b><small>주간호</small></span><span class="tx"><em class="kd w">주간</em>일을 먼저 시작하는 AI, 그리고 안전 규칙 이야기<span class="dots"><i class="tdot" style="--tc:#FF8A4C" aria-hidden="true"></i><i class="tdot" style="--tc:#3DFFB4" aria-hidden="true"></i><i class="tdot" style="--tc:#4CB6FF" aria-hidden="true"></i><i class="tdot" style="--tc:#FFD23D" aria-hidden="true"></i><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i><i class="tdot" style="--tc:#E6E6F0" aria-hidden="true"></i></span></span><i class="arr" aria-hidden="true">→</i></a></li></ul></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
-var sh=document.getElementById('shelf'),books=[].slice.call(sh.querySelectorAll('.book:not(.ghost)')),cur=-1;
-var pk=document.getElementById('pick'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function center(){var r=sh.getBoundingClientRect(),cx=r.left+r.width/2,best=0,bd=1e9;
-  books.forEach(function(b,k){var q=b.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-cx);if(d<bd){bd=d;best=k;}});set(best);}
-function set(k){if(k===cur)return;cur=k;books.forEach(function(b,j){b.classList.toggle('on',j===k);});var b=books[k];
-  pk.querySelector('.k').textContent=b.dataset.kind+' · '+b.dataset.label;pk.querySelector('h3').textContent=b.dataset.theme;
-  pk.querySelector('p').textContent='분야: '+b.dataset.tags.split(',').join(' · ');pk.querySelector('.go').href=b.getAttribute('href');}
-function go(k){k=Math.max(0,Math.min(books.length-1,k));books[k].scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest',inline:'center'});}
-var t;sh.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(center,60);},{passive:true});
-books.forEach(function(b,k){b.addEventListener('click',function(e){if(k!==cur){e.preventDefault();go(k);}});});
-document.querySelector('.navb.l').addEventListener('click',function(){go(cur-1);});
-document.querySelector('.navb.r').addEventListener('click',function(){go(cur+1);});
-sh.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur+1);}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);}});
-center();
-var dw=document.getElementById('drawer');
-document.getElementById('openb').addEventListener('click',function(){dw.showModal();});
+var sh=document.getElementById('shelf'),items=[].slice.call(sh.querySelectorAll('.book:not(.ghost)'));
+var pk=document.getElementById('pick'),st=document.getElementById('st'),dw=document.getElementById('drawer');
+var rows=[].slice.call(dw.querySelectorAll('li a'));
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,cur=-1,pending=null,settled=-1;
+function nearest(){var r=sh.getBoundingClientRect(),cx=r.left+r.width/2,best=0,bd=1e9;
+  items.forEach(function(b,k){var q=b.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-cx);if(d<bd){bd=d;best=k;}});return best;}
+function set(k){if(k===cur)return;cur=k;items.forEach(function(b,j){b.classList.toggle('on',j===k);});var b=items[k],go=pk.querySelector('.go');
+  if(b.classList.contains('toc')){pk.querySelector('.k').textContent='목차 · 전체 '+rows.length+'권';pk.querySelector('h3').textContent='지난 이슈 전체 목록';
+    pk.querySelector('p').textContent='날짜순으로 쭉 보고 고르고 싶으면 여기. 누르면 옆에서 서랍이 나와요.';go.textContent='목차 열기 →';go.dataset.toc='1';go.removeAttribute('href');}
+  else{pk.querySelector('.k').textContent=b.dataset.kind+' · '+b.dataset.label;pk.querySelector('h3').textContent=b.dataset.theme;
+    pk.querySelector('p').textContent='분야: '+b.dataset.tags.split(',').join(' · ');go.textContent='펼쳐 보기 →';delete go.dataset.toc;go.href=b.getAttribute('href');}}
+function go(k){k=Math.max(0,Math.min(items.length-1,k));pending=k;set(k);
+  var r=sh.getBoundingClientRect(),q=items[k].getBoundingClientRect();
+  sh.scrollBy({left:(q.left+q.width/2)-(r.left+r.width/2),behavior:reduce?'auto':'smooth'});}
+function settle(){pending=null;var k=nearest();set(k);
+  if(settled!==-1&&k!==settled){var b=items[k];st.textContent=b.classList.contains('toc')?'목차':(b.dataset.kind+' '+b.dataset.label);}settled=k;}
+var raf=0;sh.addEventListener('scroll',function(){if(pending!==null||raf)return;raf=requestAnimationFrame(function(){raf=0;set(nearest());});},{passive:true});
+if('onscrollend' in window){sh.addEventListener('scrollend',settle);}else{var tm;sh.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(settle,90);},{passive:true});}
+/* 책 위에서 휠(세로)을 굴리면 책장이 한 권씩 옆으로. 양 끝에 닿으면 휠을 놓아줘서 페이지가 내려감 */
+var acc=0,last=0;
+sh.addEventListener('wheel',function(e){
+  if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  var dir=e.deltaY>0?1:-1,base=pending!==null?pending:cur,nx=base+dir;
+  if(nx<0||nx>items.length-1){acc=0;return;}
+  e.preventDefault();
+  if(e.deltaMode===0){if(acc&&(acc>0)!==(dir>0))acc=0;acc+=e.deltaY;if(Math.abs(acc)<40)return;}
+  acc=0;var now=performance.now();if(now-last<140)return;last=now;go(nx);
+},{passive:false});
+items.forEach(function(b,k){b.addEventListener('click',function(e){
+  if(b.classList.contains('toc')){e.preventDefault();openToc();return;}
+  if(k!==cur){e.preventDefault();go(k);}});});
+document.querySelector('.navb.l').addEventListener('click',function(){go((pending!==null?pending:cur)-1);});
+document.querySelector('.navb.r').addEventListener('click',function(){go((pending!==null?pending:cur)+1);});
+sh.addEventListener('keydown',function(e){if(e.target!==sh)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1);}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);}});
+function openToc(){var b=items[cur],h=b&&!b.classList.contains('toc')?b.getAttribute('href'):null;
+  rows.forEach(function(a){if(a.getAttribute('href')===h)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+  dw.showModal();var c=dw.querySelector('a[aria-current]');if(c)c.scrollIntoView({block:'nearest'});}
+document.getElementById('tocb').addEventListener('click',openToc);
+pk.querySelector('.go').addEventListener('click',function(e){if(this.dataset.toc){e.preventDefault();openToc();}});
 dw.querySelector('.x').addEventListener('click',function(){dw.close();});
 dw.addEventListener('click',function(e){if(e.target===dw)dw.close();});
+/* 처음엔 최신 지난 호(목차 카드 바로 다음)를 가운데로 */
+var r0=sh.getBoundingClientRect(),q0=items[1].getBoundingClientRect();sh.scrollLeft+=(q0.left+q0.width/2)-(r0.left+r0.width/2);set(1);settled=1;
 })();
 
 (function(){var tk=document.querySelector('.ticker');if(tk)tk.addEventListener('click',function(){tk.classList.toggle('paused');});})();
