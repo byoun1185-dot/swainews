@@ -1,125 +1,121 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "daily": {
-    "as_of": "2026-12-16",
+    "as_of": "2026-12-17",
     "items": [
       {
         "name": "heygen-com/hyperframes",
-        "value": "3,188★"
-      },
-      {
-        "name": "mksglu/context-mode",
-        "value": "970★"
+        "value": "2,126★"
       },
       {
         "name": "mattpocock/skills",
-        "value": "904★"
+        "value": "1,313★"
       },
       {
-        "name": "NousResearch/hermes-agent",
-        "value": "671★"
-      },
-      {
-        "name": "obra/superpowers",
-        "value": "589★"
+        "name": "shanraisshan/claude-code-best-practice",
+        "value": "899★"
       },
       {
         "name": "openai/plugins",
-        "value": "232★"
+        "value": "621★"
       },
       {
-        "name": "shiyu-coder/Kronos",
-        "value": "109★"
+        "name": "jamwithai/production-agentic-rag-course",
+        "value": "170★"
+      },
+      {
+        "name": "vllm-project/vllm-ascend",
+        "value": "6★"
       }
     ]
   },
   "weekly": {
-    "as_of": "2026-12-16",
+    "as_of": "2026-12-17",
     "items": [
       {
         "name": "stablyai/orca",
-        "value": "20,076★"
-      },
-      {
-        "name": "magnitudedev/magnitude",
-        "value": "8,440★"
+        "value": "19,879★"
       },
       {
         "name": "hindsightai/hindsight",
-        "value": "8,313★"
+        "value": "8,856★"
       },
       {
-        "name": "Niko1221/Strata",
-        "value": "7,858★"
+        "name": "magnitudedev/magnitude",
+        "value": "7,804★"
       },
       {
         "name": "DietrichGebert/ponytail",
-        "value": "6,790★"
-      },
-      {
-        "name": "tt-a1i/archify",
-        "value": "5,274★"
-      },
-      {
-        "name": "langbot-app/LangBot",
-        "value": "5,089★"
+        "value": "6,805★"
       },
       {
         "name": "mksglu/context-mode",
-        "value": "4,998★"
+        "value": "5,826★"
       },
       {
-        "name": "RinDig/icm-architect",
-        "value": "4,326★"
+        "name": "langbot-app/LangBot",
+        "value": "5,036★"
       },
       {
         "name": "NousResearch/hermes-agent",
-        "value": "3,465★"
+        "value": "3,788★"
+      },
+      {
+        "name": "RinDig/icm-architect",
+        "value": "3,050★"
+      },
+      {
+        "name": "jesdga95/basalt",
+        "value": "2,937★"
+      },
+      {
+        "name": "MiniMax-AI/minimax-code",
+        "value": "1,218★"
       }
     ]
   },
   "monthly": {
-    "as_of": "2026-12-16",
+    "as_of": "2026-12-17",
     "items": [
       {
         "name": "stablyai/orca",
-        "value": "58,260★"
+        "value": "60,391★"
       },
       {
         "name": "pingdotgg/t3code",
-        "value": "40,791★"
+        "value": "41,116★"
       },
       {
         "name": "obra/superpowers",
-        "value": "24,353★"
+        "value": "24,466★"
       },
       {
         "name": "mvanhorn/last30days-skill",
-        "value": "17,116★"
+        "value": "17,325★"
       },
       {
         "name": "HKUDS/CLI-Anything",
-        "value": "15,006★"
+        "value": "15,288★"
       },
       {
         "name": "anthropics/skills",
-        "value": "14,166★"
+        "value": "13,920★"
       },
       {
         "name": "jingyaogong/minimind",
-        "value": "11,989★"
+        "value": "12,099★"
       },
       {
         "name": "kajisho5/ffmpeg-skill",
-        "value": "11,181★"
+        "value": "11,193★"
       },
       {
         "name": "google-labs-code/stitch-skills",
-        "value": "9,400★"
+        "value": "9,279★"
       },
       {
         "name": "cursor/plugins",
-        "value": "8,361★"
+        "value": "8,931★"
       }
     ]
   },

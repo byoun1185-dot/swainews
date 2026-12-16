@@ -193,5 +193,30 @@
     "body": "Anthropic이 직접 관리하는 Claude Code 플러그인 마켓플레이스임. Anthropic이 만든 플러그인과, 예전에 추가된 외부 플러그인·채널 플러그인(Discord, Telegram 등)이 들어 있음. 새 외부 플러그인은 이제 claude.ai 디렉터리에서 받고, 이 저장소는 Anthropic 자체 플러그인 위주로 줄어든다고 README에 적혀 있음. Apache-2.0.",
     "prompt": "GitHub 저장소 anthropics/claude-plugins-official 에서 쓸 만한 Claude Code 플러그인을 골라 설치하고 싶어. 먼저 README와 plugins 폴더를 읽고, 어떤 플러그인이 있는지 하는 일과 함께 짧게 정리해서 보여 줘. 내가 고르면 README 공식 설치 명령 `/plugin install {plugin-name}@claude-plugins-official` 형식으로 설치하는 방법을 알려 줘(또는 `/plugin` > Discover에서 찾기). 플러그인에 포함된 MCP 서버나 파일은 Anthropic이 검증하지 않는다고 README에 적혀 있으니, 설치 전에 그 플러그인이 무엇을 실행하는지 먼저 확인해 주고, API 키나 비밀번호는 내가 직접 넣게 해 줘.",
     "checked": "2026-12-15"
+  },
+  "jesdga95/basalt": {
+    "body": "NVIDIA Blackwell GPU용 로컬 LLM 추론 엔진임. Qwen, DeepSeek, Gemma 4, GLM 같은 모델을 돌리고, 서버는 OpenAI·Anthropic API 형식을 제공함. Blackwell GPU와 CUDA 13 환경을 가진 사람에게 맞음. MIT.",
+    "prompt": "GitHub 저장소 jesdga95/basalt 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 명령: 소스 빌드는 `git clone https://github.com/jesdga95/basalt` 후 `cmake --workflow --preset release`, 점검은 `bin/basalt doctor`, 실행은 `bin/basalt serve --config basalt_config.json`. 필요: NVIDIA Blackwell GPU(compute capability 12.0 또는 12.1), CUDA 13, CMake 3.30+, Python 3.12+와 uv.",
+    "checked": "2026-12-17"
+  },
+  "MiniMax-AI/minimax-code": {
+    "body": "MiniMax가 낸 오픈소스 코딩 에이전트 도구(mcode)임. 터미널 화면, 헤드리스 CLI, TypeScript·Python SDK를 함께 줌. MiniMax 계정이나 본인 API 키(OpenAI, Anthropic, Gemini 방식)가 필요함. MIT.",
+    "prompt": "GitHub 저장소 MiniMax-AI/minimax-code 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 명령: macOS/Linux/WSL은 `curl -fsSL https://filecdn.minimax.chat/public/install.sh | bash`, Windows는 `irm https://filecdn.minimax.chat/public/install.ps1 | iex`, 설치 확인은 `mcode --version`. 스크립트를 실행하기 전에 내용을 보여 주고 내 확인을 받아 줘.",
+    "checked": "2026-12-17"
+  },
+  "shanraisshan/claude-code-best-practice": {
+    "body": "Claude Code를 잘 쓰는 방법을 모아 둔 저장소임. 서브에이전트, 커맨드, 스킬, 훅, MCP 서버, 설정, 메모리 같은 기능별 설명과 예시가 있고 84개 팁도 들어 있음. Claude Code를 막 쓰기 시작한 사람이 읽기 좋음. MIT.",
+    "prompt": "GitHub 저장소 shanraisshan/claude-code-best-practice 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. 설치 절차는 README에서 확인하지 못했으니, 지어내지 말고 README의 How to Use를 읽고 알려 줘. 예시는 `claude` 실행 후 `/weather-orchestrator` 커맨드를 입력하는 흐름임.",
+    "checked": "2026-12-17"
+  },
+  "jamwithai/production-agentic-rag-course": {
+    "body": "arXiv 논문을 모아서 검색하고 질문에 답하는 연구 도우미를 만들며 RAG를 배우는 강의 자료임. 1주차 기본 환경부터 7주차 LangGraph 기반 Agentic RAG와 Telegram 봇까지 단계별임. Docker와 Python이 있는 학습자에게 맞음. MIT.",
+    "prompt": "GitHub 저장소 jamwithai/production-agentic-rag-course 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 명령: `cp .env.example .env`, `uv sync`, `docker compose up --build -d`, 확인은 `curl http://localhost:8000/api/v1/health`. 필요: Docker Desktop, Python 3.12+, uv, 권장 RAM 8GB 이상과 여유 디스크 20GB 이상. 주차에 따라 API 키가 필요하니 키는 내가 직접 넣게 해 줘.",
+    "checked": "2026-12-17"
+  },
+  "vllm-project/vllm-ascend": {
+    "body": "Huawei Ascend NPU에서 vLLM을 돌리게 해 주는 커뮤니티 하드웨어 플러그인임. Transformer, MoE, Embedding, 멀티모달 모델을 Ascend에서 실행할 수 있다고 함. Ascend 장비를 쓰는 서버 운영자에게만 쓸모 있음. Apache 2.0.",
+    "prompt": "GitHub 저장소 vllm-project/vllm-ascend 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에는 pip 같은 설치 명령이 없고 버전별 QuickStart·Installation 문서로 안내함. 문서를 읽고 정리해 줘. 필요: Atlas 800I A2/A3 등 Ascend 장비, Linux, Python 3.12, CANN, PyTorch, 같은 버전의 vLLM.",
+    "checked": "2026-12-17"
   }
 }
