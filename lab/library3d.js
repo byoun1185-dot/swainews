@@ -459,7 +459,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const PATHS = {
   pc: { f: [40, 40, 43.5, 40, 42, 40], p: [V(0, 2.6, 23), V(0, 2.0, 12.8), V(0, 2.05, 6.0), V(-2.6, 2.4, 2.6), V(0, 2.6, 3.6), V(2.6, 2.4, 2.6)], l: [V(0, 4.6, 8), V(0, 2.1, 6), V(0, 1.7, 0), V(-7.4, 2.3, 1.5), V(0, 1.8, -0.4), V(7.4, 2.1, 1.5)] },
   mid: { f: [48, 48, 56.5, 48, 50, 48], p: [V(0, 2.8, 25), V(0, 2.1, 13), V(0, 2.3, 6.0), V(-1.8, 2.6, 2.2), V(0, 2.8, 3.8), V(1.8, 2.6, 2.2)], l: [V(0, 5.0, 8), V(0, 2.1, 6), V(0, 1.5, 0), V(-7.4, 2.0, 0.9), V(0, 1.6, -0.4), V(7.4, 1.8, 0.9)] },
-  ph: { f: [58, 58, 71, 58, 62, 58], p: [V(0, 3.2, 29), V(0, 2.2, 13.5), V(0, 2.7, 6.0), V(-1.0, 2.9, 1.8), V(0, 3.0, 4.6), V(1.0, 2.9, 1.8)], l: [V(0, 5.6, 8), V(0, 2.1, 6), V(0, 1.15, 0), V(-7.4, 1.6, 0.7), V(0, 1.4, -0.4), V(7.4, 1.4, 0.7)] },
+  ph: { f: [58, 58, 71, 58, 62, 58], p: [V(0, 3.2, 29), V(0, 2.2, 13.5), V(0, 2.7, 6.0), V(-1.0, 2.9, 1.8), V(0, 3.0, 4.6), V(1.0, 2.9, 1.8)], l: [V(0, 5.6, 8), V(0, 2.1, 6), V(0, 0.1, 0), V(-7.4, 1.6, 0.7), V(0, 1.4, -0.4), V(7.4, 1.4, 0.7)] },
 };
 let curP, curL, curF;
 function setPath(k) { const s = PATHS[k]; curF = s.f; curP = new THREE.CatmullRomCurve3(s.p, false, 'catmullrom', 0.35); curL = new THREE.CatmullRomCurve3(s.l, false, 'catmullrom', 0.35); }
@@ -557,7 +557,7 @@ function frame(dt) {
   // 말풍선: 사서 데스크에 있을 때 (또는 고양이를 누른 직후)
   const showSay = Math.abs(cu - 1) < 0.14 || t < sayHold;
   sayEl.classList.toggle('on', showSay);
-  if (showSay) { head.getWorldPosition(v); v.y += 1.3; v.project(cam); sayEl.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; sayEl.style.top = ((1 - v.y) / 2 * innerHeight) + 'px'; }
+  if (showSay) { head.getWorldPosition(v); v.y += 1.3; v.project(cam); sayEl.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; sayEl.style.top = Math.max((1 - v.y) / 2 * innerHeight, (innerWidth < 768 ? 62 : 12) + sayEl.offsetHeight) + 'px'; }
   if ((frame.n = (frame.n || 0) + 1) % 3 === 1) R.shadowMap.needsUpdate = true;
   if (useBloom) composer.render(); else R.render(scene, cam);
 }
