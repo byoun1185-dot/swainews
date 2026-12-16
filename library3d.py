@@ -182,7 +182,8 @@ tabs.forEach(function(t,k){t.addEventListener('click',function(){if(!t.disabled)
 var dlg=document.getElementById('bk');if(!dlg||!dlg.showModal||!document.body.animate)return;
 var BK={};try{BK=JSON.parse(document.getElementById('l3-books').textContent||'{}');}catch(e){}
 var book=document.getElementById('bk-book'),mq=matchMedia('(max-width:767px)'),rm=matchMedia('(prefers-reduced-motion: reduce)'),timers=[];
-function quiet(){return rm.matches||H.classList.contains('still');}
+/* 누를 때 한 번 나오는 전환이라 '배경 움직임' 스위치와 상관없이 재생. 기기의 '동작 줄이기'만 존중 */
+function quiet(){return rm.matches;}
 function leaf(ph,front,fcls,bcls){var d=document.createElement('div');d.className='bk-leaf';d.style.left=ph?'0':'var(--pw)';
   d.innerHTML='<div class="bk-f '+fcls+'">'+front+'<i class="bk-sh"></i></div><div class="bk-b '+bcls+'"><i class="bk-sh"></i></div>';book.appendChild(d);return d;}
 function turn(d,to,dur,delay,fade){var o={duration:dur,delay:delay,easing:'cubic-bezier(.42,.02,.28,1)',fill:'both'};
