@@ -17,6 +17,7 @@ const COARSE = matchMedia('(pointer: coarse)').matches;
 const rmq = matchMedia('(prefers-reduced-motion: reduce)');
 const still = () => rmq.matches || H.classList.contains('still');
 const fail = e => { H.classList.add('l3-nogl'); console.error(e); };
+window.__l3boot = true; // 3D 파일은 다 받았음 (준비가 오래 걸려도 카드만 보기로 바꾸지 않음)
 
 try { await main(); } catch (e) { fail(e); }
 
@@ -27,6 +28,7 @@ R.toneMapping = THREE.ACESFilmicToneMapping;
 R.toneMappingExposure = 1.05;
 R.shadowMap.enabled = true;
 R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.shadowMap.autoUpdate = false;
 await Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]);
 
 const scene = new THREE.Scene();
@@ -455,12 +457,13 @@ composer.addPass(bloom); composer.addPass(new OutputPass());
 /* ---------- 카메라 길 (정거장 4곳) ---------- */
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const PATHS = {
-  pc: { fov: 40, p: [V(0, 2.6, 23), V(0, 2.0, 12.8), V(0, 2.05, 6.6), V(-2.6, 2.4, 2.6), V(0, 2.6, 3.6), V(2.6, 2.4, 2.6)], l: [V(0, 4.6, 8), V(0, 2.1, 6), V(0, 1.7, 0), V(-7.4, 2.3, 1.5), V(0, 1.8, -0.4), V(7.4, 2.1, 1.5)] },
-  mid: { fov: 48, p: [V(0, 2.8, 25), V(0, 2.1, 13), V(0, 2.3, 7.2), V(-1.8, 2.6, 2.2), V(0, 2.8, 3.8), V(1.8, 2.6, 2.2)], l: [V(0, 5.0, 8), V(0, 2.1, 6), V(0, 1.5, 0), V(-7.4, 2.0, 0.9), V(0, 1.6, -0.4), V(7.4, 1.8, 0.9)] },
-  ph: { fov: 58, p: [V(0, 3.2, 29), V(0, 2.2, 13.5), V(0, 2.7, 7.8), V(-1.0, 2.9, 1.8), V(0, 3.0, 4.6), V(1.0, 2.9, 1.8)], l: [V(0, 5.6, 8), V(0, 2.1, 6), V(0, 1.15, 0), V(-7.4, 1.6, 0.7), V(0, 1.4, -0.4), V(7.4, 1.4, 0.7)] },
+  pc: { f: [40, 40, 43.5, 40, 42, 40], p: [V(0, 2.6, 23), V(0, 2.0, 12.8), V(0, 2.05, 6.0), V(-2.6, 2.4, 2.6), V(0, 2.6, 3.6), V(2.6, 2.4, 2.6)], l: [V(0, 4.6, 8), V(0, 2.1, 6), V(0, 1.7, 0), V(-7.4, 2.3, 1.5), V(0, 1.8, -0.4), V(7.4, 2.1, 1.5)] },
+  mid: { f: [48, 48, 56.5, 48, 50, 48], p: [V(0, 2.8, 25), V(0, 2.1, 13), V(0, 2.3, 6.0), V(-1.8, 2.6, 2.2), V(0, 2.8, 3.8), V(1.8, 2.6, 2.2)], l: [V(0, 5.0, 8), V(0, 2.1, 6), V(0, 1.5, 0), V(-7.4, 2.0, 0.9), V(0, 1.6, -0.4), V(7.4, 1.8, 0.9)] },
+  ph: { f: [58, 58, 71, 58, 62, 58], p: [V(0, 3.2, 29), V(0, 2.2, 13.5), V(0, 2.7, 6.0), V(-1.0, 2.9, 1.8), V(0, 3.0, 4.6), V(1.0, 2.9, 1.8)], l: [V(0, 5.6, 8), V(0, 2.1, 6), V(0, 1.15, 0), V(-7.4, 1.6, 0.7), V(0, 1.4, -0.4), V(7.4, 1.4, 0.7)] },
 };
-let curP, curL;
-function setPath(k) { const s = PATHS[k]; cam.fov = s.fov; curP = new THREE.CatmullRomCurve3(s.p, false, 'catmullrom', 0.35); curL = new THREE.CatmullRomCurve3(s.l, false, 'catmullrom', 0.35); cam.updateProjectionMatrix(); }
+let curP, curL, curF;
+function setPath(k) { const s = PATHS[k]; curF = s.f; curP = new THREE.CatmullRomCurve3(s.p, false, 'catmullrom', 0.35); curL = new THREE.CatmullRomCurve3(s.l, false, 'catmullrom', 0.35); }
+const RIN = 6.0; // 실내에서 카메라가 방 중심에서 벗어날 수 있는 최대 거리 (벽·열린 문짝에 안 닿게)
 function resize() {
   const w = innerWidth, h = innerHeight, asp = w / h;
   R.setSize(w, h, false); composer.setSize(w, h); bloom.resolution.set(w / 2, h / 2); cam.aspect = asp;
@@ -517,10 +520,15 @@ function frame(dt) {
   // 카메라
   const k = cu <= 1 ? cu * 2 : cu <= 2 ? cu + 1 : 3 + (cu - 2) * 2, tt = k / 5;
   curP.getPoint(tt, v); curL.getPoint(tt, lp);
+  const k0 = Math.min(4, Math.floor(k)), fov = curF[k0] + (curF[k0 + 1] - curF[k0]) * (k - k0);
+  if (Math.abs(cam.fov - fov) > 0.01) { cam.fov = fov; cam.updateProjectionMatrix(); }
   ptrS.lerp(ptr, m ? Math.min(1, dt * 3.5) : 1);
   const inside = smooth((cu - 0.55) / 0.4);
-  tmp.copy(v).sub(lp); const yaw = ptrS.x * (0.12 + 0.2 * inside); const cs = Math.cos(yaw), sn = Math.sin(yaw);
-  v.set(lp.x + tmp.x * cs + tmp.z * sn, v.y + ptrS.y * (0.3 + 0.6 * inside) + Math.sin(t * 0.33) * 0.05 * m, lp.z - tmp.x * sn + tmp.z * cs);
+  const settle = Math.max(0, 1 - Math.abs(cu - Math.round(cu)) * 2.6); // 정거장에 섰을 때만 크게 둘러봄
+  const r0 = Math.hypot(v.x, v.z);
+  tmp.copy(v).sub(lp); const yaw = ptrS.x * (0.12 + 0.3 * inside) * settle; const cs = Math.cos(yaw), sn = Math.sin(yaw);
+  v.set(lp.x + tmp.x * cs + tmp.z * sn, v.y + ptrS.y * (0.3 + 0.6 * inside) * settle + Math.sin(t * 0.33) * 0.05 * m, lp.z - tmp.x * sn + tmp.z * cs);
+  if (inside > 0.5) { const lim = Math.max(r0, RIN), r1 = Math.hypot(v.x, v.z); if (r1 > lim) { v.x *= lim / r1; v.z *= lim / r1; } }
   cam.position.copy(v); cam.lookAt(lp);
   // 문 열림 + 바깥/안 분위기
   const open = smooth((cu - 0.08) / 0.6); leafL.rotation.y = open * 1.75; leafR.rotation.y = -open * 1.75;
@@ -550,17 +558,37 @@ function frame(dt) {
   const showSay = Math.abs(cu - 1) < 0.14 || t < sayHold;
   sayEl.classList.toggle('on', showSay);
   if (showSay) { head.getWorldPosition(v); v.y += 1.3; v.project(cam); sayEl.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; sayEl.style.top = ((1 - v.y) / 2 * innerHeight) + 'px'; }
-  composer.render();
+  if ((frame.n = (frame.n || 0) + 1) % 3 === 1) R.shadowMap.needsUpdate = true;
+  if (useBloom) composer.render(); else R.render(scene, cam);
 }
+let useBloom = true;
 resize(); measure();
+const texs = new Set();
+scene.traverse(o => { if (!o.material) return; [].concat(o.material).forEach(mt => ['map', 'emissiveMap'].forEach(k => mt[k] && texs.add(mt[k]))); });
+texs.forEach(tx => R.initTexture(tx));
+try { if (R.compileAsync) await R.compileAsync(scene, cam); } catch (e) {}
+{ // 정거장마다 한 번씩 미리 그려서 처음 들어갈 때 끊기지 않게
+  const y0 = scrollY, keep = first;
+  for (const k of [0, 2, 3, 4, 5]) { curP.getPoint(k / 5, v); curL.getPoint(k / 5, lp); cam.position.copy(v); cam.lookAt(lp); R.shadowMap.needsUpdate = true; composer.render(); await new Promise(r => requestAnimationFrame(r)); }
+  first = keep; if (scrollY !== y0) first = true;
+}
 frame(0);
 loadEl.classList.add('off'); window.__l3ready = true;
+/* 폰이 힘들어하면 화질을 단계적으로 낮춤: 해상도 → 빛 번짐 끄기 */
+let slow = 0, avgDt = 1 / 60, dpr = R.getPixelRatio();
+const adapt = dt => {
+  avgDt += (dt - avgDt) * 0.05;
+  if (avgDt > 1 / 32) slow++; else slow = Math.max(0, slow - 2);
+  if (slow < 90) return; slow = 0; avgDt = 1 / 45;
+  if (dpr > 1.01) { dpr = Math.max(1, dpr - 0.25); R.setPixelRatio(dpr); resize(); }
+  else if (useBloom) useBloom = false;
+};
 let lastY = -1;
 (function loop() {
   requestAnimationFrame(loop);
   const dt = Math.min(clock.getDelta(), 0.12);
-  if (document.hidden) return;
+  if (document.hidden || H.classList.contains('bk-open')) return;
   if (still() && scrollY === lastY && hop < 0 && Math.abs(ptr.x - ptrS.x) < 1e-3 && Math.abs(ptr.y - ptrS.y) < 1e-3) return;
-  lastY = scrollY; frame(dt);
+  lastY = scrollY; frame(dt); if (!still()) adapt(dt);
 })();
 }
