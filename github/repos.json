@@ -218,5 +218,15 @@
     "body": "Huawei Ascend NPU에서 vLLM을 돌리게 해 주는 커뮤니티 하드웨어 플러그인임. Transformer, MoE, Embedding, 멀티모달 모델을 Ascend에서 실행할 수 있다고 함. Ascend 장비를 쓰는 서버 운영자에게만 쓸모 있음. Apache 2.0.",
     "prompt": "GitHub 저장소 vllm-project/vllm-ascend 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에는 pip 같은 설치 명령이 없고 버전별 QuickStart·Installation 문서로 안내함. 문서를 읽고 정리해 줘. 필요: Atlas 800I A2/A3 등 Ascend 장비, Linux, Python 3.12, CANN, PyTorch, 같은 버전의 vLLM.",
     "checked": "2026-12-17"
+  },
+  "google-gemini/gemini-skills": {
+    "body": "Gemini API와 SDK를 쓸 때 코딩 에이전트가 최신 방법을 알고 짜게 도와주는 스킬 모음임. 모델은 학습 시점이 지나면 새 SDK 변경을 모르는데, 그 빈틈을 메워 준다는 취지임. 텍스트 생성, 임베딩·RAG, 라이브 음성·영상 등 6개 스킬이 들어 있고 Google 공식 지원 제품은 아니라고 함. Apache-2.0.",
+    "prompt": "GitHub 저장소 google-gemini/gemini-skills 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치 명령: `/plugin marketplace add google-gemini/gemini-skills 후 /plugin install gemini-skills@gemini-skills`",
+    "checked": "2026-12-18"
+  },
+  "KKKKhazix/khazix-skills": {
+    "body": "중국어권 크리에이터 Khazix가 만든 에이전트용 스킬 7개 묶음임. 긴 작업 목표를 정리하는 leader, 디스크 정리 보고서를 만드는 storage-analyzer, 프로젝트 문서를 최신으로 맞추는 neat-freak 등이 들어 있음. Claude Code나 Codex 같은 에이전트에서 쓰는 스킬이고, 웹 채팅만으로는 안 된다고 함. MIT.",
+    "prompt": "GitHub 저장소 KKKKhazix/khazix-skills 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치 명령: `/plugin marketplace add KKKKhazix/khazix-skills 후 /plugin install khazix-skills@khazix-skills`",
+    "checked": "2026-12-18"
   }
 }

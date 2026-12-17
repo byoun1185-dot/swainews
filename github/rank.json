@@ -1,121 +1,117 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "daily": {
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "items": [
       {
-        "name": "heygen-com/hyperframes",
-        "value": "2,126★"
-      },
-      {
         "name": "mattpocock/skills",
-        "value": "1,313★"
+        "value": "1,341★"
       },
       {
         "name": "shanraisshan/claude-code-best-practice",
-        "value": "899★"
+        "value": "1,270★"
       },
       {
         "name": "openai/plugins",
-        "value": "621★"
+        "value": "1,238★"
       },
       {
-        "name": "jamwithai/production-agentic-rag-course",
-        "value": "170★"
+        "name": "obra/superpowers",
+        "value": "576★"
       },
       {
-        "name": "vllm-project/vllm-ascend",
-        "value": "6★"
+        "name": "google-gemini/gemini-skills",
+        "value": "242★"
       }
     ]
   },
   "weekly": {
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "items": [
       {
-        "name": "stablyai/orca",
-        "value": "19,879★"
-      },
-      {
         "name": "hindsightai/hindsight",
-        "value": "8,856★"
-      },
-      {
-        "name": "magnitudedev/magnitude",
-        "value": "7,804★"
+        "value": "7,890★"
       },
       {
         "name": "DietrichGebert/ponytail",
-        "value": "6,805★"
+        "value": "7,014★"
+      },
+      {
+        "name": "magnitudedev/magnitude",
+        "value": "6,972★"
       },
       {
         "name": "mksglu/context-mode",
-        "value": "5,826★"
+        "value": "6,499★"
       },
       {
         "name": "langbot-app/LangBot",
-        "value": "5,036★"
+        "value": "5,035★"
       },
       {
         "name": "NousResearch/hermes-agent",
-        "value": "3,788★"
-      },
-      {
-        "name": "RinDig/icm-architect",
-        "value": "3,050★"
+        "value": "4,237★"
       },
       {
         "name": "jesdga95/basalt",
-        "value": "2,937★"
+        "value": "2,714★"
+      },
+      {
+        "name": "shanraisshan/claude-code-best-practice",
+        "value": "1,319★"
+      },
+      {
+        "name": "KKKKhazix/khazix-skills",
+        "value": "1,082★"
       },
       {
         "name": "MiniMax-AI/minimax-code",
-        "value": "1,218★"
+        "value": "1,071★"
       }
     ]
   },
   "monthly": {
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "items": [
       {
         "name": "stablyai/orca",
-        "value": "60,391★"
+        "value": "62,548★"
       },
       {
         "name": "pingdotgg/t3code",
-        "value": "41,116★"
+        "value": "41,063★"
       },
       {
         "name": "obra/superpowers",
-        "value": "24,466★"
+        "value": "24,808★"
       },
       {
         "name": "mvanhorn/last30days-skill",
-        "value": "17,325★"
+        "value": "17,534★"
       },
       {
         "name": "HKUDS/CLI-Anything",
-        "value": "15,288★"
+        "value": "15,566★"
       },
       {
         "name": "anthropics/skills",
-        "value": "13,920★"
+        "value": "13,539★"
       },
       {
         "name": "jingyaogong/minimind",
-        "value": "12,099★"
+        "value": "12,011★"
       },
       {
         "name": "kajisho5/ffmpeg-skill",
-        "value": "11,193★"
-      },
-      {
-        "name": "google-labs-code/stitch-skills",
-        "value": "9,279★"
+        "value": "11,066★"
       },
       {
         "name": "cursor/plugins",
-        "value": "8,931★"
+        "value": "9,125★"
+      },
+      {
+        "name": "google-labs-code/stitch-skills",
+        "value": "8,828★"
       }
     ]
   },
