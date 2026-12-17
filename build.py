@@ -142,6 +142,15 @@ def validate_block(e, b, field):
                 e.add("%s.items[%d].url" % (field, i), "http:// 또는 https:// 로 시작해야 합니다")
 
 
+VOICE_MAX = {"sign": 26, "cat": 36, "outro": 48}  # 첫 화면 큰 제목 / 고양이 말풍선 / 기사 끝인사
+
+
+def voice(issue, key, default):
+    v = issue["data"].get("voice") or {}
+    s = v.get(key)
+    return s.strip() if isinstance(s, str) and s.strip() else default
+
+
 def validate_issue(path, data, kind, folder_name):
     e = Errs(path)
     if not isinstance(data, dict):
@@ -163,6 +172,20 @@ def validate_issue(path, data, kind, folder_name):
                 e.add("date", "폴더 이름(%s)과 같아야 합니다: %r" % (folder_name, d))
     if "updated" in data and data["updated"] is not None and not isinstance(data["updated"], str):
         e.add("updated", "문자열이어야 합니다")
+    v = data.get("voice")
+    if v is not None:
+        if not isinstance(v, dict):
+            e.add("voice", "객체여야 합니다 (sign, cat, outro)")
+        else:
+            for k in v:
+                if k not in VOICE_MAX:
+                    e.add("voice." + k, "알 수 없는 항목 (쓸 수 있는 것: sign, cat, outro)")
+            for k, mx in VOICE_MAX.items():
+                if k in v and v[k] is not None:
+                    if not is_str(v[k]):
+                        e.add("voice." + k, "비어 있지 않은 문자열이어야 합니다")
+                    elif len(v[k]) > mx:
+                        e.add("voice." + k, "%d자 이하로 줄여야 합니다 (지금 %d자)" % (mx, len(v[k])))
     secs = data.get("sections")
     if not isinstance(secs, list) or not secs:
         e.add("sections", "비어 있지 않은 목록이어야 합니다")
@@ -875,6 +898,18 @@ Array.prototype.forEach.call(document.querySelectorAll(ALL),function(el){
 
 # 작은 움직임 3가지(인스타 '흔한 사이트 살리는 애니메이션' 참고): ① 누르면 쫀득 ② 탭 표시가 미끄러짐 ③ 깃허브 별 수 카운트업
 CSS_MICRO = r"""
+/* 홈 책갈피: 화면 왼쪽 위에 걸린 라임 책갈피, 누르면 도서관 첫 화면 */
+a.homebm{position:fixed;top:0;left:max(14px,env(safe-area-inset-left));z-index:60;width:40px;height:58px;display:grid;place-items:end center;padding:0 0 17px;margin:0;
+  background:linear-gradient(180deg,#8fd81a,#C6FF3D 55%,#d9ff7a);color:#0B0B0F!important;text-decoration:none;font-size:1.05rem;line-height:1;border:0!important;border-radius:0!important;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+a.homebm:hover,a.homebm:focus-visible{transform:translateY(5px)}
+a.homebm:focus-visible{outline:none;background:#fff}
+.homebm-sp{flex:none;width:46px;height:1px}
+/* 책 펼치고 넘어오면: 종이색에서 네온으로 스르륵 */
+@media (prefers-reduced-motion:no-preference){
+ html.from-book body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#F7F0DE;animation:paperout .65s cubic-bezier(.2,.7,.2,1) .05s both}
+ @keyframes paperout{to{opacity:0;visibility:hidden}}
+}
 /* ① 누르면 살짝 눌림 */
 a,button,summary,[role=tab],label{-webkit-tap-highlight-color:transparent}
 button,summary,[role=tab]{touch-action:manipulation}
@@ -1382,7 +1417,39 @@ try{var ph=swaiPhone();Array.prototype.forEach.call(document.querySelectorAll('a
 # ----------------------------------------------------------------------------
 # 페이지 조립
 # ----------------------------------------------------------------------------
-def shell(title, body_class, css, body, js, head=""):
+SITE_URL = "https://swainews.pages.dev/"
+OG_DESC = "밤새 터진 AI 소식, 고양이 사서가 매일 아침 7시에 입고함. 깃허브 떡상 AI까지 한 번에"
+
+
+def og_meta(title, desc="", path=""):
+    """카톡·인스타·스레드 링크 미리보기(썸네일 카드)."""
+    desc = re.sub(r"[*`]", "", desc or OG_DESC)
+    if len(desc) > 110:
+        desc = desc[:108].rstrip() + "…"
+    url = SITE_URL + path
+    tags = [("property", "og:type", "website"), ("property", "og:site_name", "SwAI 도서관 · 스와이"),
+            ("property", "og:title", re.sub(r"[*`]", "", title)), ("property", "og:description", desc),
+            ("property", "og:url", url), ("property", "og:image", SITE_URL + "og.png"),
+            ("property", "og:image:width", "1200"), ("property", "og:image:height", "630"),
+            ("property", "og:image:alt", "고양이 사서가 있는 SwAI 마법숲 도서관"),
+            ("property", "og:locale", "ko_KR"), ("name", "twitter:card", "summary_large_image"),
+            ("name", "description", desc)]
+    return "".join('<meta %s="%s" content="%s">\n' % (a, k, esc(v)) for a, k, v in tags)
+
+
+HOME_BM = '<a class="homebm" href="%sindex.html" aria-label="홈으로 (도서관 첫 화면)" title="홈으로">🏠</a>'
+
+
+def article_head(issue):
+    """기사 화면 머리: 읽음 표시(첫 화면 책에 '대출 완료' 도장) + 책 펼치고 넘어왔는지 확인."""
+    key = "%s/%s" % (issue["kind"], issue["date"])
+    return ("try{var K=%s,r=JSON.parse(localStorage.getItem('swai.read')||'[]');if(r.indexOf(K)<0){r.push(K);"
+            "localStorage.setItem('swai.read',JSON.stringify(r.slice(-80)));}}catch(e){}"
+            "try{if(sessionStorage.getItem('swai.fromBook')){sessionStorage.removeItem('swai.fromBook');"
+            "document.documentElement.classList.add('from-book');}}catch(e){}" % json.dumps(key))
+
+
+def shell(title, body_class, css, body, js, head="", meta=""):
     head = STILL_JS + "\n" + DBG_JS + ("\n" + head if head else "")
     css = css + CSS_NEON + ("" if body_class == "router" else CSS_FX) + CSS_MICRO
     js = js + ("" if body_class == "router" else SPOT_JS) + "</script>\n<script>" + JS_MICRO  # 별도 태그: 오류가 나도 다른 스크립트에 영향 없게
@@ -1399,7 +1466,7 @@ def shell(title, body_class, css, body, js, head=""):
             "<meta name=\"application-name\" content=\"스와이\">\n"
             "<meta name=\"mobile-web-app-capable\" content=\"yes\">\n"
             "<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n"
-            "<title>%s</title>\n"
+            "<title>%s</title>\n%s"
             "<link rel=\"preconnect\" href=\"https://cdn.jsdelivr.net\" crossorigin>\n"
             "<link rel=\"stylesheet\" href=\"%s\">\n"
             "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n"
@@ -1408,7 +1475,7 @@ def shell(title, body_class, css, body, js, head=""):
             "<style>%s</style>\n%s</head>\n<body class=\"%s\">\n%s\n"
             "<div id=\"toast\" class=\"toast\" role=\"status\" aria-live=\"polite\"></div>\n"
             "<script>%s</script>\n</body>\n</html>\n"
-            % (esc(title), FONT_URL, DISP_FONT_URL, css, "<script>%s</script>\n" % head if head else "", body_class, body, js))
+            % (esc(title), meta, FONT_URL, DISP_FONT_URL, css, "<script>%s</script>\n" % head if head else "", body_class, body, js))
 
 
 def week_range(wdate):
@@ -1457,7 +1524,7 @@ def end_nav(issue, site, mode, other_btn=""):
             o.append('<a class="btn grow" href="../../weeks/%s/%s">이 주의 주간 정리 · %s</a>'
                      % (w["date"], f, esc(w["data"]["label"])))
     o.append(other_btn)
-    o.append('<a class="btn grow" href="../../index.html">목록으로</a></div>')
+    o.append('<a class="btn grow" href="../../index.html">🏠 홈으로</a></div>')
     html_ = "".join(o)
     if issue["type"] == "weekly":
         ds = site.days_in(issue)
@@ -1468,7 +1535,8 @@ def end_nav(issue, site, mode, other_btn=""):
 
 
 def end_text(issue):
-    return "내일 아침 7시에 또 근황 들고 옴, 씨유 👋" if issue["type"] == "daily" else "다음 주 월요일에 한 주 결산 들고 옴 👋"
+    return voice(issue, "outro", "내일 아침 7시에 또 근황 들고 옴, 씨유 👋" if issue["type"] == "daily"
+                 else "다음 주 월요일에 한 주 결산 들고 옴 👋")
 
 
 def sec_head(i, s, call=""):
@@ -1556,13 +1624,14 @@ def build_pc(issue, site):
     dots = "".join('<button type="button" class="dot" aria-label="%d번째 장: %s"></button>' % (k + 1, esc(t))
                    for k, t in enumerate(titles))
     body = (
-        '<header class="top"><a href="../../index.html">목록</a><span class="brand">스와이 · %s</span>'
+        HOME_BM % "../../" + '<header class="top"><span class="homebm-sp"></span><span class="brand">스와이 · %s</span>'
         '<a href="phone.html" data-view="phone">폰으로 보기</a>'
         '<a href="index.html" data-auto>자동으로 보기</a></header>\n%s\n'
         '<main class="deck" id="deck" tabindex="-1">%s</main>\n'
         '<footer class="foot"><nav class="dots" aria-label="장 이동">%s</nav><span id="counter" aria-live="polite"></span></footer>'
         % (esc(d["label"]), ticker(issue), "\n".join(slides), dots))
-    return shell("스와이 · %s (컴퓨터판)" % d["label"], "pc", CSS_BASE + CSS_PC, body, JS_COMMON + JS_PC + JS_VIEW, HEAD_PC)
+    return shell("스와이 · %s (컴퓨터판)" % d["label"], "pc", CSS_BASE + CSS_PC, body, JS_COMMON + JS_PC + JS_VIEW,
+                 HEAD_PC + "\n" + article_head(issue), issue_og(issue, "pc.html"))
 
 
 def build_phone(issue, site):
@@ -1581,13 +1650,13 @@ def build_phone(issue, site):
            sec_head(i, s, call_no(issue, i)).replace("<h2>", '<h2 id="%s-h">' % esc(s["id"])),
            render_blocks(s, cx)) for i, s in enumerate(secs))
     body = (
-        '<div class="bar"><div class="bar-in"><a class="bar-back" href="../../index.html" aria-label="목록">‹</a>'
+        HOME_BM % "../../" + '<div class="bar"><div class="bar-in"><span class="homebm-sp"></span>'
         '<span class="bar-title">스와이 · %s</span>'
         '<button type="button" class="bar-toc" id="tocBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">목차</button></div>%s</div>\n'
         '<dialog id="sheet" aria-label="목차"><div class="sheet-in"><div class="sheet-head"><h2>목차</h2>'
         '<button type="button" class="sheet-close" aria-label="닫기">×</button></div><ol>%s</ol></div></dialog>\n'
         '<main class="wrap">\n'
-        '<header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a>'
+        '<header class="cover"><div class="links">'
         '<a class="btn" href="pc.html" data-view="pc">컴퓨터로 보기</a>'
         '<a class="btn" href="index.html" data-auto>자동으로 보기</a></div>'
         '%s%s<h1>%s</h1><div class="meta">%s · %s</div><p class="intro">%s</p></header>\n'
@@ -1597,11 +1666,19 @@ def build_phone(issue, site):
            rich(d["intro"]), toc_items, secs_html, end_text(issue), esc(d["label"]),
            end_nav(issue, site, "phone", '<a class="btn grow" href="pc.html" data-view="pc">컴퓨터로 보기</a>'),
            fmt_updated(d.get("updated"))))
-    return shell("스와이 · %s (폰판)" % d["label"], "phone", CSS_BASE + CSS_PHONE, body, JS_COMMON + JS_PHONE + JS_VIEW, HEAD_PHONE)
+    return shell("스와이 · %s (폰판)" % d["label"], "phone", CSS_BASE + CSS_PHONE, body, JS_COMMON + JS_PHONE + JS_VIEW,
+                 HEAD_PHONE + "\n" + article_head(issue), issue_og(issue, "phone.html"))
 
 
 def card_link(issue, text, cls="stretch"):
     return '<a class="%s" href="%s/%s/index.html">%s</a>' % (cls, issue["kind"], issue["date"], text)
+
+
+def issue_og(issue, page):
+    d = issue["data"]
+    kind = "일간" if issue["type"] == "daily" else "주간"
+    return og_meta("%s · %s %s" % (voice(issue, "sign", "SwAI 도서관"), d["label"], kind), d["theme"],
+                   "%s/%s/%s" % (issue["kind"], issue["date"], page))
 
 
 def build_router(issue):
@@ -1614,7 +1691,7 @@ def build_router(issue):
         '<noscript><p><a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p></noscript>'
         '</main>' % esc(d["label"]))
     head = DETECT_JS + "\ntry{location.replace((swaiPhone()?'phone.html':'pc.html')+location.hash);}catch(e){}"
-    return shell("스와이 · %s" % d["label"], "router", CSS_BASE, body, "", head)
+    return shell("스와이 · %s" % d["label"], "router", CSS_BASE, body, "", head, issue_og(issue, ""))
 
 
 WD_KO = "월화수목금토일"
@@ -1826,6 +1903,15 @@ CLASSIC_REDIRECT = ("<script>try{if(localStorage.getItem('swai.classic')==='1'&&
                     "location.replace('classic.html'+location.hash);}catch(e){}</script>")
 
 
+def hero_sign(site):
+    """첫 화면 큰 제목: 오늘 일간의 voice.sign. 없으면 기본 문구. 끝 낱말은 라임 강조."""
+    s = voice(site.days[-1], "sign", "") if site.days else ""
+    if not s:
+        return 'AI판 소식,<br><em class="shine">다 여기 꽂혀 있음</em>'
+    w = s.rsplit(" ", 1)
+    return esc(w[0]) + ' <em class="shine">%s</em>' % esc(w[1]) if len(w) == 2 else '<em class="shine">%s</em>' % esc(s)
+
+
 def build_index(site):
     SW = ('<button type="button" class="mswitch" role="switch" aria-checked="true">'
           '<span class="sw-l">배경 움직임</span><span class="sw-t" aria-hidden="true"><i></i></span></button>')
@@ -1870,14 +1956,16 @@ def build_index(site):
            + '</ul><div class="snav-set"><p class="snav-upd">매일 아침 7시, 따끈하게 올라옴</p></div></nav>')
     body = (vctl_html(True) + '<section class="zoom" aria-labelledby="zt"><div class="zstage"><div class="zring" aria-hidden="true"></div><div class="zcopy">'
             '<div class="logo"><span class="lg-dot" aria-hidden="true"></span><span>Sw<b>AI</b></span></div>'
-            '<h1 id="zt">AI판 어제도<br><em class="shine">난리자베스</em>였음</h1>'
+            '<h1 id="zt">%%s</h1>'
             '<p>밤새 터진 거 대신 다 봐 둠. 아침 7시에 요약.txt로 던져 줌</p>'
             '<a class="btn primary zgo" href="#today">오늘 근황 레츠고 ↓</a></div>'
             '<div class="zhint" aria-hidden="true"><span></span>내리면 시작함</div></div></section>'
             '<div class="shell" id="main">%s<main class="smain">%s'
             '<p class="foot-note">홈 화면에 박제해 두면 아침마다 알아서 와 있음 ☕</p></main></div>'
             % (nav, "\n".join(secs)))
-    return shell("스와이 · AI판 근황 요약.txt", "index", CSS_BASE + CSS_INDEX + CSS_SHELF + VCTL_CSS, body, DETECT_JS + JS_INDEX + JS_SHELF + VCTL_JS)
+    body = body.replace('<h1 id="zt">%s</h1>', '<h1 id="zt">%s</h1>' % hero_sign(site), 1)
+    return shell("스와이 · AI판 근황 요약.txt", "index", CSS_BASE + CSS_INDEX + CSS_SHELF + VCTL_CSS, body,
+                 DETECT_JS + JS_INDEX + JS_SHELF + VCTL_JS, "", og_meta("SwAI 도서관 · 클래식", "", "classic.html"))
 
 
 # ----------------------------------------------------------------------------
@@ -2174,28 +2262,28 @@ sel(fromHash(),false,true);
 
 def build_gh_pc(gh):
     body = (
-        '<div class="gtop"><a class="gback" href="../index.html">← 목록</a>'
+        HOME_BM % "../" + '<div class="gtop"><span class="homebm-sp"></span>'
         '<span class="sw"><a href="phone.html" data-view="phone">폰 화면으로 보기</a>'
         '<a href="index.html" data-auto>자동으로 보기</a></span></div>\n'
         '<main class="gpage"><header class="ghead"><h1>요즘 깃허브에서 떡상한 AI</h1><p>%s 업데이트</p></header>\n'
         '<div class="gtabs" role="tablist" aria-label="순위 기간">%s</div>\n%s</main>'
         % (esc(gh["rank"]["updated"]), gh_tabs_html(), gh_panels(gh, "pc")))
     return shell("스와이 · 깃허브 떡상 AI (컴퓨터판)", "pc ghpc", CSS_BASE + CSS_GH + CSS_GH_PC, body,
-                 JS_COMMON + JS_GH + JS_VIEW, HEAD_PC)
+                 JS_COMMON + JS_GH + JS_VIEW, HEAD_PC, og_meta("요즘 깃허브에서 떡상한 AI · SwAI 도서관", "오늘·이번 주·30일 동안 별 많이 받은 AI 저장소 순위. 뭐 하는 건지랑 설치 프롬프트까지", "github/"))
 
 
 def build_gh_phone(gh):
     body = (
-        '<div class="gwrap"><div class="gbar"><a class="gback" href="../index.html" aria-label="목록">‹</a>'
+        HOME_BM % "../" + '<div class="gwrap"><div class="gbar"><span class="homebm-sp"></span>'
         '<span class="ttl">스와이 · 깃허브</span></div>\n'
         '<header class="ghead"><h1>요즘 깃허브에서 떡상한 AI</h1><p>%s 업데이트</p></header>\n'
-        '<div class="gsw"><a class="btn" href="../index.html">목록</a>'
+        '<div class="gsw">'
         '<a class="btn" href="pc.html" data-view="pc">PC 화면으로 보기</a>'
         '<a class="btn" href="index.html" data-auto>자동으로 보기</a></div>\n'
         '<div class="gtabs" role="tablist" aria-label="순위 기간">%s</div>\n<main>%s</main></div>'
         % (esc(gh["rank"]["updated"]), gh_tabs_html(), gh_panels(gh, "phone")))
     return shell("스와이 · 깃허브 떡상 AI (폰판)", "phone ghphone", CSS_BASE + CSS_GH + CSS_GH_PHONE, body,
-                 JS_COMMON + JS_GH + JS_VIEW, HEAD_PHONE)
+                 JS_COMMON + JS_GH + JS_VIEW, HEAD_PHONE, og_meta("요즘 깃허브에서 떡상한 AI · SwAI 도서관", "오늘·이번 주·30일 동안 별 많이 받은 AI 저장소 순위. 뭐 하는 건지랑 설치 프롬프트까지", "github/"))
 
 
 def build_gh_router():
@@ -2207,7 +2295,7 @@ def build_gh_router():
         '<noscript><p><a href="phone.html">폰으로 보기</a> · <a href="pc.html">컴퓨터로 보기</a></p></noscript>'
         '</main>')
     head = DETECT_JS + "\ntry{location.replace((swaiPhone()?'phone.html':'pc.html')+location.hash);}catch(e){}"
-    return shell("스와이 · 깃허브 떡상 AI", "router", CSS_BASE, body, "", head)
+    return shell("스와이 · 깃허브 떡상 AI", "router", CSS_BASE, body, "", head, og_meta("요즘 깃허브에서 떡상한 AI · SwAI 도서관", "오늘·이번 주·30일 동안 별 많이 받은 AI 저장소 순위. 뭐 하는 건지랑 설치 프롬프트까지", "github/"))
 
 
 def gh_index_card(gh):

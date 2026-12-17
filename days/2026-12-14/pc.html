@@ -14,6 +14,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>스와이 · 12월 14일 (월) (컴퓨터판)</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SwAI 도서관 · 스와이">
+<meta property="og:title" content="SwAI 도서관 · 12월 14일 (월) 일간">
+<meta property="og:description" content="20분 만에 스캐너 배운 AI, 반복 작업은 스킬로 ㄱㄱ">
+<meta property="og:url" content="https://swainews.pages.dev/days/2026-12-14/pc.html">
+<meta property="og:image" content="https://swainews.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="고양이 사서가 있는 SwAI 마법숲 도서관">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="20분 만에 스캐너 배운 AI, 반복 작업은 스킬로 ㄱㄱ">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -527,6 +539,18 @@ body.phone .mc{scale:.86;transform-origin:0 0}
 .mc-caret.blink{animation:mc-blink .5s steps(1) 3}
 @keyframes mc-blink{50%{opacity:0}}
 
+/* 홈 책갈피: 화면 왼쪽 위에 걸린 라임 책갈피, 누르면 도서관 첫 화면 */
+a.homebm{position:fixed;top:0;left:max(14px,env(safe-area-inset-left));z-index:60;width:40px;height:58px;display:grid;place-items:end center;padding:0 0 17px;margin:0;
+  background:linear-gradient(180deg,#8fd81a,#C6FF3D 55%,#d9ff7a);color:#0B0B0F!important;text-decoration:none;font-size:1.05rem;line-height:1;border:0!important;border-radius:0!important;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+a.homebm:hover,a.homebm:focus-visible{transform:translateY(5px)}
+a.homebm:focus-visible{outline:none;background:#fff}
+.homebm-sp{flex:none;width:46px;height:1px}
+/* 책 펼치고 넘어오면: 종이색에서 네온으로 스르륵 */
+@media (prefers-reduced-motion:no-preference){
+ html.from-book body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#F7F0DE;animation:paperout .65s cubic-bezier(.2,.7,.2,1) .05s both}
+ @keyframes paperout{to{opacity:0;visibility:hidden}}
+}
 /* ① 누르면 살짝 눌림 */
 a,button,summary,[role=tab],label{-webkit-tap-highlight-color:transparent}
 button,summary,[role=tab]{touch-action:manipulation}
@@ -571,10 +595,11 @@ try{if(navigator.userAgentData&&navigator.userAgentData.mobile===true)return tru
 if(/Android|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent||''))return true;
 try{return window.matchMedia('(max-width: 767px)').matches;}catch(e){return false;}
 }
-try{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}</script>
+try{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}
+try{var K="days/2026-12-14",r=JSON.parse(localStorage.getItem('swai.read')||'[]');if(r.indexOf(K)<0){r.push(K);localStorage.setItem('swai.read',JSON.stringify(r.slice(-80)));}}catch(e){}try{if(sessionStorage.getItem('swai.fromBook')){sessionStorage.removeItem('swai.fromBook');document.documentElement.classList.add('from-book');}}catch(e){}</script>
 </head>
 <body class="pc">
-<header class="top"><a href="../../index.html">목록</a><span class="brand">스와이 · 12월 14일 (월)</span><a href="phone.html" data-view="phone">폰으로 보기</a><a href="index.html" data-auto>자동으로 보기</a></header>
+<a class="homebm" href="../../index.html" aria-label="홈으로 (도서관 첫 화면)" title="홈으로">🏠</a><header class="top"><span class="homebm-sp"></span><span class="brand">스와이 · 12월 14일 (월)</span><a href="phone.html" data-view="phone">폰으로 보기</a><a href="index.html" data-auto>자동으로 보기</a></header>
 <div class="ticker" aria-hidden="true"><div class="tk-track"><span class="tk-live">● TODAY</span><span class="tk-i"><b>01</b>GPT-6.3 Astra가 마이크로필름 스캐너를 배워서 돌림</span><span class="tk-i"><b>02</b>Dario Amodei, 60 Minutes에서 &quot;AI는 예측하기 어려운 기술&quot;</span><span class="tk-i"><b>03</b>자주 시키는 일은 Claude Code 스킬로 남겨 두기</span><span class="tk-live">● TODAY</span><span class="tk-i"><b>01</b>GPT-6.3 Astra가 마이크로필름 스캐너를 배워서 돌림</span><span class="tk-i"><b>02</b>Dario Amodei, 60 Minutes에서 &quot;AI는 예측하기 어려운 기술&quot;</span><span class="tk-i"><b>03</b>자주 시키는 일은 Claude Code 스킬로 남겨 두기</span></div></div>
 <main class="deck" id="deck" tabindex="-1"><section class="slide" id="s1" aria-label="표지"><div class="slide-in cover"><div class="mast"><span class="mast-brand">SwAI</span><span class="mast-meta">VOL.03 · 2026.12.14 MON · DAILY EDITION</span></div><div class="stamp" aria-hidden="true"><span>SwAI 도서관</span><b>입고</b><span>2026.12.14</span></div><h1>20분 만에 스캐너 배운 AI, 반복 작업은 스킬로 ㄱㄱ</h1><div class="meta">12월 14일 (월) · 다룬 날 · 12/13</div><p class="intro">일요일이라 조용한 하루였음. 한 역사학자가 GPT-6.3 Astra에게 마이크로필름 스캐너를 맡긴 실험 후기가 나왔고, Anthropic의 Dario Amodei CEO는 60 Minutes 인터뷰에서 AI 안전을 이야기함. 오늘은 반복하는 일을 Claude Code 스킬로 남기는 머스트해브 꿀팁을 정리함.</p><div class="actions"><button type="button" class="btn primary" data-go="2">목차 보기</button></div></div><button type="button" class="next-cue" data-go="2"><span class="mouse" aria-hidden="true"></span><span class="nx">휠 내리면 다음 장</span><b>목차</b></button></section>
 <section class="slide" id="s2" aria-label="목차"><div class="slide-in"><h2 class="slide-title">목차</h2><div class="toc-grid"><button type="button" class="toc-card" data-go="3"><span class="no">01</span><span class="tag" style="--tc:#3DFFB4"><i></i>OpenAI</span><b>GPT-6.3 Astra가 마이크로필름 스캐너를 배워서 돌림</b><span class="sub">역사학자 한 명의 실험 후기임. 결과는 본인 보고 기준임</span></button><button type="button" class="toc-card" data-go="4"><span class="no">02</span><span class="tag" style="--tc:#FF8A4C"><i></i>Anthropic</span><b>Dario Amodei, 60 Minutes에서 &quot;AI는 예측하기 어려운 기술&quot;</b><span class="sub">방송 전 공개된 CNBC 미리보기 기사 기준임</span></button><button type="button" class="toc-card" data-go="5"><span class="no">03</span><span class="tag" style="--tc:#C6FF3D"><i></i>활용</span><b>자주 시키는 일은 Claude Code 스킬로 남겨 두기</b><span class="sub">같은 설명을 매번 붙여 넣지 않아도 /이름 한 번이면 됨</span></button></div></div><button type="button" class="next-cue" data-go="3"><span class="nx">NEXT</span><b>01 GPT-6.3 Astra가 마이크로필름 스캐너를 배워서 돌림</b><i aria-hidden="true">↓</i></button></section>
@@ -594,7 +619,7 @@ try{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}</scr
 <div class="b-prompts"><div class="prompt"><div class="ph"><h5>스킬 초안 만들기</h5><button type="button" class="copy">복사</button></div><pre><code>내가 자주 시키는 일을 Claude Code 스킬로 만들고 싶어. 먼저 나에게 (1) 어떤 일인지 (2) 보통 어떤 순서로 하는지 (3) 결과를 어떤 모양으로 받고 싶은지 물어봐 줘. 답을 들은 뒤 ~/.claude/skills/ 아래에 SKILL.md 초안을 만들고, description에는 언제 쓰는지가 드러나게 적어 줘. 파일을 쓰기 전에 내용을 먼저 보여 주고 확인받아 줘.</code></pre></div><div class="prompt"><div class="ph"><h5>지금 대화를 스킬로</h5><button type="button" class="copy">복사</button></div><pre><code>방금 우리가 한 작업 순서를 다음에도 쓸 수 있게 스킬로 정리해 줘. 이번에만 해당하는 값(파일 이름, 날짜 등)은 빼고 일반화한 SKILL.md 초안을 보여 줘. 저장 위치는 내가 정할 수 있게 개인용과 프로젝트용 중 어디가 나은지도 알려 줘.</code></pre></div><div class="prompt"><div class="ph"><h5>위험한 스킬 점검</h5><button type="button" class="copy">복사</button></div><pre><code>.claude/skills/ 폴더의 스킬들을 읽고, 파일 삭제·커밋·배포처럼 부작용이 있는 지시가 들어 있는 것을 찾아 줘. 그런 스킬에는 disable-model-invocation: true를 넣는 게 좋을지 하나씩 이유와 함께 알려 주되, 파일은 바꾸지 마.</code></pre></div></div>
 <div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>위 프롬프트는 공식 문서의 스킬 설명을 바탕으로 만든 예시임. Astra의 skill은 OpenAI Codex 쪽 이야기이고, Claude Code 스킬과 같은 형식인지는 기사에 나오지 않아 확인 안 됨.</p></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Claude Code docs: Extend Claude with skills</a></li><li><a href="https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/" target="_blank" rel="noopener noreferrer">The Decoder: GPT-6.3 Astra learned to run a robotic microfilm scanner in 20 minutes</a></li></ul></div></div></div><button type="button" class="next-cue" data-go="6"><span class="nx">NEXT</span><b>끝</b><i aria-hidden="true">↓</i></button></section>
-<section class="slide" id="s6" aria-label="끝"><div class="slide-in endwrap"><h2>내일 아침 7시에 또 근황 들고 옴, 씨유 👋</h2><p>12월 14일 (월) · 끝까지 읽어 줘서 쌩큐베리감사</p><div class="endnav"><a class="btn grow" href="../2026-12-13/pc.html">← 전날 · 12월 13일 (일)</a><a class="btn grow" href="../2026-12-15/pc.html">다음날 · 12월 15일 (화) →</a><a class="btn grow" href="../../weeks/2026-12-07/pc.html">이 주의 주간 정리 · 12월 2주</a><button type="button" class="btn grow" data-go="2">목차로</button><a class="btn grow" href="../../index.html">목록으로</a></div><div class="upd">2026-12-14 07:00 업데이트</div></div></section></main>
+<section class="slide" id="s6" aria-label="끝"><div class="slide-in endwrap"><h2>내일 아침 7시에 또 근황 들고 옴, 씨유 👋</h2><p>12월 14일 (월) · 끝까지 읽어 줘서 쌩큐베리감사</p><div class="endnav"><a class="btn grow" href="../2026-12-13/pc.html">← 전날 · 12월 13일 (일)</a><a class="btn grow" href="../2026-12-15/pc.html">다음날 · 12월 15일 (화) →</a><a class="btn grow" href="../../weeks/2026-12-07/pc.html">이 주의 주간 정리 · 12월 2주</a><button type="button" class="btn grow" data-go="2">목차로</button><a class="btn grow" href="../../index.html">🏠 홈으로</a></div><div class="upd">2026-12-14 07:00 업데이트</div></div></section></main>
 <footer class="foot"><nav class="dots" aria-label="장 이동"><button type="button" class="dot" aria-label="1번째 장: 표지"></button><button type="button" class="dot" aria-label="2번째 장: 목차"></button><button type="button" class="dot" aria-label="3번째 장: 01 GPT-6.3 Astra가 마이크로필름 스캐너를 배워서 돌림"></button><button type="button" class="dot" aria-label="4번째 장: 02 Dario Amodei, 60 Minutes에서 &quot;AI는 예측하기 어려운 기술&quot;"></button><button type="button" class="dot" aria-label="5번째 장: 03 자주 시키는 일은 Claude Code 스킬로 남겨 두기"></button><button type="button" class="dot" aria-label="6번째 장: 끝"></button></nav><span id="counter" aria-live="polite"></span></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>

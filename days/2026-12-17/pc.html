@@ -14,6 +14,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>스와이 · 12월 17일 (목) (컴퓨터판)</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SwAI 도서관 · 스와이">
+<meta property="og:title" content="어서오삼, 오늘 Gemini 귀 열림 · 12월 17일 (목) 일간">
+<meta property="og:description" content="동시에 보고 듣고 말하는 Gemini, 사이버 방어 전용 Titanium, Claude 계정으로 플러그인 로그인">
+<meta property="og:url" content="https://swainews.pages.dev/days/2026-12-17/pc.html">
+<meta property="og:image" content="https://swainews.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="고양이 사서가 있는 SwAI 마법숲 도서관">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="동시에 보고 듣고 말하는 Gemini, 사이버 방어 전용 Titanium, Claude 계정으로 플러그인 로그인">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -527,6 +539,18 @@ body.phone .mc{scale:.86;transform-origin:0 0}
 .mc-caret.blink{animation:mc-blink .5s steps(1) 3}
 @keyframes mc-blink{50%{opacity:0}}
 
+/* 홈 책갈피: 화면 왼쪽 위에 걸린 라임 책갈피, 누르면 도서관 첫 화면 */
+a.homebm{position:fixed;top:0;left:max(14px,env(safe-area-inset-left));z-index:60;width:40px;height:58px;display:grid;place-items:end center;padding:0 0 17px;margin:0;
+  background:linear-gradient(180deg,#8fd81a,#C6FF3D 55%,#d9ff7a);color:#0B0B0F!important;text-decoration:none;font-size:1.05rem;line-height:1;border:0!important;border-radius:0!important;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+a.homebm:hover,a.homebm:focus-visible{transform:translateY(5px)}
+a.homebm:focus-visible{outline:none;background:#fff}
+.homebm-sp{flex:none;width:46px;height:1px}
+/* 책 펼치고 넘어오면: 종이색에서 네온으로 스르륵 */
+@media (prefers-reduced-motion:no-preference){
+ html.from-book body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#F7F0DE;animation:paperout .65s cubic-bezier(.2,.7,.2,1) .05s both}
+ @keyframes paperout{to{opacity:0;visibility:hidden}}
+}
 /* ① 누르면 살짝 눌림 */
 a,button,summary,[role=tab],label{-webkit-tap-highlight-color:transparent}
 button,summary,[role=tab]{touch-action:manipulation}
@@ -571,10 +595,11 @@ try{if(navigator.userAgentData&&navigator.userAgentData.mobile===true)return tru
 if(/Android|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent||''))return true;
 try{return window.matchMedia('(max-width: 767px)').matches;}catch(e){return false;}
 }
-try{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}</script>
+try{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}
+try{var K="days/2026-12-17",r=JSON.parse(localStorage.getItem('swai.read')||'[]');if(r.indexOf(K)<0){r.push(K);localStorage.setItem('swai.read',JSON.stringify(r.slice(-80)));}}catch(e){}try{if(sessionStorage.getItem('swai.fromBook')){sessionStorage.removeItem('swai.fromBook');document.documentElement.classList.add('from-book');}}catch(e){}</script>
 </head>
 <body class="pc">
-<header class="top"><a href="../../index.html">목록</a><span class="brand">스와이 · 12월 17일 (목)</span><a href="phone.html" data-view="phone">폰으로 보기</a><a href="index.html" data-auto>자동으로 보기</a></header>
+<a class="homebm" href="../../index.html" aria-label="홈으로 (도서관 첫 화면)" title="홈으로">🏠</a><header class="top"><span class="homebm-sp"></span><span class="brand">스와이 · 12월 17일 (목)</span><a href="phone.html" data-view="phone">폰으로 보기</a><a href="index.html" data-auto>자동으로 보기</a></header>
 <div class="ticker" aria-hidden="true"><div class="tk-track"><span class="tk-live">● TODAY</span><span class="tk-i"><b>01</b>Gemini Live Duplex 1 나옴, 말하는 중에도 듣고 봄</span><span class="tk-i"><b>02</b>Gemini Titanium, 사이버 방어 전용인데 아무나는 못 씀</span><span class="tk-i"><b>03</b>Claude 계정으로 플러그인 바로 로그인, 꿀팁 정리</span><span class="tk-live">● TODAY</span><span class="tk-i"><b>01</b>Gemini Live Duplex 1 나옴, 말하는 중에도 듣고 봄</span><span class="tk-i"><b>02</b>Gemini Titanium, 사이버 방어 전용인데 아무나는 못 씀</span><span class="tk-i"><b>03</b>Claude 계정으로 플러그인 바로 로그인, 꿀팁 정리</span></div></div>
 <main class="deck" id="deck" tabindex="-1"><section class="slide" id="s1" aria-label="표지"><div class="slide-in cover"><div class="mast"><span class="mast-brand">SwAI</span><span class="mast-meta">VOL.06 · 2026.12.17 THU · DAILY EDITION</span></div><div class="stamp" aria-hidden="true"><span>SwAI 도서관</span><b>입고</b><span>2026.12.17</span></div><h1>동시에 보고 듣고 말하는 Gemini, 사이버 방어 전용 Titanium, Claude 계정으로 플러그인 로그인</h1><div class="meta">12월 17일 (목) · 다룬 날 · 12/16</div><p class="intro">어제 Google이 말하면서 동시에 듣는 음성 모델을 냈고, 보안 전용 모델 Gemini Titanium도 공개함. Anthropic은 Claude 계정으로 플러그인에 로그인하는 베타를 열었음. 오늘 빅뉴스는 이 셋임 ㄱㄱ</p><div class="actions"><button type="button" class="btn primary" data-go="2">목차 보기</button></div></div><button type="button" class="next-cue" data-go="2"><span class="mouse" aria-hidden="true"></span><span class="nx">휠 내리면 다음 장</span><b>목차</b></button></section>
 <section class="slide" id="s2" aria-label="목차"><div class="slide-in"><h2 class="slide-title">목차</h2><div class="toc-grid"><button type="button" class="toc-card" data-go="3"><span class="no">01</span><span class="tag" style="--tc:#4CB6FF"><i></i>Google</span><b>Gemini Live Duplex 1 나옴, 말하는 중에도 듣고 봄</b><span class="sub">Google이 실시간 음성·영상 모델 두 개를 냈음</span></button><button type="button" class="toc-card" data-go="4"><span class="no">02</span><span class="tag" style="--tc:#4CB6FF"><i></i>Google</span><b>Gemini Titanium, 사이버 방어 전용인데 아무나는 못 씀</b><span class="sub">승인된 기관에만 열린 보안 특화 모델임</span></button><button type="button" class="toc-card" data-go="5"><span class="no">03</span><span class="tag" style="--tc:#C6FF3D"><i></i>활용</span><b>Claude 계정으로 플러그인 바로 로그인, 꿀팁 정리</b><span class="sub">Claude가 추천한 플러그인을 가입 없이 연결하는 베타임</span></button></div></div><button type="button" class="next-cue" data-go="3"><span class="nx">NEXT</span><b>01 Gemini Live Duplex 1 나옴, 말하는 중에도 듣고 봄</b><i aria-hidden="true">↓</i></button></section>
@@ -595,7 +620,7 @@ try{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}</scr
 <div class="b-limits"><h4 class="b-title">주의</h4><ul><li>베타임.</li><li>Claude 로그인은 계정 생성과 로그인용이고, Claude 크레딧이나 플랜 사용량은 포함되지 않음.</li></ul></div>
 <div class="b-prompts"><div class="prompt"><div class="ph"><h5>플러그인 추천받기</h5><button type="button" class="copy">복사</button></div><pre><code>내가 요즘 하는 일은 [예: 블로그 운영, 간단한 웹사이트 배포]야. 지금 연결해 쓸 수 있는 Claude 플러그인 중 도움이 될 만한 걸 3개 추천해 줘. 각각 무엇을 대신해 주는지 쉬운 말로 설명하고, 연결하기 전에 어떤 권한이 필요한지 알려 줘.</code></pre></div><div class="prompt"><div class="ph"><h5>연결 전 점검</h5><button type="button" class="copy">복사</button></div><pre><code>플러그인을 연결하려고 해. 이 플러그인이 내 계정에서 읽고 쓸 수 있는 정보와 주의할 점을 체크리스트로 정리해 줘. 내가 승인하기 전에는 아무것도 연결하지 마.</code></pre></div></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://claude.com/resources/articles/connect-plugins-with-claude-account" target="_blank" rel="noopener noreferrer">Claude Help: Connect plugins with your Claude account (beta)</a></li></ul></div></div></div><button type="button" class="next-cue" data-go="6"><span class="nx">NEXT</span><b>끝</b><i aria-hidden="true">↓</i></button></section>
-<section class="slide" id="s6" aria-label="끝"><div class="slide-in endwrap"><h2>내일 아침 7시에 또 근황 들고 옴, 씨유 👋</h2><p>12월 17일 (목) · 끝까지 읽어 줘서 쌩큐베리감사</p><div class="endnav"><a class="btn grow" href="../2026-12-16/pc.html">← 전날 · 12월 16일 (수)</a><button type="button" class="btn grow" data-go="2">목차로</button><a class="btn grow" href="../../index.html">목록으로</a></div><div class="upd">2026-12-17 07:00 업데이트</div></div></section></main>
+<section class="slide" id="s6" aria-label="끝"><div class="slide-in endwrap"><h2>오늘도 완독 아자스, 내일 아침 7시에 또 입고함 👋</h2><p>12월 17일 (목) · 끝까지 읽어 줘서 쌩큐베리감사</p><div class="endnav"><a class="btn grow" href="../2026-12-16/pc.html">← 전날 · 12월 16일 (수)</a><button type="button" class="btn grow" data-go="2">목차로</button><a class="btn grow" href="../../index.html">🏠 홈으로</a></div><div class="upd">2026-12-17 07:00 업데이트</div></div></section></main>
 <footer class="foot"><nav class="dots" aria-label="장 이동"><button type="button" class="dot" aria-label="1번째 장: 표지"></button><button type="button" class="dot" aria-label="2번째 장: 목차"></button><button type="button" class="dot" aria-label="3번째 장: 01 Gemini Live Duplex 1 나옴, 말하는 중에도 듣고 봄"></button><button type="button" class="dot" aria-label="4번째 장: 02 Gemini Titanium, 사이버 방어 전용인데 아무나는 못 씀"></button><button type="button" class="dot" aria-label="5번째 장: 03 Claude 계정으로 플러그인 바로 로그인, 꿀팁 정리"></button><button type="button" class="dot" aria-label="6번째 장: 끝"></button></nav><span id="counter" aria-live="polite"></span></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>

@@ -14,6 +14,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>스와이 · 12월 15일 (화) (폰판)</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SwAI 도서관 · 스와이">
+<meta property="og:title" content="SwAI 도서관 · 12월 15일 (화) 일간">
+<meta property="og:description" content="Gemini agent 등장, Claude는 대화 안에서 디자인·위젯까지">
+<meta property="og:url" content="https://swainews.pages.dev/days/2026-12-15/phone.html">
+<meta property="og:image" content="https://swainews.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="고양이 사서가 있는 SwAI 마법숲 도서관">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Gemini agent 등장, Claude는 대화 안에서 디자인·위젯까지">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -528,6 +540,18 @@ body.phone .mc{scale:.86;transform-origin:0 0}
 .mc-caret.blink{animation:mc-blink .5s steps(1) 3}
 @keyframes mc-blink{50%{opacity:0}}
 
+/* 홈 책갈피: 화면 왼쪽 위에 걸린 라임 책갈피, 누르면 도서관 첫 화면 */
+a.homebm{position:fixed;top:0;left:max(14px,env(safe-area-inset-left));z-index:60;width:40px;height:58px;display:grid;place-items:end center;padding:0 0 17px;margin:0;
+  background:linear-gradient(180deg,#8fd81a,#C6FF3D 55%,#d9ff7a);color:#0B0B0F!important;text-decoration:none;font-size:1.05rem;line-height:1;border:0!important;border-radius:0!important;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+a.homebm:hover,a.homebm:focus-visible{transform:translateY(5px)}
+a.homebm:focus-visible{outline:none;background:#fff}
+.homebm-sp{flex:none;width:46px;height:1px}
+/* 책 펼치고 넘어오면: 종이색에서 네온으로 스르륵 */
+@media (prefers-reduced-motion:no-preference){
+ html.from-book body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#F7F0DE;animation:paperout .65s cubic-bezier(.2,.7,.2,1) .05s both}
+ @keyframes paperout{to{opacity:0;visibility:hidden}}
+}
 /* ① 누르면 살짝 눌림 */
 a,button,summary,[role=tab],label{-webkit-tap-highlight-color:transparent}
 button,summary,[role=tab]{touch-action:manipulation}
@@ -572,13 +596,14 @@ try{if(navigator.userAgentData&&navigator.userAgentData.mobile===true)return tru
 if(/Android|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent||''))return true;
 try{return window.matchMedia('(max-width: 767px)').matches;}catch(e){return false;}
 }
-try{if(!swaiPhone())location.replace('pc.html'+location.hash);}catch(e){}</script>
+try{if(!swaiPhone())location.replace('pc.html'+location.hash);}catch(e){}
+try{var K="days/2026-12-15",r=JSON.parse(localStorage.getItem('swai.read')||'[]');if(r.indexOf(K)<0){r.push(K);localStorage.setItem('swai.read',JSON.stringify(r.slice(-80)));}}catch(e){}try{if(sessionStorage.getItem('swai.fromBook')){sessionStorage.removeItem('swai.fromBook');document.documentElement.classList.add('from-book');}}catch(e){}</script>
 </head>
 <body class="phone">
-<div class="bar"><div class="bar-in"><a class="bar-back" href="../../index.html" aria-label="목록">‹</a><span class="bar-title">스와이 · 12월 15일 (화)</span><button type="button" class="bar-toc" id="tocBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">목차</button></div><div class="ticker" aria-hidden="true"><div class="tk-track"><span class="tk-live">● TODAY</span><span class="tk-i"><b>01</b>Gemini agent, 아침 브리핑과 백그라운드 작업을 맡겨 보기</span><span class="tk-i"><b>02</b>Claude 업데이트 셋: 대화 안 디자인, Plugins API, 홈 화면 위젯</span><span class="tk-i"><b>03</b>VS Code에서 &quot;빌드 왜 실패했어?&quot; 바로 물어보기 꿀팁</span><span class="tk-live">● TODAY</span><span class="tk-i"><b>01</b>Gemini agent, 아침 브리핑과 백그라운드 작업을 맡겨 보기</span><span class="tk-i"><b>02</b>Claude 업데이트 셋: 대화 안 디자인, Plugins API, 홈 화면 위젯</span><span class="tk-i"><b>03</b>VS Code에서 &quot;빌드 왜 실패했어?&quot; 바로 물어보기 꿀팁</span></div></div></div>
+<a class="homebm" href="../../index.html" aria-label="홈으로 (도서관 첫 화면)" title="홈으로">🏠</a><div class="bar"><div class="bar-in"><span class="homebm-sp"></span><span class="bar-title">스와이 · 12월 15일 (화)</span><button type="button" class="bar-toc" id="tocBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">목차</button></div><div class="ticker" aria-hidden="true"><div class="tk-track"><span class="tk-live">● TODAY</span><span class="tk-i"><b>01</b>Gemini agent, 아침 브리핑과 백그라운드 작업을 맡겨 보기</span><span class="tk-i"><b>02</b>Claude 업데이트 셋: 대화 안 디자인, Plugins API, 홈 화면 위젯</span><span class="tk-i"><b>03</b>VS Code에서 &quot;빌드 왜 실패했어?&quot; 바로 물어보기 꿀팁</span><span class="tk-live">● TODAY</span><span class="tk-i"><b>01</b>Gemini agent, 아침 브리핑과 백그라운드 작업을 맡겨 보기</span><span class="tk-i"><b>02</b>Claude 업데이트 셋: 대화 안 디자인, Plugins API, 홈 화면 위젯</span><span class="tk-i"><b>03</b>VS Code에서 &quot;빌드 왜 실패했어?&quot; 바로 물어보기 꿀팁</span></div></div></div>
 <dialog id="sheet" aria-label="목차"><div class="sheet-in"><div class="sheet-head"><h2>목차</h2><button type="button" class="sheet-close" aria-label="닫기">×</button></div><ol><li><a href="#t01"><span class="no">01</span><span>Gemini agent, 아침 브리핑과 백그라운드 작업을 맡겨 보기</span></a></li><li><a href="#t02"><span class="no">02</span><span>Claude 업데이트 셋: 대화 안 디자인, Plugins API, 홈 화면 위젯</span></a></li><li><a href="#t03"><span class="no">03</span><span>VS Code에서 &quot;빌드 왜 실패했어?&quot; 바로 물어보기 꿀팁</span></a></li></ol></div></dialog>
 <main class="wrap">
-<header class="cover"><div class="links"><a class="btn" href="../../index.html">목록</a><a class="btn" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn" href="index.html" data-auto>자동으로 보기</a></div><div class="mast"><span class="mast-brand">SwAI</span><span class="mast-meta">VOL.04 · 2026.12.15 TUE · DAILY EDITION</span></div><div class="stamp" aria-hidden="true"><span>SwAI 도서관</span><b>입고</b><span>2026.12.15</span></div><h1>Gemini agent 등장, Claude는 대화 안에서 디자인·위젯까지</h1><div class="meta">12월 15일 (화) · 다룬 날 · 12/14</div><p class="intro">어제 Google이 스스로 움직이는 Gemini agent를 내놨고, Claude에는 대화 안 디자인 기능과 홈 화면 위젯 베타가 들어옴. VS Code에서 터미널 오류를 바로 물어보는 기능도 쓸 수 있음.</p></header>
+<header class="cover"><div class="links"><a class="btn" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn" href="index.html" data-auto>자동으로 보기</a></div><div class="mast"><span class="mast-brand">SwAI</span><span class="mast-meta">VOL.04 · 2026.12.15 TUE · DAILY EDITION</span></div><div class="stamp" aria-hidden="true"><span>SwAI 도서관</span><b>입고</b><span>2026.12.15</span></div><h1>Gemini agent 등장, Claude는 대화 안에서 디자인·위젯까지</h1><div class="meta">12월 15일 (화) · 다룬 날 · 12/14</div><p class="intro">어제 Google이 스스로 움직이는 Gemini agent를 내놨고, Claude에는 대화 안 디자인 기능과 홈 화면 위젯 베타가 들어옴. VS Code에서 터미널 오류를 바로 물어보는 기능도 쓸 수 있음.</p></header>
 <nav class="toc" id="toc" aria-label="목차"><h2>목차</h2><ol><li><a href="#t01"><span class="no">01</span><span class="t">Gemini agent, 아침 브리핑과 백그라운드 작업을 맡겨 보기</span><i class="tdot" style="--tc:#4CB6FF" aria-hidden="true"></i></a></li><li><a href="#t02"><span class="no">02</span><span class="t">Claude 업데이트 셋: 대화 안 디자인, Plugins API, 홈 화면 위젯</span><i class="tdot" style="--tc:#FF8A4C" aria-hidden="true"></i></a></li><li><a href="#t03"><span class="no">03</span><span class="t">VS Code에서 &quot;빌드 왜 실패했어?&quot; 바로 물어보기 꿀팁</span><i class="tdot" style="--tc:#C6FF3D" aria-hidden="true"></i></a></li></ol></nav>
 <section class="sec" id="t01" aria-labelledby="t01-h"><div class="sec-tab" aria-hidden="true"><span class="secl">SECTION</span><b>01</b><span class="tt">Gemini agent, 아침 브리핑과 백그라운드 작업을 맡겨 보기</span><span class="callno">No.1215.01</span></div><div class="sec-head"><div class="row"><span class="secl">SECTION</span><span class="no">01</span><span class="tag" style="--tc:#4CB6FF"><i></i>Google</span><span class="callno">No.1215.01</span></div><h2 id="t01-h">Gemini agent, 아침 브리핑과 백그라운드 작업을 맡겨 보기</h2><p>Gemini 앱에 스스로 움직이는 Agent 탭과 새 Gemini 4 Live가 나옴</p></div><div class="blocks"><p class="b-text">Google이 12월 14일 <strong>Gemini agent</strong>와 <strong>Gemini 4 Live</strong>를 공개함(The Decoder 기사 기준). Gemini 앱 왼쪽 메뉴의 &quot;Agent&quot; 탭에서 열 수 있고, 질문·계획·백그라운드 작업이 한 대화에 이어짐.</p>
 <ul class="b-list"><li><strong>아침 브리핑</strong>: 매일 아침 우선순위, 일정 충돌, 중요한 받은편지함·캘린더 항목을 요약함.</li><li><strong>먼저 알림</strong>: 낮에는 조용히 있다가 급한 일(곧 낼 청구서, 겹친 약속, 빠진 렌터카 예약 등)만 알림.</li><li><strong>Gemini 4 Live</strong>: 카메라나 화면을 공유하며 작업을 시작하면 백그라운드에서 계속 진행함.</li></ul>
@@ -594,7 +619,7 @@ try{if(!swaiPhone())location.replace('pc.html'+location.hash);}catch(e){}</scrip
 <div class="b-limits"><h4 class="b-title">주의</h4><ul><li>Auto, Plan, Bypass 권한 모드에서는 묻지 않고 조회할 수 있음. Manual, Accept edits 모드에서는 먼저 물음.</li><li>제3자 제공자를 쓰거나 텔레메트리를 끈 환경 등 일부 설정에서는 쓸 수 없음.</li><li>터미널에 비밀번호·키가 찍혔다면 접근을 끄거나 승인 모드로 쓸 것.</li></ul></div>
 <div class="b-prompts"><div class="prompt"><div class="ph"><h5>빌드 실패 원인</h5><button type="button" class="copy">복사</button></div><pre><code>방금 터미널에서 실패한 빌드의 원인을 찾아 줘. 가장 가능성 높은 원인 하나와 고치는 방법을 먼저 알려 주고, 파일을 바꾸기 전에 나에게 확인받아 줘.</code></pre></div><div class="prompt"><div class="ph"><h5>열린 파일과 함께 보기</h5><button type="button" class="copy">복사</button></div><pre><code>지금 열려 있는 탭의 파일들과 마지막 터미널 오류를 같이 보고, 오류가 어느 파일의 어느 부분 때문인지 쉬운 말로 설명해 줘.</code></pre></div></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://claude.com/changelog/vs-code-reads-terminal-and-tabs" target="_blank" rel="noopener noreferrer">Claude Changelog: VS Code reads terminal and tabs</a></li></ul></div></div></section>
-<footer class="end"><h2>내일 아침 7시에 또 근황 들고 옴, 씨유 👋</h2><p>12월 15일 (화) · 끝까지 읽어 줘서 쌩큐베리감사</p><div class="endnav"><a class="btn grow" href="../2026-12-14/phone.html">← 전날 · 12월 14일 (월)</a><a class="btn grow" href="../2026-12-16/phone.html">다음날 · 12월 16일 (수) →</a><a class="btn grow" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn grow" href="../../index.html">목록으로</a></div><div class="upd">2026-12-15 23:10 업데이트</div></footer>
+<footer class="end"><h2>내일 아침 7시에 또 근황 들고 옴, 씨유 👋</h2><p>12월 15일 (화) · 끝까지 읽어 줘서 쌩큐베리감사</p><div class="endnav"><a class="btn grow" href="../2026-12-14/phone.html">← 전날 · 12월 14일 (월)</a><a class="btn grow" href="../2026-12-16/phone.html">다음날 · 12월 16일 (수) →</a><a class="btn grow" href="pc.html" data-view="pc">컴퓨터로 보기</a><a class="btn grow" href="../../index.html">🏠 홈으로</a></div><div class="upd">2026-12-15 23:10 업데이트</div></footer>
 </main>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>

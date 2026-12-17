@@ -14,6 +14,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>스와이 · 12월 2주 (컴퓨터판)</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SwAI 도서관 · 스와이">
+<meta property="og:title" content="SwAI 도서관 · 12월 2주 주간">
+<meta property="og:description" content="예시: 한 주를 돌아보며 (예시 데이터입니다)">
+<meta property="og:url" content="https://swainews.pages.dev/weeks/2026-12-07/pc.html">
+<meta property="og:image" content="https://swainews.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="고양이 사서가 있는 SwAI 마법숲 도서관">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="예시: 한 주를 돌아보며 (예시 데이터입니다)">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -527,6 +539,18 @@ body.phone .mc{scale:.86;transform-origin:0 0}
 .mc-caret.blink{animation:mc-blink .5s steps(1) 3}
 @keyframes mc-blink{50%{opacity:0}}
 
+/* 홈 책갈피: 화면 왼쪽 위에 걸린 라임 책갈피, 누르면 도서관 첫 화면 */
+a.homebm{position:fixed;top:0;left:max(14px,env(safe-area-inset-left));z-index:60;width:40px;height:58px;display:grid;place-items:end center;padding:0 0 17px;margin:0;
+  background:linear-gradient(180deg,#8fd81a,#C6FF3D 55%,#d9ff7a);color:#0B0B0F!important;text-decoration:none;font-size:1.05rem;line-height:1;border:0!important;border-radius:0!important;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+a.homebm:hover,a.homebm:focus-visible{transform:translateY(5px)}
+a.homebm:focus-visible{outline:none;background:#fff}
+.homebm-sp{flex:none;width:46px;height:1px}
+/* 책 펼치고 넘어오면: 종이색에서 네온으로 스르륵 */
+@media (prefers-reduced-motion:no-preference){
+ html.from-book body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#F7F0DE;animation:paperout .65s cubic-bezier(.2,.7,.2,1) .05s both}
+ @keyframes paperout{to{opacity:0;visibility:hidden}}
+}
 /* ① 누르면 살짝 눌림 */
 a,button,summary,[role=tab],label{-webkit-tap-highlight-color:transparent}
 button,summary,[role=tab]{touch-action:manipulation}
@@ -571,10 +595,11 @@ try{if(navigator.userAgentData&&navigator.userAgentData.mobile===true)return tru
 if(/Android|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent||''))return true;
 try{return window.matchMedia('(max-width: 767px)').matches;}catch(e){return false;}
 }
-try{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}</script>
+try{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}
+try{var K="weeks/2026-12-07",r=JSON.parse(localStorage.getItem('swai.read')||'[]');if(r.indexOf(K)<0){r.push(K);localStorage.setItem('swai.read',JSON.stringify(r.slice(-80)));}}catch(e){}try{if(sessionStorage.getItem('swai.fromBook')){sessionStorage.removeItem('swai.fromBook');document.documentElement.classList.add('from-book');}}catch(e){}</script>
 </head>
 <body class="pc">
-<header class="top"><a href="../../index.html">목록</a><span class="brand">스와이 · 12월 2주</span><a href="phone.html" data-view="phone">폰으로 보기</a><a href="index.html" data-auto>자동으로 보기</a></header>
+<a class="homebm" href="../../index.html" aria-label="홈으로 (도서관 첫 화면)" title="홈으로">🏠</a><header class="top"><span class="homebm-sp"></span><span class="brand">스와이 · 12월 2주</span><a href="phone.html" data-view="phone">폰으로 보기</a><a href="index.html" data-auto>자동으로 보기</a></header>
 <div class="ticker" aria-hidden="true"><div class="tk-track"><span class="tk-live">● THIS WEEK</span><span class="tk-i"><b>01</b>예시: 설정을 4단계로 끝내요</span><span class="tk-i"><b>02</b>예시: 카드로 보는 새 기능</span><span class="tk-i"><b>03</b>예시: 뒤집어 보는 습관</span><span class="tk-i"><b>04</b>예시: 설치 순위</span><span class="tk-i"><b>05</b>예시: 이번 주 프롬프트 모음</span><span class="tk-live">● THIS WEEK</span><span class="tk-i"><b>01</b>예시: 설정을 4단계로 끝내요</span><span class="tk-i"><b>02</b>예시: 카드로 보는 새 기능</span><span class="tk-i"><b>03</b>예시: 뒤집어 보는 습관</span><span class="tk-i"><b>04</b>예시: 설치 순위</span><span class="tk-i"><b>05</b>예시: 이번 주 프롬프트 모음</span></div></div>
 <main class="deck" id="deck" tabindex="-1"><section class="slide" id="s1" aria-label="표지"><div class="slide-in cover"><div class="mast"><span class="mast-brand">SwAI</span><span class="mast-meta">VOL.01 · 2026.12.07 MON · WEEKLY EDITION</span></div><div class="stamp" aria-hidden="true"><span>SwAI 도서관</span><b>결산</b><span>2026.12.07</span></div><h1>예시: 한 주를 돌아보며 (예시 데이터입니다)</h1><div class="meta">12월 2주 · 다룬 기간 · 12/7 ~ 12/13</div><p class="intro">이 페이지는 <strong>예시</strong> 주간판입니다. 모든 블록 종류가 한 번씩 들어 있어요.</p><div class="actions"><button type="button" class="btn primary" data-go="2">목차 보기</button></div></div><button type="button" class="next-cue" data-go="2"><span class="mouse" aria-hidden="true"></span><span class="nx">휠 내리면 다음 장</span><b>목차</b></button></section>
 <section class="slide" id="s2" aria-label="목차"><div class="slide-in"><h2 class="slide-title">목차</h2><div class="toc-grid"><button type="button" class="toc-card" data-go="3"><span class="no">01</span><span class="tag" style="--tc:#FF8A4C"><i></i>Anthropic</span><b>예시: 설정을 4단계로 끝내요</b><span class="sub">단계 버튼을 눌러 보세요</span></button><button type="button" class="toc-card" data-go="4"><span class="no">02</span><span class="tag" style="--tc:#3DFFB4"><i></i>OpenAI</span><b>예시: 카드로 보는 새 기능</b><span class="sub">카드 소개</span></button><button type="button" class="toc-card" data-go="5"><span class="no">03</span><span class="tag" style="--tc:#4CB6FF"><i></i>Google</span><b>예시: 뒤집어 보는 습관</b><span class="sub">탭해서 뒤집기</span></button><button type="button" class="toc-card" data-go="6"><span class="no">04</span><span class="tag" style="--tc:#C6FF3D"><i></i>오픈소스</span><b>예시: 설치 순위</b><span class="sub">펼침과 순위</span></button><button type="button" class="toc-card" data-go="7"><span class="no">05</span><span class="tag" style="--tc:#C6FF3D"><i></i>활용</span><b>예시: 이번 주 프롬프트 모음</b><span class="sub">복사해서 써요</span></button></div></div><button type="button" class="next-cue" data-go="3"><span class="nx">NEXT</span><b>01 예시: 설정을 4단계로 끝내요</b><i aria-hidden="true">↓</i></button></section>
@@ -598,7 +623,7 @@ try{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}</scr
 
 [여기에 메모 붙여넣기]</code></pre></div><div class="prompt"><div class="ph"><h5>메일 초안 (예시)</h5><button type="button" class="copy">복사</button></div><pre><code>거래처에 납기 지연을 알리는 정중한 메일을 5문장 이내로 써 줘. &lt;b&gt;HTML 태그&lt;/b&gt;도 그대로 보여야 해.</code></pre></div></div>
 <p class="b-text">끝.</p></div></div><button type="button" class="next-cue" data-go="8"><span class="nx">NEXT</span><b>끝</b><i aria-hidden="true">↓</i></button></section>
-<section class="slide" id="s8" aria-label="끝"><div class="slide-in endwrap"><h2>다음 주 월요일에 한 주 결산 들고 옴 👋</h2><p>12월 2주 · 끝까지 읽어 줘서 쌩큐베리감사</p><div class="endnav"><button type="button" class="btn grow" data-go="2">목차로</button><a class="btn grow" href="../../index.html">목록으로</a></div><div class="endlist">이 주의 일간<ul><li><a href="../../days/2026-12-11/pc.html">12월 11일 (금)</a></li><li><a href="../../days/2026-12-12/pc.html">12월 12일 (토)</a></li></ul></div><div class="upd">2026-12-14 07:00 업데이트</div></div></section></main>
+<section class="slide" id="s8" aria-label="끝"><div class="slide-in endwrap"><h2>다음 주 월요일에 한 주 결산 들고 옴 👋</h2><p>12월 2주 · 끝까지 읽어 줘서 쌩큐베리감사</p><div class="endnav"><button type="button" class="btn grow" data-go="2">목차로</button><a class="btn grow" href="../../index.html">🏠 홈으로</a></div><div class="endlist">이 주의 일간<ul><li><a href="../../days/2026-12-11/pc.html">12월 11일 (금)</a></li><li><a href="../../days/2026-12-12/pc.html">12월 12일 (토)</a></li></ul></div><div class="upd">2026-12-14 07:00 업데이트</div></div></section></main>
 <footer class="foot"><nav class="dots" aria-label="장 이동"><button type="button" class="dot" aria-label="1번째 장: 표지"></button><button type="button" class="dot" aria-label="2번째 장: 목차"></button><button type="button" class="dot" aria-label="3번째 장: 01 예시: 설정을 4단계로 끝내요"></button><button type="button" class="dot" aria-label="4번째 장: 02 예시: 카드로 보는 새 기능"></button><button type="button" class="dot" aria-label="5번째 장: 03 예시: 뒤집어 보는 습관"></button><button type="button" class="dot" aria-label="6번째 장: 04 예시: 설치 순위"></button><button type="button" class="dot" aria-label="7번째 장: 05 예시: 이번 주 프롬프트 모음"></button><button type="button" class="dot" aria-label="8번째 장: 끝"></button></nav><span id="counter" aria-live="polite"></span></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>

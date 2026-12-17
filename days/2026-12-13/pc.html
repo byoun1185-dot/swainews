@@ -14,6 +14,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>스와이 · 12월 13일 (일) (컴퓨터판)</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SwAI 도서관 · 스와이">
+<meta property="og:title" content="SwAI 도서관 · 12월 13일 (일) 일간">
+<meta property="og:description" content="오래 붙드는 AI, 멈춘 작업도 이어가는 Claude Code">
+<meta property="og:url" content="https://swainews.pages.dev/days/2026-12-13/pc.html">
+<meta property="og:image" content="https://swainews.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="고양이 사서가 있는 SwAI 마법숲 도서관">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="오래 붙드는 AI, 멈춘 작업도 이어가는 Claude Code">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -527,6 +539,18 @@ body.phone .mc{scale:.86;transform-origin:0 0}
 .mc-caret.blink{animation:mc-blink .5s steps(1) 3}
 @keyframes mc-blink{50%{opacity:0}}
 
+/* 홈 책갈피: 화면 왼쪽 위에 걸린 라임 책갈피, 누르면 도서관 첫 화면 */
+a.homebm{position:fixed;top:0;left:max(14px,env(safe-area-inset-left));z-index:60;width:40px;height:58px;display:grid;place-items:end center;padding:0 0 17px;margin:0;
+  background:linear-gradient(180deg,#8fd81a,#C6FF3D 55%,#d9ff7a);color:#0B0B0F!important;text-decoration:none;font-size:1.05rem;line-height:1;border:0!important;border-radius:0!important;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+a.homebm:hover,a.homebm:focus-visible{transform:translateY(5px)}
+a.homebm:focus-visible{outline:none;background:#fff}
+.homebm-sp{flex:none;width:46px;height:1px}
+/* 책 펼치고 넘어오면: 종이색에서 네온으로 스르륵 */
+@media (prefers-reduced-motion:no-preference){
+ html.from-book body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#F7F0DE;animation:paperout .65s cubic-bezier(.2,.7,.2,1) .05s both}
+ @keyframes paperout{to{opacity:0;visibility:hidden}}
+}
 /* ① 누르면 살짝 눌림 */
 a,button,summary,[role=tab],label{-webkit-tap-highlight-color:transparent}
 button,summary,[role=tab]{touch-action:manipulation}
@@ -571,10 +595,11 @@ try{if(navigator.userAgentData&&navigator.userAgentData.mobile===true)return tru
 if(/Android|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent||''))return true;
 try{return window.matchMedia('(max-width: 767px)').matches;}catch(e){return false;}
 }
-try{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}</script>
+try{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}
+try{var K="days/2026-12-13",r=JSON.parse(localStorage.getItem('swai.read')||'[]');if(r.indexOf(K)<0){r.push(K);localStorage.setItem('swai.read',JSON.stringify(r.slice(-80)));}}catch(e){}try{if(sessionStorage.getItem('swai.fromBook')){sessionStorage.removeItem('swai.fromBook');document.documentElement.classList.add('from-book');}}catch(e){}</script>
 </head>
 <body class="pc">
-<header class="top"><a href="../../index.html">목록</a><span class="brand">스와이 · 12월 13일 (일)</span><a href="phone.html" data-view="phone">폰으로 보기</a><a href="index.html" data-auto>자동으로 보기</a></header>
+<a class="homebm" href="../../index.html" aria-label="홈으로 (도서관 첫 화면)" title="홈으로">🏠</a><header class="top"><span class="homebm-sp"></span><span class="brand">스와이 · 12월 13일 (일)</span><a href="phone.html" data-view="phone">폰으로 보기</a><a href="index.html" data-auto>자동으로 보기</a></header>
 <div class="ticker" aria-hidden="true"><div class="tk-track"><span class="tk-live">● TODAY</span><span class="tk-i"><b>01</b>Codex Persistent mode, 켜는 법과 토큰 주의점</span><span class="tk-i"><b>02</b>첨단 AI 개발 지침 초안과 미국 정부 사이버 지침</span><span class="tk-i"><b>03</b>멈추거나 실패한 Claude Code workflow, 처음부터 다시 돌리지 말고 이어가기</span><span class="tk-live">● TODAY</span><span class="tk-i"><b>01</b>Codex Persistent mode, 켜는 법과 토큰 주의점</span><span class="tk-i"><b>02</b>첨단 AI 개발 지침 초안과 미국 정부 사이버 지침</span><span class="tk-i"><b>03</b>멈추거나 실패한 Claude Code workflow, 처음부터 다시 돌리지 말고 이어가기</span></div></div>
 <main class="deck" id="deck" tabindex="-1"><section class="slide" id="s1" aria-label="표지"><div class="slide-in cover"><div class="mast"><span class="mast-brand">SwAI</span><span class="mast-meta">VOL.02 · 2026.12.13 SUN · DAILY EDITION</span></div><div class="stamp" aria-hidden="true"><span>SwAI 도서관</span><b>입고</b><span>2026.12.13</span></div><h1>오래 붙드는 AI, 멈춘 작업도 이어가는 Claude Code</h1><div class="meta">12월 13일 (일) · 다룬 날 · 12/12</div><p class="intro">어제 OpenAI가 Codex의 Persistent mode 사용법을 공개했고, 새 수학 원고 12편도 올렸음. 영국 AI Security Institute는 첨단 AI 개발 지침 초안 3개를 냈음. Claude Code에서는 멈추거나 실패한 workflow를 이어서 돌리는 꿀팁도 소개함. 어썸.</p><div class="actions"><button type="button" class="btn primary" data-go="2">목차 보기</button></div></div><button type="button" class="next-cue" data-go="2"><span class="mouse" aria-hidden="true"></span><span class="nx">휠 내리면 다음 장</span><b>목차</b></button></section>
 <section class="slide" id="s2" aria-label="목차"><div class="slide-in"><h2 class="slide-title">목차</h2><div class="toc-grid"><button type="button" class="toc-card" data-go="3"><span class="no">01</span><span class="tag" style="--tc:#3DFFB4"><i></i>OpenAI</span><b>Codex Persistent mode, 켜는 법과 토큰 주의점</b><span class="sub">GPT-6.3 Astra와 함께 나온 기능이 어떻게 동작하는지 정리됨</span></button><button type="button" class="toc-card" data-go="4"><span class="no">02</span><span class="tag" style="--tc:#FFD23D"><i></i>정책</span><b>첨단 AI 개발 지침 초안과 미국 정부 사이버 지침</b><span class="sub">영국은 개발사용 초안 3개를, 미국은 기관용 메모를 냄</span></button><button type="button" class="toc-card" data-go="5"><span class="no">03</span><span class="tag" style="--tc:#C6FF3D"><i></i>활용</span><b>멈추거나 실패한 Claude Code workflow, 처음부터 다시 돌리지 말고 이어가기</b><span class="sub">/workflows 화면에서 p 키로 이어서 돌림</span></button></div></div><button type="button" class="next-cue" data-go="3"><span class="nx">NEXT</span><b>01 Codex Persistent mode, 켜는 법과 토큰 주의점</b><i aria-hidden="true">↓</i></button></section>
@@ -596,7 +621,7 @@ try{if(swaiPhone())location.replace('phone.html'+location.hash);}catch(e){}</scr
 <div class="b-prompts"><div class="prompt"><div class="ph"><h5>여러 파일 점검</h5><button type="button" class="copy">복사</button></div><pre><code>use a workflow to audit every route handler under src/routes/ for missing authentication checks, and adversarially verify each finding before reporting it</code></pre></div><div class="prompt"><div class="ph"><h5>통과할 때까지 고치기</h5><button type="button" class="copy">복사</button></div><pre><code>use a workflow to run tsc --noEmit and keep fixing the reported errors until the type check passes or two rounds in a row make no progress</code></pre></div><div class="prompt"><div class="ph"><h5>먼저 작게 시험</h5><button type="button" class="copy">복사</button></div><pre><code>use a workflow to review the files changed in this PR for correctness issues, but start with only the src/utils/ folder. Show me how many agents it plans before running, and merge the findings into one ranked summary.</code></pre></div><div class="prompt"><div class="ph"><h5>끊긴 작업 이어받기</h5><button type="button" class="copy">복사</button></div><pre><code>방금 멈춘 workflow를 같은 스크립트로 다시 시작해 줘. 이미 끝난 에이전트의 결과는 그대로 쓰고, 실패한 에이전트만 다시 돌려 줘. 시작하기 전에 어떤 부분이 다시 돌지 알려 줘.</code></pre></div></div>
 <div class="b-note" role="note"><span class="ni" aria-hidden="true">!</span><p>앞의 두 프롬프트는 공식 문서의 예시 문장임. 나머지는 문서 설명을 바탕으로 만든 예시이고, 실제 에이전트 수와 비용은 작업마다 다름. 같은 공지의 3P(서드파티 배포) 관리자 항목으로는 Claude Code 샌드박스 밖 실행 명령 추가 금지, 커넥터 Always allow 끄기, 라이브 아티팩트 저장 금지 등이 있음.</p></div>
 <div class="b-sources"><h4>출처</h4><ul><li><a href="https://claude.com/changelog/also-shipped-december-7-2026" target="_blank" rel="noopener noreferrer">Claude changelog: Also shipped, December 7-11</a></li><li><a href="https://code.claude.com/docs/en/workflows" target="_blank" rel="noopener noreferrer">Claude Code docs: Orchestrate subagents at scale with dynamic workflows</a></li><li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener noreferrer">Claude Code changelog (v2.1.345)</a></li></ul></div></div></div><button type="button" class="next-cue" data-go="6"><span class="nx">NEXT</span><b>끝</b><i aria-hidden="true">↓</i></button></section>
-<section class="slide" id="s6" aria-label="끝"><div class="slide-in endwrap"><h2>내일 아침 7시에 또 근황 들고 옴, 씨유 👋</h2><p>12월 13일 (일) · 끝까지 읽어 줘서 쌩큐베리감사</p><div class="endnav"><a class="btn grow" href="../2026-12-12/pc.html">← 전날 · 12월 12일 (토)</a><a class="btn grow" href="../2026-12-14/pc.html">다음날 · 12월 14일 (월) →</a><a class="btn grow" href="../../weeks/2026-12-07/pc.html">이 주의 주간 정리 · 12월 2주</a><button type="button" class="btn grow" data-go="2">목차로</button><a class="btn grow" href="../../index.html">목록으로</a></div><div class="upd">2026-12-13 07:00 업데이트</div></div></section></main>
+<section class="slide" id="s6" aria-label="끝"><div class="slide-in endwrap"><h2>내일 아침 7시에 또 근황 들고 옴, 씨유 👋</h2><p>12월 13일 (일) · 끝까지 읽어 줘서 쌩큐베리감사</p><div class="endnav"><a class="btn grow" href="../2026-12-12/pc.html">← 전날 · 12월 12일 (토)</a><a class="btn grow" href="../2026-12-14/pc.html">다음날 · 12월 14일 (월) →</a><a class="btn grow" href="../../weeks/2026-12-07/pc.html">이 주의 주간 정리 · 12월 2주</a><button type="button" class="btn grow" data-go="2">목차로</button><a class="btn grow" href="../../index.html">🏠 홈으로</a></div><div class="upd">2026-12-13 07:00 업데이트</div></div></section></main>
 <footer class="foot"><nav class="dots" aria-label="장 이동"><button type="button" class="dot" aria-label="1번째 장: 표지"></button><button type="button" class="dot" aria-label="2번째 장: 목차"></button><button type="button" class="dot" aria-label="3번째 장: 01 Codex Persistent mode, 켜는 법과 토큰 주의점"></button><button type="button" class="dot" aria-label="4번째 장: 02 첨단 AI 개발 지침 초안과 미국 정부 사이버 지침"></button><button type="button" class="dot" aria-label="5번째 장: 03 멈추거나 실패한 Claude Code workflow, 처음부터 다시 돌리지 말고 이어가기"></button><button type="button" class="dot" aria-label="6번째 장: 끝"></button></nav><span id="counter" aria-live="polite"></span></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>

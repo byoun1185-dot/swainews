@@ -48,8 +48,25 @@ CSS = r"""
 html{scroll-behavior:smooth}
 body.router{background:#120c08}
 #l3-cv{position:fixed;inset:0;width:100vw;height:100svh;display:block;z-index:0}
-#l3-load{position:fixed;inset:0;display:grid;place-items:center;z-index:1;color:var(--muted);font:600 .875rem var(--mono);background:radial-gradient(120% 90% at 50% 40%,#22301c,#0b0f08);transition:opacity .7s}
+#l3-load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 24px;text-align:center;z-index:5;color:var(--muted);font:600 .875rem var(--mono);background:radial-gradient(120% 90% at 50% 40%,#22301c,#0b0f08);transition:opacity .7s}
 #l3-load.off{opacity:0;pointer-events:none}
+#l3-load b{font:800 clamp(1.0625rem,2.2vw,1.375rem)/1.45 'Pretendard Variable',Pretendard,system-ui,sans-serif;color:#F6F1FF;max-width:24em;letter-spacing:-.01em}
+.l3-paws{position:relative;width:150px;height:70px}
+.l3-paws i{position:absolute;font-style:normal;font-size:1.6rem;opacity:.9}
+.l3-paws i:nth-child(1){left:0;top:42px;rotate:70deg}.l3-paws i:nth-child(2){left:38px;top:16px;rotate:70deg}
+.l3-paws i:nth-child(3){left:78px;top:40px;rotate:70deg}.l3-paws i:nth-child(4){left:118px;top:14px;rotate:70deg}
+@media (prefers-reduced-motion:no-preference){
+ .l3-paws i{opacity:0;animation:l3paw 2s infinite}
+ .l3-paws i:nth-child(2){animation-delay:.35s}.l3-paws i:nth-child(3){animation-delay:.7s}.l3-paws i:nth-child(4){animation-delay:1.05s}
+ @keyframes l3paw{0%{opacity:0;scale:.5}12%{opacity:1;scale:1.1}22%{scale:1}70%{opacity:.9}100%{opacity:0}}
+}
+.l3-today{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px;justify-items:start}
+.l3-today li{display:flex;gap:9px;align-items:baseline;max-width:100%;font-weight:750;font-size:1rem;line-height:1.35;color:#fff;
+  background:rgba(10,12,8,.62);border:1px solid rgba(255,255,255,.08);padding:8px 13px;border-radius:14px}
+.l3-today li .tdot{flex:none;translate:0 -1px}
+.l3-new{flex:none;white-space:nowrap;font:900 .6875rem var(--mono);letter-spacing:.08em;color:#0B0B0F;background:var(--accent);padding:3px 7px;border-radius:6px;box-shadow:0 0 14px rgba(198,255,61,.55)}
+@media (prefers-reduced-motion:no-preference){.l3-new{animation:l3new 1.6s ease-in-out infinite}@keyframes l3new{50%{box-shadow:0 0 2px rgba(198,255,61,.2)}}}
+@media (max-width:600px){.l3-kl{display:none}.l3-today li{font-size:.875rem;padding:6px 11px}.l3-today{gap:5px;margin-bottom:12px}}
 .l3{position:relative;z-index:2}
 .l3-stop{position:relative;height:170svh}
 .l3-stop:not(.last){touch-action:pan-y}
@@ -140,7 +157,7 @@ html.l3-ok .l3-desk .l3-tabs{margin-top:6px}
 html.l3-ok .l3-desk .l3-ways{justify-content:center;padding-top:12px}
 /* ===== 책 펼치기: 3D 서가에서 책이 날아와 펼쳐지는 동안 글자·안내는 잠깐 숨김 ===== */
 html.l3-fly .l3-stop,html.l3-fly .l3-guide,html.l3-fly .vctl,html.l3-fly #l3-say,html.l3-fly body>header,html.l3-fly .top,html.l3-fly div.bar{opacity:0!important;pointer-events:none!important;transition:opacity .25s}
-#bk-fade{position:fixed;inset:0;z-index:2147483647;background:#0A0B08;opacity:0;pointer-events:none;transition:opacity .32s ease-in}
+#bk-fade{position:fixed;inset:0;z-index:2147483647;background:#F7F0DE;opacity:0;pointer-events:none;transition:opacity .32s ease-in}
 #bk-fade.on{opacity:1}
 /* 폰: 3D가 매 장면 다시 그려질 때마다 뒤쪽 흐림을 새로 계산하느라 버벅여서 흐림 대신 진한 배경 */
 @media (pointer:coarse){
@@ -210,7 +227,7 @@ def build_library(B, site, home=False):
         panels = (_issue_panel(B, today, "l3-p-d", "l3-t-d", False) if today else '<div class="l3-pnl" role="tabpanel" id="l3-p-d" aria-labelledby="l3-t-d" hidden></div>')
         panels += (_issue_panel(B, week, "l3-p-w", "l3-t-w", first is not week) if week else '<div class="l3-pnl" role="tabpanel" id="l3-p-w" aria-labelledby="l3-t-w" hidden></div>')
         desk = '<div class="l3-tabs" role="tablist" aria-label="뭐 읽을지 고르기">%s%s</div>%s' % (t_d, t_w, panels)
-        say = "갓 입고된 따끈한 책이다냥! 눌러서 받아 📕"
+        say = B.voice(today, "cat", "갓 입고된 따끈한 책이다냥! 눌러서 받아 📕") if today else "갓 입고된 따끈한 책이다냥! 눌러서 받아 📕"
     else:
         desk = '<p class="l3-pnl">아직 입고된 호 없음</p>'
         say = "아직 입고된 책이 없다냥… 내일 아침 7시에 다시 와!"
@@ -231,7 +248,10 @@ def build_library(B, site, home=False):
     npast = len(B.past_issues(site))
     SW = ('<button type="button" class="mswitch" role="switch" aria-checked="true">'
           '<span class="sw-l">배경 움직임</span><span class="sw-t" aria-hidden="true"><i></i></span></button>')
-    data = json.dumps({"gh": gh, "say": say, "npast": npast}, ensure_ascii=False).replace("</", "<\\/")
+    lead = today or week
+    sign3d = ("%s 신간 입고 📚" % lead["data"]["label"]) if lead else ""
+    data = json.dumps({"gh": gh, "say": say, "npast": npast, "sign3d": sign3d,
+                       "today": ("%s/%s" % (lead["kind"], lead["date"])) if lead else ""}, ensure_ascii=False).replace("</", "<\\/")
     issues = sorted(days + weeks, key=lambda i: i["date"], reverse=True)[:BOOK_MAX]
     books = json.dumps({"%s/%s" % (i["kind"], i["date"]): _book(B, i) for i in issues}, ensure_ascii=False).replace("</", "<\\/")
     # modulepreload 는 "three" 이름표가 없는 본체만. 나머지는 'three'를 불러서, 미리 해석되면 이름표 지도보다 먼저 실패할 수 있음
@@ -244,19 +264,25 @@ def build_library(B, site, home=False):
             "examples/jsm/shaders/LuminosityHighPassShader.js", "examples/jsm/shaders/OutputShader.js",
             "examples/jsm/geometries/RoundedBoxGeometry.js", "examples/jsm/environments/RoomEnvironment.js", "examples/jsm/utils/BufferGeometryUtils.js")) + '<link rel="preload" as="script" crossorigin href="%s">' % js
     bk = ''
+    # 입구: 오늘 날짜 + 오늘 입고된 소식 제목들 (들어오자마자 오늘 뭐 있는지 보이게)
+    kick = B.esc(lead["data"]["label"] + " 입고") if lead else "24시 운영"
+    today_list = ('<ul class="l3-today" aria-label="오늘 입고된 소식">%s</ul>' % "".join(
+        "<li>%s<span>%s</span></li>" % (B.dot_html(s["tag"]), B.rich(s["title"])) for s in lead["data"]["sections"][:3])) if lead else ""
+    load_line = ('<b>오늘 신간 · %s</b>' % B.esc(B.strip_marks(lead["data"]["sections"][0]["title"]))) if lead else ""
 
     body = (
         B.CLASSIC_REDIRECT + B.vctl_html(False) +
-        '<canvas id="l3-cv" aria-hidden="true"></canvas><div id="l3-load">도서관 불 켜는 중…</div>'
+        '<canvas id="l3-cv" aria-hidden="true"></canvas><div id="l3-load"><div class="l3-paws" aria-hidden="true"><i>🐾</i><i>🐾</i><i>🐾</i><i>🐾</i></div>'
+        '%s<span>도서관 불 켜는 중…</span></div>'
         '<div id="l3-say" role="status" aria-live="polite"></div>'
         '<nav aria-label="관내 안내"><ol class="l3-guide">'
         '<li><a href="#door" aria-label="정문" title="정문">🚪</a></li><li><a href="#desk" aria-label="사서 데스크" title="사서 데스크">🐈‍⬛</a></li>'
         '<li><a href="#board" aria-label="인기 대출 게시판" title="인기 대출 게시판">🔥</a></li><li><a href="#stacks" aria-label="서가 · 지난 호" title="서가 · 지난 호">📚</a></li></ol></nav>'
         '<main class="l3">'
         '<section class="l3-stop l3-door" id="door" data-stop="0" aria-labelledby="l3-h"><div class="l3-stick">'
-        '<div class="l3-hero"><p class="l3-kick"><span>Sw<b>AI</b> 도서관 · 24시 운영</span></p>'
-        '<h1 id="l3-h">AI판 소식,<br>다 여기 <em>꽂혀 있음</em></h1>'
-        '<p>밤새 터진 건 고양이 사서가 아침 7시에 입고해 둠. 내리면 문 열림 🚪</p>'
+        '<div class="l3-hero"><p class="l3-kick"><span><span class="l3-kl">Sw<b>AI</b> 도서관 · </span>%s</span><b class="l3-new" hidden>NEW</b></p>'
+        '<h1 id="l3-h">%s</h1>%s'
+        '<p>고양이 사서가 아침 7시에 입고해 둠. 내리면 문 열림 🚪</p>'
         '<a class="l3-enter" href="#desk">문 열고 입장 ↓</a></div>'
         '<p class="l3-scroll" aria-hidden="true">SCROLL ↓</p></div></section>'
         '<section class="l3-stop l3-desk" id="desk" data-stop="1" aria-labelledby="l3-h1"><div class="l3-stick"><div class="l3-card">'
@@ -276,5 +302,8 @@ def build_library(B, site, home=False):
         '<script id="l3-data" type="application/json">%s</script>'
         '<script type="importmap">{"imports":{"three":"%sbuild/three.module.js","three/addons/":"%sexamples/jsm/"}}</script>'
         '%s<script type="module" src="%s"></script>'
-        % (desk, npast, board, P, npast, shelf, bk, books, data, THREE, THREE, pre, js))
-    return B.shell("스와이 · AI판 소식 도서관" if home else "스와이 · 3D 도서관 (시험용)", "router", B.CSS_BASE + B.CSS_SHELF + CSS + B.VCTL_CSS, body, B.DETECT_JS + JS + B.JS_SHELF + B.VCTL_JS)
+        % (load_line, kick, B.hero_sign(site), today_list, desk, npast, board, P, npast, shelf, bk, books, data, THREE, THREE, pre, js))
+    og = B.og_meta("SwAI 도서관 · " + B.strip_marks(B.voice(today, "sign", "AI판 소식, 다 여기 꽂혀 있음") if today else "AI판 소식 도서관"),
+                   lead["data"]["theme"] if lead else "", "") if home else ""
+    return B.shell("스와이 · AI판 소식 도서관" if home else "스와이 · 3D 도서관 (시험용)", "router", B.CSS_BASE + B.CSS_SHELF + CSS + B.VCTL_CSS, body,
+                   B.DETECT_JS + JS + B.JS_SHELF + B.VCTL_JS, "", og)

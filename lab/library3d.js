@@ -132,7 +132,7 @@ function signTex(text, sub) {
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.shadowColor = '#c6ff3d'; g.shadowBlur = 24; g.fillStyle = '#e9ff9a'; g.font = '800 ' + (sub ? 104 : 120) + 'px ' + FONT;
     g.fillText(text, w / 2, sub ? h * 0.42 : h / 2);
-    if (sub) { g.shadowBlur = 0; g.fillStyle = '#f3e3c3'; g.font = '700 40px ' + FONT; g.fillText(sub, w / 2, h * 0.8); }
+    if (sub) { g.shadowBlur = 0; g.fillStyle = '#f3e3c3'; let fs = 40; g.font = '700 40px ' + FONT; while (g.measureText(sub).width > w - 70 && fs > 22) { fs -= 2; g.font = '700 ' + fs + 'px ' + FONT; } g.fillText(sub, w / 2, h * 0.8); }
   });
 }
 const PINS = ['#FF5D8F', '#5FD4FF', '#FFD36B', '#C6FF3D', '#8B7CFF'];
@@ -199,7 +199,7 @@ const leafL = doorLeaf(-1), leafR = doorLeaf(1);
 // 간판
 { const g = new THREE.Group(); g.position.set(0, 4.85, ZF + 0.25); g.rotation.z = -0.03; scene.add(g); g.updateMatrixWorld(true);
   add(g, new THREE.Mesh(RB(3.9, 0.95, 0.16, 0.06), M('#5a3820', { map: woodTex })), 0, 0, 0);
-  const t = signTex('SwAI 도서관', '고양이 사서 상주 · 24시 운영');
+  const t = signTex('SwAI 도서관', DATA.sign3d || '고양이 사서 상주 · 24시 운영');
   add(g, new THREE.Mesh(new THREE.PlaneGeometry(3.7, 0.86), new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: '#ffffff', emissiveIntensity: 0.55, roughness: 0.8 })), 0, 0, 0.085, false);
   for (let i = 0; i < 18; i++) leaf(g, -1.95 + rnd() * 0.5 + (i % 2) * 3.4, -0.4 + rnd() * 0.9, 0.12, 0.13);
 }
@@ -517,7 +517,7 @@ let heldKey = null;
 function refreshHeld(force) {
   const a = heldLink(), k = a && keyOf(a);
   if (!k || !BKD[k] || (k === heldKey && !force)) return;
-  heldKey = k; paintBook(BKD[k], BOOKCOL[k.split('/')[0]]);
+  heldKey = k; paintBook(BKD[k], BOOKCOL[k.split('/')[0]], k);
 }
 const plain = s => String(s || '').replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 function wrapText(g, s, x, y, maxW, lh, maxLines) {
@@ -530,7 +530,8 @@ function wrapText(g, s, x, y, maxW, lh, maxLines) {
   if (line) { g.fillText(line, x, y + n * lh); n++; }
   return n;
 }
-function paintBook(info, col) {
+function readSet() { try { return new Set(JSON.parse(localStorage.getItem('swai.read') || '[]')); } catch (e) { return new Set(); } }
+function paintBook(info, col, key) {
   const base = new THREE.Color(col || '#3a2a9a'), css = base.getStyle(), dark = base.clone().multiplyScalar(0.55).getStyle();
   caseM.color.copy(base).multiplyScalar(0.8); endM.color.copy(base).multiplyScalar(0.45);
   let c = coverT.image, g = c.getContext('2d');
@@ -542,6 +543,16 @@ function paintBook(info, col) {
   g.fillStyle = '#F6F1FF'; g.font = '800 44px ' + FONT; const n = wrapText(g, plain(info.t), 64, 150, 384, 58, 6);
   g.fillStyle = '#C6FF3D'; g.font = '600 20px ' + FONT; wrapText(g, plain(info.ck), 64, 170 + n * 58, 384, 28, 2);
   g.font = '56px ' + FONT; g.fillText('🐾', 64, 590);
+  if (key) {
+    if (readSet().has(key)) { // 읽은 책: 대출 완료 도장
+      g.save(); g.translate(360, 590); g.rotate(-0.22); g.strokeStyle = 'rgba(255,111,174,.92)'; g.fillStyle = 'rgba(255,111,174,.92)'; g.lineWidth = 5;
+      g.beginPath(); g.arc(0, 0, 74, 0, Math.PI * 2); g.stroke(); g.lineWidth = 2; g.beginPath(); g.arc(0, 0, 64, 0, Math.PI * 2); g.stroke();
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 30px ' + FONT; g.fillText('대출', 0, -16); g.fillText('완료 ✓', 0, 20); g.restore();
+    } else { // 안 읽은 책: NEW 띠
+      g.save(); g.translate(512, 0); g.rotate(Math.PI / 4); g.fillStyle = '#C6FF3D'; g.fillRect(-120, 58, 240, 54);
+      g.fillStyle = '#0B0B0F'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 32px ' + FONT; g.fillText('NEW', 0, 86); g.restore();
+    }
+  }
   coverT.needsUpdate = true;
   c = pageT.image; g = c.getContext('2d');
   g.fillStyle = '#F7F0DE'; g.fillRect(0, 0, 512, 720);
@@ -669,7 +680,7 @@ window.__l3book = (info, href, key) => {
     st.p0.copy(cam.position).addScaledVector(_v.set(0, 0, -1).applyQuaternion(cam.quaternion), 1.1).addScaledVector(st.n, -0.9);
     st.q0.copy(cam.quaternion); st.s0.set(0.8, 0.8, 0.8);
   }
-  paintBook(info, col); heldKey = key || null;
+  paintBook(info, col, key); heldKey = key || null;
   coverH.rotation.y = 0; leaves.forEach(h => { h.rotation.y = 0; h.position.z = LZ0; h.visible = false; });
   fly = st; bookG.visible = true; bookTick();
   H.classList.add('l3-fly'); lockScroll(true);
@@ -705,7 +716,7 @@ function bookTick() {
   coverH.rotation.y = -Math.PI * 0.985 * op;
   leaves.forEach((h, j) => { const s = 0.98 + j * 0.075, k = easeIO((T - s) / 0.42); h.visible = T > s; h.rotation.y = -Math.PI * (0.975 - j * 0.002) * k; h.position.z = LZ0 + (LZ1 + j * 0.0012 - LZ0) * k; });
   if (T > 2.02 && !fly.faded) { fly.faded = true; fade.classList.add('on'); }
-  if (T > 2.4 && !fly.gone) { fly.gone = true; location.href = fly.href; }
+  if (T > 2.4 && !fly.gone) { fly.gone = true; try { sessionStorage.setItem('swai.fromBook', '1'); } catch (e) {} location.href = fly.href; }
 }
 
 const ray = new THREE.Raycaster();
@@ -718,6 +729,8 @@ document.addEventListener('click', e => {
   if (ray.intersectObject(cat, true).length) { hop = clock.getElapsedTime(); li = (li + 1) % LINES.length; sayEl.textContent = LINES[li]; sayHold = hop + 3; }
 });
 sayEl.textContent = LINES[0];
+function heroNew() { const b = document.querySelector('.l3-new'); if (b && DATA.today) b.hidden = readSet().has(DATA.today); }
+heroNew(); addEventListener('pageshow', heroNew);
 
 /* ---------- 매 프레임 ---------- */
 const clock = new THREE.Clock();
