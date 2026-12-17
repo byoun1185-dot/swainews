@@ -1784,6 +1784,48 @@ sh.scrollLeft+=(q0.left+q0.width/2)-(r0.left+r0.width/2);set(i0);settled=i0;
 """
 
 
+# 첫 화면 오른쪽 위 설정: 배경 움직임 스위치 + '클래식' 체크(체크하면 기억해서 다음에도 클래식으로 열림)
+VCTL_CSS = r"""
+.vctl{position:fixed;z-index:40;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));display:flex;align-items:center;gap:2px;padding:3px 4px 3px 12px;
+  border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(12,12,17,.9);box-shadow:0 10px 30px -12px rgba(0,0,0,.8);font-size:.75rem;line-height:1}
+.vctl .mswitch{display:flex;align-items:center;gap:8px;width:auto;min-height:38px;padding:0 8px 0 0;background:none;border:0;color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.vctl .sw-t{position:relative;flex:none;width:36px;height:22px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);transition:background .25s,box-shadow .25s}
+.vctl .sw-t i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#E8E8EE;transition:translate .3s cubic-bezier(.3,1.5,.5,1),background .25s}
+.vctl .mswitch[aria-checked=true] .sw-t{background:var(--accent);border-color:var(--accent);box-shadow:0 0 14px -4px rgba(198,255,61,.8)}
+.vctl .mswitch[aria-checked=true] .sw-t i{translate:14px 0;background:#0A0B05}
+.vctl label{display:flex;align-items:center;gap:7px;min-height:38px;padding:0 10px;border-left:1px solid rgba(255,255,255,.12);color:var(--text);font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none}
+.vctl input{width:16px;height:16px;margin:0;accent-color:#C6FF3D;cursor:pointer}
+.vctl .mswitch:focus-visible,.vctl input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.vctl .mswitch{display:none}.vctl label{border-left:0}}
+/* 클래식: 폰 위쪽 메뉴 띠와 안 겹치게 첫 화면 맨 위에만 (스크롤하면 같이 올라감) */
+.vctl.abs{position:absolute}
+"""
+
+
+def vctl_html(classic):
+    """classic=True 면 클래식 화면용(체크된 상태, 풀면 3D 도서관으로)."""
+    return ('<div class="vctl%s" role="group" aria-label="화면 설정">' % (" abs" if classic else "") +
+            '<button type="button" class="mswitch" role="switch" aria-checked="true" title="배경 움직임 켜기/끄기">'
+            '<span class="sw-l">움직임</span><span class="sw-t" aria-hidden="true"><i></i></span></button>'
+            '<label title="체크하면 다음에도 클래식 화면으로 열림"><input type="checkbox" id="vclassic"%s> 클래식</label></div>'
+            % (" checked" if classic else ""))
+
+
+VCTL_JS = r"""
+(function(){
+var c=document.getElementById('vclassic');if(!c)return;var d=c.defaultChecked;
+c.addEventListener('change',function(){
+  try{if(c.checked)localStorage.setItem('swai.classic','1');else localStorage.removeItem('swai.classic');}catch(e){}
+  location.href=c.checked?'classic.html':'./?3d';
+});
+addEventListener('pageshow',function(){c.checked=d;});
+})();
+"""
+# 3D 첫 화면 맨 앞: 클래식을 골라 뒀으면 바로 클래식으로 ('?3d' 로 들어오면 그대로 3D)
+CLASSIC_REDIRECT = ("<script>try{if(localStorage.getItem('swai.classic')==='1'&&!/[?&]3d\\b/.test(location.search))"
+                    "location.replace('classic.html'+location.hash);}catch(e){}</script>")
+
+
 def build_index(site):
     SW = ('<button type="button" class="mswitch" role="switch" aria-checked="true">'
           '<span class="sw-l">배경 움직임</span><span class="sw-t" aria-hidden="true"><i></i></span></button>')
@@ -1825,18 +1867,17 @@ def build_index(site):
            + nav_item("daily", "02", "지난 근황", "지난 근황", len(past_issues(site)))
            + nav_item("github", "03", "깃허브 떡상 AI", "깃허브")
            + nav_item("weekly", "04", "한 주 결산", "주간", len(site.weeks))
-           + '</ul><div class="snav-set">%s<p class="snav-upd">매일 아침 7시, 따끈하게 올라옴</p></div></nav>' % SW)
-    body = ('<section class="zoom" aria-labelledby="zt"><div class="zstage"><div class="zring" aria-hidden="true"></div><div class="zcopy">'
+           + '</ul><div class="snav-set"><p class="snav-upd">매일 아침 7시, 따끈하게 올라옴</p></div></nav>')
+    body = (vctl_html(True) + '<section class="zoom" aria-labelledby="zt"><div class="zstage"><div class="zring" aria-hidden="true"></div><div class="zcopy">'
             '<div class="logo"><span class="lg-dot" aria-hidden="true"></span><span>Sw<b>AI</b></span></div>'
             '<h1 id="zt">AI판 어제도<br><em class="shine">난리자베스</em>였음</h1>'
             '<p>밤새 터진 거 대신 다 봐 둠. 아침 7시에 요약.txt로 던져 줌</p>'
             '<a class="btn primary zgo" href="#today">오늘 근황 레츠고 ↓</a></div>'
             '<div class="zhint" aria-hidden="true"><span></span>내리면 시작함</div></div></section>'
             '<div class="shell" id="main">%s<main class="smain">%s'
-            '<div class="fset">%s</div>'
             '<p class="foot-note">홈 화면에 박제해 두면 아침마다 알아서 와 있음 ☕</p></main></div>'
-            % (nav, "\n".join(secs), SW))
-    return shell("스와이 · AI판 근황 요약.txt", "index", CSS_BASE + CSS_INDEX + CSS_SHELF, body, DETECT_JS + JS_INDEX + JS_SHELF)
+            % (nav, "\n".join(secs)))
+    return shell("스와이 · AI판 근황 요약.txt", "index", CSS_BASE + CSS_INDEX + CSS_SHELF + VCTL_CSS, body, DETECT_JS + JS_INDEX + JS_SHELF + VCTL_JS)
 
 
 # ----------------------------------------------------------------------------

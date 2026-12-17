@@ -500,6 +500,25 @@ const leaves = [...Array(NP)].map((_, j) => {
   add(h, new THREE.Mesh(pg, leafM), 0, 0, 0, false); return h;
 });
 bookG.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
+/* 고양이가 두 앞발로 오늘 책을 내밀고 있음 (누르면 받아서 펼쳐짐) */
+const HS = 1.65, HOLD_Y = 0.9, HOLD_Z = 0.68;
+const hold = new THREE.Group(); hold.position.set(0, HOLD_Y, HOLD_Z); hold.rotation.x = -0.16; hold.scale.setScalar(HS); cat.add(hold);
+const seatBook = () => { hold.add(bookG); bookG.position.set(-BW / 2, 0, 0); bookG.quaternion.identity(); bookG.scale.setScalar(1); };
+seatBook();
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex, color: '#c6ff3d', transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+halo.position.set(0, 0, -0.06); halo.scale.set(0.44, 0.58, 1); hold.add(halo);
+const pawM = fur;
+const paws = [-1, 1].map(s => { const pw = add(hold, new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 14), pawM), s * (BW / 2 + 0.005), -0.1, 0.045, false); pw.scale.set(0.9, 1.15, 0.8); return pw; });
+const BOOKCOL = { days: '#6a52e8', weeks: '#ff6fae' };
+const BKD = (() => { try { return JSON.parse(document.getElementById('l3-books').textContent || '{}'); } catch (e) { return {}; } })();
+const keyOf = a => { const m = /(?:^|\/)(days|weeks)\/(\d{4}-\d{2}-\d{2})\//.exec(a.getAttribute('href') || ''); return m ? m[1] + '/' + m[2] : null; };
+const heldLink = () => { const pn = [...document.querySelectorAll('#desk .l3-pnl')].find(x => !x.hidden); return pn && pn.querySelector('a[href]'); };
+let heldKey = null;
+function refreshHeld(force) {
+  const a = heldLink(), k = a && keyOf(a);
+  if (!k || !BKD[k] || (k === heldKey && !force)) return;
+  heldKey = k; paintBook(BKD[k], BOOKCOL[k.split('/')[0]]);
+}
 const plain = s => String(s || '').replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 function wrapText(g, s, x, y, maxW, lh, maxLines) {
   const words = [...s]; let line = '', n = 0;
@@ -534,7 +553,8 @@ function paintBook(info, col) {
   g.fillStyle = '#6A52E8'; g.font = '700 22px ' + FONT; g.fillText('펼치는 중 →', 60, 650);
   pageT.needsUpdate = true;
 }
-paintBook({ t: '', ck: '' });
+paintBook({ t: '', ck: '' }); refreshHeld(true);
+{ const dk = document.getElementById('desk'); if (dk) new MutationObserver(() => { if (!fly) refreshHeld(); }).observe(dk, { attributes: true, subtree: true, attributeFilter: ['hidden'] }); }
 
 
 /* ---------- 빛 ---------- */
@@ -555,7 +575,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const PATHS = {
   pc: { f: [40, 40, 43.5, 40, 42, 40], p: [V(0, 2.6, 23), V(0, 2.0, 12.8), V(0, 2.05, 6.0), V(-2.6, 2.4, 2.6), V(0, 2.6, 3.6), V(2.6, 2.4, 2.6)], l: [V(0, 4.6, 8), V(0, 2.1, 6), V(0, 1.7, 0), V(-7.4, 2.3, 1.5), V(0, 1.8, -0.4), V(7.4, 2.1, 1.5)] },
   mid: { f: [48, 48, 56.5, 48, 50, 48], p: [V(0, 2.8, 25), V(0, 2.1, 13), V(0, 2.3, 6.0), V(-1.8, 2.6, 2.2), V(0, 2.8, 3.8), V(1.8, 2.6, 2.2)], l: [V(0, 5.0, 8), V(0, 2.1, 6), V(0, 1.5, 0), V(-7.4, 2.0, 0.9), V(0, 1.6, -0.4), V(7.4, 1.8, 0.9)] },
-  ph: { f: [58, 58, 71, 58, 62, 58], p: [V(0, 3.2, 29), V(0, 2.2, 13.5), V(0, 2.7, 6.0), V(-1.0, 2.9, 1.8), V(0, 3.0, 4.6), V(1.0, 2.9, 1.8)], l: [V(0, 5.6, 8), V(0, 2.1, 6), V(0, 0.1, 0), V(-7.4, 1.6, 0.7), V(0, 1.4, -0.4), V(7.4, 1.4, 0.7)] },
+  ph: { f: [58, 58, 60, 58, 62, 58], p: [V(0, 3.2, 29), V(0, 2.2, 13.5), V(0, 2.5, 5.3), V(-1.0, 2.9, 1.8), V(0, 3.0, 4.6), V(1.0, 2.9, 1.8)], l: [V(0, 5.6, 8), V(0, 2.1, 6), V(0, 0.5, 0), V(-7.4, 1.6, 0.7), V(0, 1.4, -0.4), V(7.4, 1.4, 0.7)] },
 };
 let curP, curL, curF;
 function setPath(k) { const s = PATHS[k]; curF = s.f; curP = new THREE.CatmullRomCurve3(s.p, false, 'catmullrom', 0.35); curL = new THREE.CatmullRomCurve3(s.l, false, 'catmullrom', 0.35); }
@@ -591,6 +611,10 @@ addEventListener('pointermove', e => {
 addEventListener('pointerdown', e => { if (e.pointerType === 'touch') dragX = e.clientX; }, { passive: true });
 addEventListener('pointerup', () => { dragX = null; }); addEventListener('pointercancel', () => { dragX = null; });
 document.addEventListener('mouseleave', () => ptr.set(0, 0));
+let hovT = 0;
+addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || fly || !window.__l3ready) return; const n = performance.now(); if (n - hovT < 90) return; hovT = n;
+  const over = !e.target.closest('a,button,label,.l3-card,nav,.vctl') && (ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)), cam), ray.intersectObject(bookG, true).length > 0);
+  document.body.style.cursor = over ? 'pointer' : ''; }, { passive: true });
 
 
 /* ---------- 책 날아오기 → 표지 열림 → 종이 촤라락 → 책 속으로 ---------- */
@@ -620,12 +644,18 @@ function lockScroll(on) {
   const f = on ? addEventListener : removeEventListener;
   f('wheel', stopScroll, { passive: false }); f('touchmove', stopScroll, { passive: false }); f('keydown', stopKeys);
 }
-window.__l3book = (info, href) => {
+window.__l3book = (info, href, key) => {
   if (fly || !window.__l3ready) return false;
-  const im = BOOKS.im, i = pickShelfBook();
+  const fromCat = Math.abs(cu - 1) < 0.5;
+  const im = BOOKS.im, i = fromCat ? -1 : pickShelfBook();
   const st = { i, href, t0: performance.now() / 1000, p0: new THREE.Vector3(), q0: new THREE.Quaternion(), s0: new THREE.Vector3(), n: new THREE.Vector3() };
-  let col = '#3a2a9a';
-  if (i >= 0) {
+  let col = key ? BOOKCOL[key.split('/')[0]] : '#3a2a9a';
+  bookG.updateWorldMatrix(true, false); scene.attach(bookG); halo.visible = false;
+  if (fromCat) { // 고양이 앞발에서 바로 받아 옴
+    st.cat = true; st.p0.copy(bookG.position); st.q0.copy(bookG.quaternion); st.s0.copy(bookG.scale);
+    st.n.copy(cam.position).sub(st.p0).normalize();
+    hop = clock.elapsedTime; sayEl.textContent = '여기 있다냥! 재밌게 읽어 📕'; sayHold = hop + 2.5;
+  } else if (i >= 0) {
     im.getMatrixAt(i, _m); st.m0 = _m.clone(); _m.decompose(_p, _q, _s);
     st.n.set(0, 0, 1).applyQuaternion(_q);
     st.p0.copy(_p).addScaledVector(st.n, _s.z / 2);
@@ -639,7 +669,7 @@ window.__l3book = (info, href) => {
     st.p0.copy(cam.position).addScaledVector(_v.set(0, 0, -1).applyQuaternion(cam.quaternion), 1.1).addScaledVector(st.n, -0.9);
     st.q0.copy(cam.quaternion); st.s0.set(0.8, 0.8, 0.8);
   }
-  paintBook(info, col);
+  paintBook(info, col); heldKey = key || null;
   coverH.rotation.y = 0; leaves.forEach(h => { h.rotation.y = 0; h.position.z = LZ0; h.visible = false; });
   fly = st; bookG.visible = true; bookTick();
   H.classList.add('l3-fly'); lockScroll(true);
@@ -648,7 +678,8 @@ window.__l3book = (info, href) => {
 };
 window.__l3bookReset = () => {
   if (fly && fly.i >= 0) { BOOKS.im.setMatrixAt(fly.i, fly.m0); BOOKS.im.instanceMatrix.needsUpdate = true; }
-  fly = null; bookG.visible = false; H.classList.remove('l3-fly'); fade.classList.remove('on'); lockScroll(false);
+  fly = null; seatBook(); halo.visible = !useBloom; coverH.rotation.y = 0; leaves.forEach(h => { h.rotation.y = 0; h.position.z = LZ0; h.visible = false; }); refreshHeld(true);
+  H.classList.remove('l3-fly'); fade.classList.remove('on'); lockScroll(false);
 };
 const _fw = new THREE.Vector3(), _rt = new THREE.Vector3(), _tp = new THREE.Vector3(), _tq = new THREE.Quaternion(), _wq = new THREE.Quaternion(), _b = new THREE.Vector3(), _sc = new THREE.Vector3(1, 1, 1);
 function bookTick() {
@@ -683,6 +714,7 @@ let li = 0, hop = -1, sayHold = 0;
 document.addEventListener('click', e => {
   if (e.target.closest('a,button,.l3-card,.l3-hero,dialog,nav')) return;
   ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)), cam);
+  if (!fly && bookG.parent === hold && ray.intersectObject(bookG, true).length) { const a = heldLink(), k = a && keyOf(a); if (k && BKD[k] && !matchMedia('(prefers-reduced-motion: reduce)').matches) window.__l3book(BKD[k], a.href, k); else if (a) location.href = a.href; return; }
   if (ray.intersectObject(cat, true).length) { hop = clock.getElapsedTime(); li = (li + 1) % LINES.length; sayEl.textContent = LINES[li]; sayHold = hop + 3; }
 });
 sayEl.textContent = LINES[0];
@@ -734,6 +766,7 @@ function frame(dt) {
     flyers.forEach(f => { f.g.position.set(Math.cos(f.ph) * f.r, f.y, -0.4 + Math.sin(f.ph) * f.r * 0.6); f.g.rotation.y = -f.ph + Math.PI; f.L.rotation.z = 0.5; f.Rr.rotation.z = -0.5; });
     for (let i = 0; i < FN; i++) fp.set(fseed[i].slice(0, 3), i * 3); fgeo.attributes.position.needsUpdate = true; frame.placed = true;
   }
+  if (!fly) { hold.position.y = HOLD_Y + Math.sin(t * 2.1) * 0.018 * m; hold.rotation.z = Math.sin(t * 1.4) * 0.035 * m; halo.material.opacity = (useBloom ? 0.1 : 0.2) + (Math.sin(t * 3) * 0.5 + 0.5) * (useBloom ? 0.12 : 0.22) * m; }
   if (hop >= 0) { const q = t - hop; if (q < 0.6) { const j = Math.sin(q / 0.6 * Math.PI); cat.position.y = 0.35 + j * 0.25; hat.position.y = 0.33 + j * 0.12; hat.scale.set(1 + j * 0.06, 1 - j * 0.1, 1 + j * 0.06); } else { cat.position.y = 0.35; hat.position.y = 0.33; hat.scale.set(1, 1, 1); hop = -1; } }
   // 말풍선: 사서 데스크에 있을 때 (또는 고양이를 누른 직후)
   const showSay = Math.abs(cu - 1) < 0.14 || t < sayHold;
@@ -746,12 +779,13 @@ function frame(dt) {
   if (useBloom) composer.render(); else R.render(scene, cam);
 }
 let useBloom = !COARSE; // 폰은 빛 번짐 없이 (화면 전체를 몇 번 더 그리는 무거운 효과)
+halo.visible = !useBloom; // PC 는 빛 번짐 때문에 책 뒤 빛이 고양이 얼굴까지 번져 보여서 끔
 resize(); measure();
 const texs = new Set();
 scene.traverse(o => { if (!o.material) return; [].concat(o.material).forEach(mt => ['map', 'emissiveMap'].forEach(k => mt[k] && texs.add(mt[k]))); });
 texs.forEach(tx => R.initTexture(tx));
 try { if (R.compileAsync) await R.compileAsync(scene, cam); } catch (e) {}
-bookG.visible = false;
+leaves.forEach(h => h.visible = false); H.classList.add('l3-ok');
 { // 정거장마다 한 번씩 미리 그려서 처음 들어갈 때 끊기지 않게
   const y0 = scrollY, keep = first;
   for (const k of [0, 2, 3, 4, 5]) { curP.getPoint(k / 5, v); curL.getPoint(k / 5, lp); cam.position.copy(v); cam.lookAt(lp); R.shadowMap.needsUpdate = true; if (useBloom) composer.render(); else R.render(scene, cam); await new Promise(r => requestAnimationFrame(r)); }

@@ -114,8 +114,8 @@ body.router{background:#120c08}
 .l3-guide a[aria-current]{opacity:1;background:rgba(198,255,61,.18);box-shadow:inset 0 0 0 1px var(--accent)}
 .l3-guide a:focus-visible,.l3-way:focus-visible,.l3-open:focus-visible,.l3-enter:focus-visible,.l3-tabs button:focus-visible,.l3-notes a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (max-width:767px){
-  .l3-guide{top:auto;bottom:auto;top:max(10px,env(safe-area-inset-top));right:50%;translate:50% 0;display:flex}
-  .l3-guide a{width:32px;height:32px}
+  .l3-guide{top:auto;bottom:auto;top:max(10px,env(safe-area-inset-top));right:auto;left:max(10px,env(safe-area-inset-left));translate:none;display:flex;gap:4px;padding:6px}
+  .l3-guide a{width:30px;height:30px;font-size:.9375rem}
   .l3-hero{padding-top:max(76px,14svh)}
   .l3-card{width:100%}
   .l3-desk .l3-card .l3-li li:nth-child(n+3){display:none}
@@ -130,8 +130,16 @@ html.l3-nogl .l3-stop{height:auto}
 html.l3-nogl .l3-stick{position:relative;height:auto;padding-top:24px}
 html.l3-nogl .l3-stop.away .l3-card,html.l3-nogl .l3-stop.away .l3-hero{opacity:1;translate:none}
 @media (prefers-reduced-motion:reduce){.l3-scroll{animation:none}html{scroll-behavior:auto}}
+/* ===== 사서 데스크: 3D 가 뜨면 카드 대신 고양이가 든 책이 주인공. 아래엔 작은 바만 ===== */
+.l3-hint{display:none}
+html.l3-ok .l3-desk .l3-card{width:min(420px,100%);margin:0 auto}
+html.l3-ok .l3-desk .l3-hd{display:none}
+html.l3-ok .l3-desk .l3-pnl{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+html.l3-ok .l3-desk .l3-hint{display:block;margin:0;padding:12px 18px 0;text-align:center;font-weight:800;font-size:.9375rem;color:var(--accent)}
+html.l3-ok .l3-desk .l3-tabs{margin-top:6px}
+html.l3-ok .l3-desk .l3-ways{justify-content:center;padding-top:12px}
 /* ===== 책 펼치기: 3D 서가에서 책이 날아와 펼쳐지는 동안 글자·안내는 잠깐 숨김 ===== */
-html.l3-fly .l3-stop,html.l3-fly .l3-guide,html.l3-fly #l3-say,html.l3-fly body>header,html.l3-fly .top,html.l3-fly div.bar{opacity:0!important;pointer-events:none!important;transition:opacity .25s}
+html.l3-fly .l3-stop,html.l3-fly .l3-guide,html.l3-fly .vctl,html.l3-fly #l3-say,html.l3-fly body>header,html.l3-fly .top,html.l3-fly div.bar{opacity:0!important;pointer-events:none!important;transition:opacity .25s}
 #bk-fade{position:fixed;inset:0;z-index:2147483647;background:#0A0B08;opacity:0;pointer-events:none;transition:opacity .32s ease-in}
 #bk-fade.on{opacity:1}
 /* 폰: 3D가 매 장면 다시 그려질 때마다 뒤쪽 흐림을 새로 계산하느라 버벅여서 흐림 대신 진한 배경 */
@@ -171,7 +179,7 @@ document.addEventListener('click',function(e){
   /* 누를 때 한 번 나오는 전환이라 '배경 움직임' 스위치와 상관없이 재생. 기기의 '동작 줄이기'만 존중 */
   if(!m||!BK[m[1]+'/'+m[2]]||rm.matches||!window.__l3book||H.classList.contains('l3-nogl'))return;
   var dw=a.closest('dialog');
-  if(window.__l3book(BK[m[1]+'/'+m[2]],a.href)){e.preventDefault();if(dw&&dw.open)dw.close();}
+  if(window.__l3book(BK[m[1]+'/'+m[2]],a.href,m[1]+'/'+m[2])){e.preventDefault();if(dw&&dw.open)dw.close();}
 });
 })();
 /* 3D 장면 준비가 6초 안에 안 되면 카드만 보여 줌 */
@@ -202,7 +210,7 @@ def build_library(B, site, home=False):
         panels = (_issue_panel(B, today, "l3-p-d", "l3-t-d", False) if today else '<div class="l3-pnl" role="tabpanel" id="l3-p-d" aria-labelledby="l3-t-d" hidden></div>')
         panels += (_issue_panel(B, week, "l3-p-w", "l3-t-w", first is not week) if week else '<div class="l3-pnl" role="tabpanel" id="l3-p-w" aria-labelledby="l3-t-w" hidden></div>')
         desk = '<div class="l3-tabs" role="tablist" aria-label="뭐 읽을지 고르기">%s%s</div>%s' % (t_d, t_w, panels)
-        say = "어서 와냥! 오늘 뭐 읽을래?"
+        say = "갓 입고된 따끈한 책이다냥! 눌러서 받아 📕"
     else:
         desk = '<p class="l3-pnl">아직 입고된 호 없음</p>'
         say = "아직 입고된 책이 없다냥… 내일 아침 7시에 다시 와!"
@@ -238,6 +246,7 @@ def build_library(B, site, home=False):
     bk = ''
 
     body = (
+        B.CLASSIC_REDIRECT + B.vctl_html(False) +
         '<canvas id="l3-cv" aria-hidden="true"></canvas><div id="l3-load">도서관 불 켜는 중…</div>'
         '<div id="l3-say" role="status" aria-live="polite"></div>'
         '<nav aria-label="관내 안내"><ol class="l3-guide">'
@@ -251,7 +260,8 @@ def build_library(B, site, home=False):
         '<a class="l3-enter" href="#desk">문 열고 입장 ↓</a></div>'
         '<p class="l3-scroll" aria-hidden="true">SCROLL ↓</p></div></section>'
         '<section class="l3-stop l3-desk" id="desk" data-stop="1" aria-labelledby="l3-h1"><div class="l3-stick"><div class="l3-card">'
-        '<h2 class="l3-hd" id="l3-h1"><span class="f">1F</span>사서 데스크<small>고양이 누르면 대답함</small></h2>%s'
+        '<h2 class="l3-hd" id="l3-h1"><span class="f">1F</span>사서 데스크<small>고양이 누르면 대답함</small></h2>'
+        '<p class="l3-hint" aria-hidden="true">👆 고양이가 든 책 누르면 펼쳐짐</p>%s'
         '<div class="l3-ways"><a class="l3-way" href="#board">🔥 깃허브 떡상</a><a class="l3-way" href="#stacks">📚 지난 호 %d권</a></div>'
         '</div></div></section>'
         '<section class="l3-stop l3-board" id="board" data-stop="2" aria-labelledby="l3-h2"><div class="l3-stick"><div class="l3-card">'
@@ -260,12 +270,11 @@ def build_library(B, site, home=False):
         '</div></div></section>'
         '<section class="l3-stop l3-stacks last" id="stacks" data-stop="3" aria-labelledby="l3-h3"><div class="l3-stick"><div class="l3-card">'
         '<h2 class="l3-hd" id="l3-h3"><span class="f">3F</span>서가 · 지난 호<small>%d권 입고</small></h2><div class="l3-in">%s</div></div>'
-        '<div class="l3-foot">%s<p>%s</p></div>'
         '</div></section>'
         '</main>'
         '%s<script id="l3-books" type="application/json">%s</script>'
         '<script id="l3-data" type="application/json">%s</script>'
         '<script type="importmap">{"imports":{"three":"%sbuild/three.module.js","three/addons/":"%sexamples/jsm/"}}</script>'
         '%s<script type="module" src="%s"></script>'
-        % (desk, npast, board, P, npast, shelf, SW, foot, bk, books, data, THREE, THREE, pre, js))
-    return B.shell("스와이 · AI판 소식 도서관" if home else "스와이 · 3D 도서관 (시험용)", "router", B.CSS_BASE + B.CSS_SHELF + CSS, body, B.DETECT_JS + JS + B.JS_SHELF)
+        % (desk, npast, board, P, npast, shelf, bk, books, data, THREE, THREE, pre, js))
+    return B.shell("스와이 · AI판 소식 도서관" if home else "스와이 · 3D 도서관 (시험용)", "router", B.CSS_BASE + B.CSS_SHELF + CSS + B.VCTL_CSS, body, B.DETECT_JS + JS + B.JS_SHELF + B.VCTL_JS)
