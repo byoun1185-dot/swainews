@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light">
+<title>2026_AI동향.xlsx</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='2' fill='%23fff' stroke='%23667' /%3E%3Cpath d='M1 6h14M1 10.5h14M6 1v14' stroke='%23667' /%3E%3C/svg%3E">
+<style>
+:root{--fs:13px;--line:#e2e2e2;--hd:#f3f3f3;--hdl:#cfcfcf;--acc:#1f7a4d;--txt:#222;--sub:#666}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--txt);font:var(--fs)/1.45 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.tb{display:flex;align-items:center;gap:10px;padding:6px 12px;padding-top:max(6px,env(safe-area-inset-top));background:#f7f7f7;border-bottom:1px solid var(--hdl);font-size:12px}
+.fn{font-weight:700}
+.ro{color:var(--sub);border:1px solid var(--hdl);border-radius:3px;padding:0 5px;font-size:11px}
+.wk{margin-left:auto;display:flex;align-items:center;gap:6px;cursor:pointer;-webkit-user-select:none;user-select:none;min-height:30px}
+.wk input{width:15px;height:15px;margin:0;accent-color:var(--acc)}
+.rib{display:flex;align-items:center;gap:8px;padding:4px 10px;border-bottom:1px solid var(--line);background:#fff;font-size:12px}
+.rib button,.zm button{font:inherit;font-size:12px;color:var(--txt);background:#fff;border:1px solid var(--hdl);border-radius:3px;padding:3px 9px;cursor:pointer;min-height:28px}
+.rib button[aria-pressed=true]{background:#e3efe8;border-color:var(--acc);color:var(--acc)}
+.rib .sh{margin-left:auto;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx{display:flex;align-items:stretch;border-bottom:1px solid var(--hdl);font-size:12px;min-height:28px}
+.ref{flex:none;width:64px;padding:5px 8px;border-right:1px solid var(--hdl);color:var(--sub)}
+.fxi{flex:none;padding:5px 9px;border-right:1px solid var(--line);color:#999;font-style:italic;font-family:Georgia,serif}
+.fxv{flex:1;padding:5px 8px;max-height:6.5em;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.gw{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}
+.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;min-width:620px}
+.c0{width:40px}.ca{width:110px}.cc{width:150px}
+.g th,.g td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 7px;text-align:left;vertical-align:top;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g thead th{position:sticky;top:0;z-index:2;background:var(--hd);border-color:var(--hdl);font-weight:400;color:#555;text-align:center;height:22px;padding:2px 4px}
+.g thead tr.hd th{top:22px;text-align:left;font-weight:700;color:var(--txt);background:#fafafa;padding:3px 7px}
+.g thead tr.hd th:first-child,.g thead th.cn{text-align:center;color:#555;font-weight:400}
+.g tbody th{position:sticky;left:0;z-index:1;background:var(--hd);border-color:var(--hdl);color:#555;font-weight:400;text-align:center;padding:3px 2px}
+.g thead th:first-child{left:0;z-index:3}
+.g td:first-child{color:#444}
+html.wrap .g td,.g tr.open td{white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+.g td{cursor:cell}
+.g tr.sec td{font-weight:700;background:#f4f8f5}
+.g tr.meta td:first-child{font-weight:700}
+.g tr.sub td,.g tr.note td:nth-child(3){color:var(--sub)}
+.g tr.num td:nth-child(3){font-variant-numeric:tabular-nums}
+.g tr.gap td{height:1.45em}
+.g td[data-copy]{cursor:copy;background:#fbfbf6}
+.g td[data-copy] .pt{font-weight:700}
+.g td a{color:#1a5fb4;text-decoration:none}.g td a:hover{text-decoration:underline}
+.g td.sel{outline:2px solid var(--acc);outline-offset:-2px}
+.g tr.selrow th{background:#dbe9e1;color:var(--acc);font-weight:700}
+.g strong{font-weight:700}
+.ft{border-top:1px solid var(--hdl);background:#f7f7f7;padding-bottom:env(safe-area-inset-bottom)}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line)}
+.tabs a{flex:none;padding:6px 14px;font-size:12px;color:#444;text-decoration:none;border-right:1px solid var(--line);white-space:nowrap}
+.tabs a:hover{background:#eee}
+.tabs a.on{background:#fff;color:var(--acc);font-weight:700;box-shadow:inset 0 -2px 0 var(--acc)}
+.sb{display:flex;align-items:center;justify-content:space-between;padding:2px 10px;font-size:11px;color:var(--sub);min-height:28px}
+.zm{display:flex;align-items:center;gap:6px}.zm button{padding:0 8px;min-height:24px}.zm b{font-weight:400;min-width:3em;text-align:center}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+@media (max-width:699px){.g{min-width:0}.c0{width:30px}.ca{width:66px}.cc{width:70px}.g th,.g td{padding:3px 5px}.ref{width:48px}.rib .sh{max-width:50vw}}
+</style>
+<script>try{var z=localStorage.getItem('swai.wrap');if(z==='1'||(z===null&&innerWidth<700))document.documentElement.classList.add('wrap');
+var f=localStorage.getItem('swai.zoom');if(f)document.documentElement.style.setProperty('--fs',f+'px');}catch(e){}</script>
+</head><body>
+<div class="app">
+<header class="tb"><span class="fn">2026_AI동향.xlsx</span><span class="ro">읽기 전용</span>
+<label class="wk" title="체크를 풀면 원래 화면으로"><input type="checkbox" id="vwork" checked> 회사 모드</label></header>
+<div class="rib"><button type="button" id="bwrap" aria-pressed="false">자동 줄 바꿈</button><span class="sh">일간 12월 17일 (목)</span></div>
+<div class="fx"><span class="ref" id="ref">B2</span><span class="fxi">fx</span><div class="fxv" id="fxv"></div></div>
+<div class="gw" id="gw"><table class="g"><colgroup><col class="c0"><col class="ca"><col class="cb"><col class="cc"></colgroup>
+<thead><tr><th class="cn"></th><th>A</th><th>B</th><th>C</th></tr>
+<tr class="hd"><th>1</th><th>구분</th><th>내용</th><th>출처</th></tr></thead>
+<tbody><tr class="meta"><th>2</th><td>호</td><td>일간 · 12월 17일 (목)</td><td></td></tr><tr class="meta"><th>3</th><td>주제</td><td>동시에 보고 듣고 말하는 Gemini, 사이버 방어 전용 Titanium, Claude 계정으로 플러그인 로그인</td><td></td></tr><tr class="meta"><th>4</th><td>요약</td><td>어제 Google이 말하면서 동시에 듣는 음성 모델을 냈고, 보안 전용 모델 Gemini Titanium도 공개함. Anthropic은 Claude 계정으로 플러그인에 로그인하는 베타를 열었음. 오늘 빅뉴스는 이 셋임 ㄱㄱ</td><td></td></tr><tr class="gap"><th>5</th><td></td><td></td><td></td></tr><tr class="sec"><th>6</th><td>Google</td><td>1. Gemini Live Duplex 1 나옴, 말하는 중에도 듣고 봄</td><td></td></tr><tr class="sub"><th>7</th><td></td><td>Google이 실시간 음성·영상 모델 두 개를 냈음</td><td></td></tr><tr><th>8</th><td>내용</td><td>Google이 12월 16일에 Gemini Live 1과 Gemini Live Duplex 1을 발표함. 둘 다 Gemini 4 Live 모델 기반이고, 음성 표현력과 실시간 영상·화면 이해가 좋아졌다고 함.</td><td></td></tr><tr><th>9</th><td>항목</td><td>Gemini Live 1 — 전 세계 규모 음성 에이전트용 실시간 대화 모델임. 70개 이상 언어, 2,000개 이상 음성을 지원함. 도구를 여러 단계로 부르는 동안에도 자연스럽게 설명하며 말해 줌.</td><td></td></tr><tr><th>10</th><td>항목</td><td>Gemini Live Duplex 1 — full-duplex 모델이라서 말하는 중에도 보고, 듣고, 반응함. 전화 통화에서 서로 말이 겹쳐도 이어지는 느낌이라고 보면 됨. 주로 영어에 최적화됐고 음성은 2,000개 이상임.</td><td></td></tr><tr class="num"><th>11</th><td>Duplex 1의 Full-Duplex-Bench v1.5 평균</td><td>88.4% (끼어들기 등 4개 과제 평균, Google 발표 기준)</td><td></td></tr><tr class="num"><th>12</th><td>Live 1의 Tau-Bench 3.0 Voice 과제 완료율</td><td>88.0% (이전 모델은 79.2%)</td><td></td></tr><tr class="num"><th>13</th><td>캐시된 입력 토큰 할인</td><td>95% (두 모델 모두 implicit context caching 지원)</td><td></td></tr><tr><th>14</th><td>목록</td><td>Google AI Studio에서 두 모델 모두 써 볼 수 있음.</td><td></td></tr><tr><th>15</th><td></td><td>개발자는 Live Interactions API로 `gemini-live-duplex-1`, Gemini API로 `gemini-live-1`을 씀.</td><td></td></tr><tr><th>16</th><td></td><td>Gemini 앱(모바일)은 Gemini Live 1 기반 업데이트가 rolling out now라고 함. 앱에서 Duplex 1이 되는지는 언급 없음.</td><td></td></tr><tr><th>17</th><td>단서</td><td>수치는 대부분 Google 발표 또는 제3자 리더보드 결과이고, 독립 검증 여부는 글에 없음.</td><td></td></tr><tr><th>18</th><td></td><td>Duplex 1은 주로 영어에 최적화됨.</td><td></td></tr><tr><th>19</th><td></td><td>맞장구 같은 짧은 청취 신호가 해로운 내용을 얼떨결에 긍정할 수 있다는 문제를 글이 직접 언급함.</td><td></td></tr><tr><th>20</th><td></td><td>18세 이상 대상이고, 가까이에서 지켜보며 필요하면 중단하라는 안내가 있음. 기기·지역에 따라 다르고 일부는 설정이나 구독이 필요함.</td><td></td></tr><tr class="src"><th>21</th><td>출처</td><td>Google Blog: Gemini Live Duplex 1</td><td><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener noreferrer">blog.google</a></td></tr><tr class="gap"><th>22</th><td></td><td></td><td></td></tr><tr class="sec"><th>23</th><td>Google</td><td>2. Gemini Titanium, 사이버 방어 전용인데 아무나는 못 씀</td><td></td></tr><tr class="sub"><th>24</th><td></td><td>승인된 기관에만 열린 보안 특화 모델임</td><td></td></tr><tr><th>25</th><td>내용</td><td>Google DeepMind가 12월 16일에 사이버보안 특화 모델 Gemini Titanium을 공개함. 취약점 발견, 익스플로잇, 침투 테스트, 패칭, 악성코드 리버스 엔지니어링, 보안 운영, AI 레드티밍 7개 영역을 겨냥했다고 함.</td><td></td></tr><tr><th>26</th><td>목록</td><td>Fairwind Program의 새 티어 Fairwind Beacon에서만 제공됨.</td><td></td></tr><tr><th>27</th><td></td><td>대상은 승인된 중요 인프라 운영자, 동맹국 정부, 승인된 레드팀·보안연구 업체임.</td><td></td></tr><tr><th>28</th><td></td><td>일반 Fairwind 티어에는 안전장치가 적용된 Gemini 모델이 제공되고 Titanium은 포함되지 않음.</td><td></td></tr><tr><th>29</th><td></td><td>가격은 입력 100만 토큰당 $6, 출력 100만 토큰당 $30임.</td><td></td></tr><tr class="num"><th>30</th><td>Chrome 테스트에서 찾은 미공개 취약점</td><td>140개 (CodeMender 테스트, 회사 발표 기준)</td><td></td></tr><tr class="num"><th>31</th><td>연구 기관 5곳이 48시간 동안 보고한 제로데이</td><td>100개 이상 (책임 있는 공개 절차 진행 중)</td><td></td></tr><tr class="num"><th>32</th><td>SEC-bench Pro pass@1</td><td>92.2% (Google 발표 기준)</td><td></td></tr><tr><th>33</th><td>단서</td><td>대부분 Google이 낸 수치이고 일부는 내부 벤치마크임. 독립 검증 결과는 글에 없음.</td><td></td></tr><tr><th>34</th><td></td><td>100개 이상의 제로데이는 공개 절차가 끝나지 않았고, SentinelOne은 일부가 verification 단계라고 밝힘.</td><td></td></tr><tr><th>35</th><td></td><td>Beacon 밖으로 넓히는 건 safely expanding을 전제로 하고 구체적 일정은 없음.</td><td></td></tr><tr><th>36</th><td></td><td>CodeMender는 coming weeks 안에 Beacon 파트너 대상으로 제공 예정이라고 함.</td><td></td></tr><tr class="src"><th>37</th><td>출처</td><td>Google Blog: Gemini Titanium</td><td><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener noreferrer">blog.google</a></td></tr><tr class="gap"><th>38</th><td></td><td></td><td></td></tr><tr class="sec"><th>39</th><td>활용</td><td>3. Claude 계정으로 플러그인 바로 로그인, 꿀팁 정리</td><td></td></tr><tr class="sub"><th>40</th><td></td><td>Claude가 추천한 플러그인을 가입 없이 연결하는 베타임</td><td></td></tr><tr><th>41</th><td>내용</td><td>12월 16일 Anthropic이 Claude 계정으로 플러그인에 가입·로그인하는 베타를 냈음. 채팅 중에 Claude가 관련 플러그인을 추천하면, 새로 계정 만들 필요 없이 바로 연결할 수 있음. 소셜 로그인 버튼 같은 거임.</td><td></td></tr><tr><th>42</th><td>쓰는 법 3단계 1</td><td>1. 추천 플러그인 고르기 — Claude가 추천한 지원 플러그인을 선택함.</td><td></td></tr><tr><th>43</th><td>쓰는 법 3단계 2</td><td>2. Claude 계정으로 로그인 — 가입 또는 로그인을 Claude 계정으로 함.</td><td></td></tr><tr><th>44</th><td>쓰는 법 3단계 3</td><td>3. 기존 계정 연결 — 이미 그 플러그인 계정이 있으면 Claude 계정과 연결하면 오케이임.</td><td></td></tr><tr><th>45</th><td>목록</td><td>대상 플랜은 Free, Pro, Max, Ultra, Team임.</td><td></td></tr><tr><th>46</th><td></td><td>지원 플러그인은 Airtable, Apollo, Clerk, Consensus, Descript, Evernote, Harvest, HyperFrames, Lucid, monday.com, Netlify, Runway, Sentry, Supabase, Supermetrics, Vercel, vidIQ, Webflow, Wix, WordPress.com, Zapier, Zoho임.</td><td></td></tr><tr><th>47</th><td></td><td>HubSpot, Plaud는 출시 예정임.</td><td></td></tr><tr><th>48</th><td></td><td>Team·Enterprise 관리자의 auto-connect와 함께 쓸 수 있음.</td><td></td></tr><tr><th>49</th><td>주의</td><td>베타임.</td><td></td></tr><tr><th>50</th><td></td><td>Claude 로그인은 계정 생성과 로그인용이고, Claude 크레딧이나 플랜 사용량은 포함되지 않음.</td><td></td></tr><tr class="copy"><th>51</th><td>프롬프트</td><td data-copy="내가 요즘 하는 일은 [예: 블로그 운영, 간단한 웹사이트 배포]야. 지금 연결해 쓸 수 있는 Claude 플러그인 중 도움이 될 만한 걸 3개 추천해 줘. 각각 무엇을 대신해 주는지 쉬운 말로 설명하고, 연결하기 전에 어떤 권한이 필요한지 알려 줘." title="누르면 복사"><span class="pt">플러그인 추천받기</span> 내가 요즘 하는 일은 [예: 블로그 운영, 간단한 웹사이트 배포]야. 지금 연결해 쓸 수 있는 Claude 플러그인 중 도움이 될 만한 걸 3개 추천해 줘. 각각 무엇을 대신해 주는지 쉬운 말로 설명하고, 연결하기 전에 어떤 권한이 필요한지 알려 줘.</td><td></td></tr><tr class="copy"><th>52</th><td>프롬프트</td><td data-copy="플러그인을 연결하려고 해. 이 플러그인이 내 계정에서 읽고 쓸 수 있는 정보와 주의할 점을 체크리스트로 정리해 줘. 내가 승인하기 전에는 아무것도 연결하지 마." title="누르면 복사"><span class="pt">연결 전 점검</span> 플러그인을 연결하려고 해. 이 플러그인이 내 계정에서 읽고 쓸 수 있는 정보와 주의할 점을 체크리스트로 정리해 줘. 내가 승인하기 전에는 아무것도 연결하지 마.</td><td></td></tr><tr class="src"><th>53</th><td>출처</td><td>Claude Help: Connect plugins with your Claude account (beta)</td><td><a href="https://claude.com/resources/articles/connect-plugins-with-claude-account" target="_blank" rel="noopener noreferrer">claude.com</a></td></tr></tbody></table></div>
+<footer class="ft"><nav class="tabs" aria-label="시트"><a href="./">12-22</a><a href="d-2026-12-21.html">12-21</a><a href="d-2026-12-18.html">12-18</a><a href="d-2026-12-17.html" class="on" aria-current="page">12-17</a><a href="d-2026-12-16.html">12-16</a><a href="d-2026-12-15.html">12-15</a><a href="d-2026-12-14.html">12-14</a><a href="d-2026-12-13.html">12-13</a><a href="d-2026-12-12.html">12-12</a><a href="w-2026-12-14.html">주간 12-14</a><a href="w-2026-12-07.html">주간 12-07</a><a href="github.html">GitHub</a><a href="list.html">목록</a></nav>
+<div class="sb"><span id="st">준비</span><span class="zm"><button type="button" id="zo" aria-label="글자 작게">−</button><b id="zv">100%</b><button type="button" id="zi" aria-label="글자 크게">+</button></span></div></footer>
+</div>
+<script>
+(function(){
+var H=document.documentElement,gw=document.getElementById('gw'),ref=document.getElementById('ref'),fxv=document.getElementById('fxv'),st=document.getElementById('st');
+var bw=document.getElementById('bwrap'),cur=null,tm=0;
+function say(t){st.textContent=t;clearTimeout(tm);tm=setTimeout(function(){st.textContent='준비';},2200);}
+function sync(){bw.setAttribute('aria-pressed',H.classList.contains('wrap')?'true':'false');}
+sync();
+bw.addEventListener('click',function(){H.classList.toggle('wrap');sync();try{localStorage.setItem('swai.wrap',H.classList.contains('wrap')?'1':'0');}catch(e){}});
+function pick(td,scroll){
+  if(cur){cur.classList.remove('sel');cur.parentNode.classList.remove('selrow');}
+  cur=td;td.classList.add('sel');td.parentNode.classList.add('selrow');
+  ref.textContent='ABC'.charAt(td.cellIndex-1)+td.parentNode.firstChild.textContent;
+  fxv.textContent=td.getAttribute('data-copy')||td.textContent;
+  if(scroll)td.scrollIntoView({block:'nearest'});
+}
+function copy(t){
+  function ok(){say('복사했음 · 붙여넣기 하면 됨');}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){old(t)&&ok();});}
+  else if(old(t))ok();
+}
+function old(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+  var r=false;try{r=document.execCommand('copy');}catch(e){}a.remove();return r;}
+gw.addEventListener('click',function(e){
+  var td=e.target.closest('td');if(!td||e.target.closest('a'))return;
+  var again=td===cur;pick(td);
+  if(td.hasAttribute('data-copy')){copy(td.getAttribute('data-copy'));}
+  if(!H.classList.contains('wrap')){if(again)td.parentNode.classList.toggle('open');else if(td.scrollWidth>td.clientWidth)td.parentNode.classList.add('open');}
+});
+document.addEventListener('keydown',function(e){
+  if(!cur||e.altKey||e.ctrlKey||e.metaKey)return;
+  var tr=cur.parentNode,i=cur.cellIndex,n=null;
+  if(e.key==='ArrowDown'){n=tr.nextElementSibling;n=n&&n.cells[i];}
+  else if(e.key==='ArrowUp'){n=tr.previousElementSibling;n=n&&n.cells[i];}
+  else if(e.key==='ArrowRight'&&i<3)n=tr.cells[i+1];
+  else if(e.key==='ArrowLeft'&&i>1)n=tr.cells[i-1];
+  else if(e.key==='Enter'){tr.classList.toggle('open');e.preventDefault();return;}
+  if(n){pick(n,true);e.preventDefault();}
+});
+var fs=parseFloat(getComputedStyle(H).getPropertyValue('--fs'))||13,zv=document.getElementById('zv');
+function zoom(d){fs=Math.max(11,Math.min(18,fs+d));H.style.setProperty('--fs',fs+'px');zv.textContent=Math.round(fs/13*100)+'%';try{localStorage.setItem('swai.zoom',fs);}catch(e){}}
+zoom(0);
+document.getElementById('zo').addEventListener('click',function(){zoom(-1);});
+document.getElementById('zi').addEventListener('click',function(){zoom(1);});
+var c=document.getElementById('vwork');
+c.addEventListener('change',function(){if(c.checked)return;
+  var cl=false;try{localStorage.removeItem('swai.work');cl=localStorage.getItem('swai.classic')==='1';}catch(e){}
+  location.href=cl?'../classic.html':'../?3d';});
+addEventListener('pageshow',function(){c.checked=true;});
+var first=document.querySelector('.g tbody td:nth-child(3)');if(first)pick(first);
+})();
+</script>
+</body></html>

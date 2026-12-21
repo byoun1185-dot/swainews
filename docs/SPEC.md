@@ -15,6 +15,7 @@ swainews/
 ├ index.html              ← build.py 생성. 첫 화면 = 3D 도서관(library3d.py + lab/library3d.js, 2026-12-17부터). 실패하면 클래식으로 대체
 ├ classic.html            ← build.py 생성. 예전 네온 첫 화면(반응형 한 장): 오늘 일간 + 최근 일간 + 주간 목록 (아래 "목록" 절)
 ├ build.py                ← issues/**/issue.json → 각 pc.html, phone.html + index.html
+├ work/                   ← build.py 생성(work.py). 회사 모드: 엑셀 장표 모양으로 글만. index.html=오늘 일간, d-날짜·w-날짜·github·list 시트. 홈 오른쪽 위 '회사 모드' 체크하면 기억(localStorage swai.work)
 ├ days/2026-12-12/        ← 폴더 이름 = 올린 날짜 (내용은 전날 소식)
 │  ├ issue.json  pc.html  phone.html
 ├ weeks/2026-12-07/       ← 폴더 이름 = 다루는 주의 월요일

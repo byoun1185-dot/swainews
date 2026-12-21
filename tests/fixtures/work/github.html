@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light">
+<title>2026_AI동향.xlsx</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='2' fill='%23fff' stroke='%23667' /%3E%3Cpath d='M1 6h14M1 10.5h14M6 1v14' stroke='%23667' /%3E%3C/svg%3E">
+<style>
+:root{--fs:13px;--line:#e2e2e2;--hd:#f3f3f3;--hdl:#cfcfcf;--acc:#1f7a4d;--txt:#222;--sub:#666}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--txt);font:var(--fs)/1.45 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.tb{display:flex;align-items:center;gap:10px;padding:6px 12px;padding-top:max(6px,env(safe-area-inset-top));background:#f7f7f7;border-bottom:1px solid var(--hdl);font-size:12px}
+.fn{font-weight:700}
+.ro{color:var(--sub);border:1px solid var(--hdl);border-radius:3px;padding:0 5px;font-size:11px}
+.wk{margin-left:auto;display:flex;align-items:center;gap:6px;cursor:pointer;-webkit-user-select:none;user-select:none;min-height:30px}
+.wk input{width:15px;height:15px;margin:0;accent-color:var(--acc)}
+.rib{display:flex;align-items:center;gap:8px;padding:4px 10px;border-bottom:1px solid var(--line);background:#fff;font-size:12px}
+.rib button,.zm button{font:inherit;font-size:12px;color:var(--txt);background:#fff;border:1px solid var(--hdl);border-radius:3px;padding:3px 9px;cursor:pointer;min-height:28px}
+.rib button[aria-pressed=true]{background:#e3efe8;border-color:var(--acc);color:var(--acc)}
+.rib .sh{margin-left:auto;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx{display:flex;align-items:stretch;border-bottom:1px solid var(--hdl);font-size:12px;min-height:28px}
+.ref{flex:none;width:64px;padding:5px 8px;border-right:1px solid var(--hdl);color:var(--sub)}
+.fxi{flex:none;padding:5px 9px;border-right:1px solid var(--line);color:#999;font-style:italic;font-family:Georgia,serif}
+.fxv{flex:1;padding:5px 8px;max-height:6.5em;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.gw{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}
+.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;min-width:620px}
+.c0{width:40px}.ca{width:110px}.cc{width:150px}
+.g th,.g td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 7px;text-align:left;vertical-align:top;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g thead th{position:sticky;top:0;z-index:2;background:var(--hd);border-color:var(--hdl);font-weight:400;color:#555;text-align:center;height:22px;padding:2px 4px}
+.g thead tr.hd th{top:22px;text-align:left;font-weight:700;color:var(--txt);background:#fafafa;padding:3px 7px}
+.g thead tr.hd th:first-child,.g thead th.cn{text-align:center;color:#555;font-weight:400}
+.g tbody th{position:sticky;left:0;z-index:1;background:var(--hd);border-color:var(--hdl);color:#555;font-weight:400;text-align:center;padding:3px 2px}
+.g thead th:first-child{left:0;z-index:3}
+.g td:first-child{color:#444}
+html.wrap .g td,.g tr.open td{white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+.g td{cursor:cell}
+.g tr.sec td{font-weight:700;background:#f4f8f5}
+.g tr.meta td:first-child{font-weight:700}
+.g tr.sub td,.g tr.note td:nth-child(3){color:var(--sub)}
+.g tr.num td:nth-child(3){font-variant-numeric:tabular-nums}
+.g tr.gap td{height:1.45em}
+.g td[data-copy]{cursor:copy;background:#fbfbf6}
+.g td[data-copy] .pt{font-weight:700}
+.g td a{color:#1a5fb4;text-decoration:none}.g td a:hover{text-decoration:underline}
+.g td.sel{outline:2px solid var(--acc);outline-offset:-2px}
+.g tr.selrow th{background:#dbe9e1;color:var(--acc);font-weight:700}
+.g strong{font-weight:700}
+.ft{border-top:1px solid var(--hdl);background:#f7f7f7;padding-bottom:env(safe-area-inset-bottom)}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line)}
+.tabs a{flex:none;padding:6px 14px;font-size:12px;color:#444;text-decoration:none;border-right:1px solid var(--line);white-space:nowrap}
+.tabs a:hover{background:#eee}
+.tabs a.on{background:#fff;color:var(--acc);font-weight:700;box-shadow:inset 0 -2px 0 var(--acc)}
+.sb{display:flex;align-items:center;justify-content:space-between;padding:2px 10px;font-size:11px;color:var(--sub);min-height:28px}
+.zm{display:flex;align-items:center;gap:6px}.zm button{padding:0 8px;min-height:24px}.zm b{font-weight:400;min-width:3em;text-align:center}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+@media (max-width:699px){.g{min-width:0}.c0{width:30px}.ca{width:66px}.cc{width:70px}.g th,.g td{padding:3px 5px}.ref{width:48px}.rib .sh{max-width:50vw}}
+</style>
+<script>try{var z=localStorage.getItem('swai.wrap');if(z==='1'||(z===null&&innerWidth<700))document.documentElement.classList.add('wrap');
+var f=localStorage.getItem('swai.zoom');if(f)document.documentElement.style.setProperty('--fs',f+'px');}catch(e){}</script>
+</head><body>
+<div class="app">
+<header class="tb"><span class="fn">2026_AI동향.xlsx</span><span class="ro">읽기 전용</span>
+<label class="wk" title="체크를 풀면 원래 화면으로"><input type="checkbox" id="vwork" checked> 회사 모드</label></header>
+<div class="rib"><button type="button" id="bwrap" aria-pressed="false">자동 줄 바꿈</button><span class="sh">GitHub 순위</span></div>
+<div class="fx"><span class="ref" id="ref">B2</span><span class="fxi">fx</span><div class="fxv" id="fxv"></div></div>
+<div class="gw" id="gw"><table class="g"><colgroup><col class="c0"><col class="ca"><col class="cb"><col class="cc"></colgroup>
+<thead><tr><th class="cn"></th><th>A</th><th>B</th><th>C</th></tr>
+<tr class="hd"><th>1</th><th>구분</th><th>내용</th><th>출처</th></tr></thead>
+<tbody><tr class="meta"><th>2</th><td>구분</td><td>GitHub 인기 AI 저장소 (2026-12-15 기준)</td><td></td></tr><tr class="gap"><th>3</th><td></td><td></td><td></td></tr><tr class="sec"><th>4</th><td>GitHub</td><td>일간 순위 · 기준: GitHub Trending 일간, 2026-12-15</td><td></td></tr><tr><th>5</th><td>1위</td><td>example/agent-kit · 5,000★ — example/agent-kit는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/example/agent-kit" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>6</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 example/agent-kit 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 example/agent-kit 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr><th>7</th><td>2위</td><td>example/mcp-hub · 4,650★ — example/mcp-hub는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/example/mcp-hub" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>8</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 example/mcp-hub 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 example/mcp-hub 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr><th>9</th><td>3위</td><td>demo/llm-router · 4,300★ — demo/llm-router는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/demo/llm-router" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>10</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 demo/llm-router 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 demo/llm-router 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr><th>11</th><td>4위</td><td>demo/code-pilot · 3,950★ — demo/code-pilot는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/demo/code-pilot" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>12</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 demo/code-pilot 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 demo/code-pilot 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr><th>13</th><td>5위</td><td>sample/rag-lite · 3,600★ — sample/rag-lite는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/sample/rag-lite" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>14</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 sample/rag-lite 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 sample/rag-lite 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr><th>15</th><td>6위</td><td>sample/voice-agent · 3,250★ — sample/voice-agent는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/sample/voice-agent" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>16</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 sample/voice-agent 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 sample/voice-agent 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr><th>17</th><td>7위</td><td>acme/prompt-lab · 2,900★ — acme/prompt-lab는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/acme/prompt-lab" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>18</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 acme/prompt-lab 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 acme/prompt-lab 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr><th>19</th><td>8위</td><td>acme/eval-bench · 2,550★ — acme/eval-bench는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/acme/eval-bench" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>20</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 acme/eval-bench 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 acme/eval-bench 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr><th>21</th><td>9위</td><td>test/tiny-model · 2,200★ — test/tiny-model는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/test/tiny-model" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>22</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 test/tiny-model 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 test/tiny-model 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr><th>23</th><td>10위</td><td>test/ui-agent · 1,850★ — test/ui-agent는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/test/ui-agent" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>24</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 test/ui-agent 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 test/ui-agent 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr class="gap"><th>25</th><td></td><td></td><td></td></tr><tr class="sec"><th>26</th><td>GitHub</td><td>주간 순위 · 기준: GitHub Trending 주간, 2026-12-15</td><td></td></tr><tr><th>27</th><td>1위</td><td>example/mcp-hub · 4,990★ — example/mcp-hub는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/example/mcp-hub" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>28</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 example/mcp-hub 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 example/mcp-hub 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr><th>29</th><td>2위</td><td>demo/llm-router · 4,640★ — demo/llm-router는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/demo/llm-router" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>30</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 demo/llm-router 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 demo/llm-router 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr><th>31</th><td>3위</td><td>demo/code-pilot · 4,290★ — demo/code-pilot는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/demo/code-pilot" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>32</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 demo/code-pilot 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 demo/code-pilot 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr><th>33</th><td>4위</td><td>sample/rag-lite · 3,940★ — sample/rag-lite는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/sample/rag-lite" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>34</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 sample/rag-lite 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 sample/rag-lite 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr><th>35</th><td>5위</td><td>sample/voice-agent · 3,590★ — sample/voice-agent는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/sample/voice-agent" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>36</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 sample/voice-agent 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 sample/voice-agent 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr><th>37</th><td>6위</td><td>acme/prompt-lab · 3,240★ — acme/prompt-lab는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/acme/prompt-lab" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>38</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 acme/prompt-lab 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 acme/prompt-lab 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr><th>39</th><td>7위</td><td>acme/eval-bench · 2,890★ — acme/eval-bench는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/acme/eval-bench" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="copy"><th>40</th><td>설치 프롬프트</td><td data-copy="GitHub 저장소 acme/eval-bench 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘." title="누르면 복사">GitHub 저장소 acme/eval-bench 를 설치해 줘. 먼저 README의 설치 방법을 읽고 정리해서 보여 줘.</td><td></td></tr><tr class="gap"><th>41</th><td></td><td></td><td></td></tr><tr class="sec"><th>42</th><td>GitHub</td><td>월간 순위 · 기준: GitHub Trending 월간 (최근 30일), 2026-12-15</td><td></td></tr><tr class="sub"><th>43</th><td></td><td>이번엔 AI 관련 저장소 없음</td><td></td></tr><tr class="gap"><th>44</th><td></td><td></td><td></td></tr><tr class="sec"><th>45</th><td>GitHub</td><td>11월 TOP 10 · 기준: GitHub Trending 월간, 11/30 기준 (Internet Archive 저장본)</td><td></td></tr><tr><th>46</th><td>1위</td><td>demo/code-pilot · 4,970★ — demo/code-pilot는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/demo/code-pilot" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr><th>47</th><td>2위</td><td>sample/rag-lite · 4,620★ — sample/rag-lite는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/sample/rag-lite" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr><th>48</th><td>3위</td><td>sample/voice-agent · 4,270★ — sample/voice-agent는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/sample/voice-agent" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr><th>49</th><td>4위</td><td>acme/prompt-lab · 3,920★ — acme/prompt-lab는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/acme/prompt-lab" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr><th>50</th><td>5위</td><td>acme/eval-bench · 3,570★ — acme/eval-bench는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/acme/eval-bench" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="gap"><th>51</th><td></td><td></td><td></td></tr><tr class="sec"><th>52</th><td>GitHub</td><td>10월 TOP 10 · 기준: GitHub Trending 월간, 10/31 기준 (Internet Archive 저장본)</td><td><a href="https://web.archive.org/web/20261031/https://github.com/trending" target="_blank" rel="noopener noreferrer">저장본</a></td></tr><tr><th>53</th><td>1위</td><td>demo/llm-router · 4,980★ — demo/llm-router는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/demo/llm-router" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr><th>54</th><td>2위</td><td>demo/code-pilot · 4,630★ — demo/code-pilot는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/demo/code-pilot" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr><th>55</th><td>3위</td><td>sample/rag-lite · 4,280★ — sample/rag-lite는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/sample/rag-lite" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr><th>56</th><td>4위</td><td>sample/voice-agent · 3,930★ — sample/voice-agent는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/sample/voice-agent" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr><th>57</th><td>5위</td><td>acme/prompt-lab · 3,580★ — acme/prompt-lab는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/acme/prompt-lab" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr><th>58</th><td>6위</td><td>acme/eval-bench · 3,230★ — acme/eval-bench는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/acme/eval-bench" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr><th>59</th><td>7위</td><td>test/tiny-model · 2,880★ — test/tiny-model는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/test/tiny-model" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr><th>60</th><td>8위</td><td>test/ui-agent · 2,530★ — test/ui-agent는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/test/ui-agent" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr><th>61</th><td>9위</td><td>example/agent-kit · 2,180★ — example/agent-kit는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/example/agent-kit" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr><th>62</th><td>10위</td><td>example/mcp-hub · 1,830★ — example/mcp-hub는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/example/mcp-hub" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr class="gap"><th>63</th><td></td><td></td><td></td></tr><tr class="sec"><th>64</th><td>GitHub</td><td>9월 TOP 10 · 기준: GitHub Trending 월간, 9/30 기준</td><td></td></tr><tr><th>65</th><td>1위</td><td>example/agent-kit · 5,000★ — example/agent-kit는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/example/agent-kit" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr><th>66</th><td>2위</td><td>example/mcp-hub · 4,650★ — example/mcp-hub는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/example/mcp-hub" target="_blank" rel="noopener noreferrer">github</a></td></tr><tr><th>67</th><td>3위</td><td>demo/llm-router · 4,300★ — demo/llm-router는 예시용 저장소예요. 에이전트를 쉽게 만들어 줘요. 처음 쓰는 사람에게 좋아요.</td><td><a href="https://github.com/demo/llm-router" target="_blank" rel="noopener noreferrer">github</a></td></tr></tbody></table></div>
+<footer class="ft"><nav class="tabs" aria-label="시트"><a href="./">12-12</a><a href="d-2026-12-11.html">12-11</a><a href="w-2026-12-07.html">주간 12-07</a><a href="github.html" class="on" aria-current="page">GitHub</a><a href="list.html">목록</a></nav>
+<div class="sb"><span id="st">준비</span><span class="zm"><button type="button" id="zo" aria-label="글자 작게">−</button><b id="zv">100%</b><button type="button" id="zi" aria-label="글자 크게">+</button></span></div></footer>
+</div>
+<script>
+(function(){
+var H=document.documentElement,gw=document.getElementById('gw'),ref=document.getElementById('ref'),fxv=document.getElementById('fxv'),st=document.getElementById('st');
+var bw=document.getElementById('bwrap'),cur=null,tm=0;
+function say(t){st.textContent=t;clearTimeout(tm);tm=setTimeout(function(){st.textContent='준비';},2200);}
+function sync(){bw.setAttribute('aria-pressed',H.classList.contains('wrap')?'true':'false');}
+sync();
+bw.addEventListener('click',function(){H.classList.toggle('wrap');sync();try{localStorage.setItem('swai.wrap',H.classList.contains('wrap')?'1':'0');}catch(e){}});
+function pick(td,scroll){
+  if(cur){cur.classList.remove('sel');cur.parentNode.classList.remove('selrow');}
+  cur=td;td.classList.add('sel');td.parentNode.classList.add('selrow');
+  ref.textContent='ABC'.charAt(td.cellIndex-1)+td.parentNode.firstChild.textContent;
+  fxv.textContent=td.getAttribute('data-copy')||td.textContent;
+  if(scroll)td.scrollIntoView({block:'nearest'});
+}
+function copy(t){
+  function ok(){say('복사했음 · 붙여넣기 하면 됨');}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){old(t)&&ok();});}
+  else if(old(t))ok();
+}
+function old(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+  var r=false;try{r=document.execCommand('copy');}catch(e){}a.remove();return r;}
+gw.addEventListener('click',function(e){
+  var td=e.target.closest('td');if(!td||e.target.closest('a'))return;
+  var again=td===cur;pick(td);
+  if(td.hasAttribute('data-copy')){copy(td.getAttribute('data-copy'));}
+  if(!H.classList.contains('wrap')){if(again)td.parentNode.classList.toggle('open');else if(td.scrollWidth>td.clientWidth)td.parentNode.classList.add('open');}
+});
+document.addEventListener('keydown',function(e){
+  if(!cur||e.altKey||e.ctrlKey||e.metaKey)return;
+  var tr=cur.parentNode,i=cur.cellIndex,n=null;
+  if(e.key==='ArrowDown'){n=tr.nextElementSibling;n=n&&n.cells[i];}
+  else if(e.key==='ArrowUp'){n=tr.previousElementSibling;n=n&&n.cells[i];}
+  else if(e.key==='ArrowRight'&&i<3)n=tr.cells[i+1];
+  else if(e.key==='ArrowLeft'&&i>1)n=tr.cells[i-1];
+  else if(e.key==='Enter'){tr.classList.toggle('open');e.preventDefault();return;}
+  if(n){pick(n,true);e.preventDefault();}
+});
+var fs=parseFloat(getComputedStyle(H).getPropertyValue('--fs'))||13,zv=document.getElementById('zv');
+function zoom(d){fs=Math.max(11,Math.min(18,fs+d));H.style.setProperty('--fs',fs+'px');zv.textContent=Math.round(fs/13*100)+'%';try{localStorage.setItem('swai.zoom',fs);}catch(e){}}
+zoom(0);
+document.getElementById('zo').addEventListener('click',function(){zoom(-1);});
+document.getElementById('zi').addEventListener('click',function(){zoom(1);});
+var c=document.getElementById('vwork');
+c.addEventListener('change',function(){if(c.checked)return;
+  var cl=false;try{localStorage.removeItem('swai.work');cl=localStorage.getItem('swai.classic')==='1';}catch(e){}
+  location.href=cl?'../classic.html':'../?3d';});
+addEventListener('pageshow',function(){c.checked=true;});
+var first=document.querySelector('.g tbody td:nth-child(3)');if(first)pick(first);
+})();
+</script>
+</body></html>

@@ -63,7 +63,7 @@
 6. `python build.py` (또는 `py build.py`) 실행. 오류가 나면 json을 고쳐 다시 실행한다. **build.py·docs·CLAUDE.md는 고치지 않는다** (월요일의 `docs/말투.md` 만 예외).
 7. 생성된 HTML이 해당 폴더에 `pc.html`, `phone.html`로 있고 `index.html`, `github/pc.html`이 갱신됐는지 확인.
 8. 커밋·푸시(main): 메시지 `daily: YYYY-MM-DD` (월요일은 `daily: YYYY-MM-DD + weekly: YYYY-MM-DD`).
-   - 바꾸는 파일은 `days/`, `weeks/`, `github/`, `lab/`, `index.html`, `classic.html`(셋 다 build.py 가 만듦)뿐이어야 한다. 월요일엔 `docs/말투.md` 도 된다. 다른 파일이 바뀌었으면 되돌린다.
+   - 바꾸는 파일은 `days/`, `weeks/`, `github/`, `lab/`, `work/`, `index.html`, `classic.html`(`lab/`·`work/`·두 html 은 build.py 가 만듦)뿐이어야 한다. 월요일엔 `docs/말투.md` 도 된다. 다른 파일이 바뀌었으면 되돌린다.
 
 ## 하지 말 것
 - 개인 정보, 비공개 자료, 교재 내용 넣기 (공개 사이트다).

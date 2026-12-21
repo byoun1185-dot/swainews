@@ -1874,6 +1874,7 @@ VCTL_CSS = r"""
 .vctl input{width:16px;height:16px;margin:0;accent-color:#C6FF3D;cursor:pointer}
 .vctl .mswitch:focus-visible,.vctl input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){.vctl .mswitch{display:none}.vctl label{border-left:0}}
+@media (max-width:440px){.vctl{padding-left:10px}.vctl label{padding:0 7px;gap:5px}.vctl .vlg{display:none}}
 /* 클래식: 폰 위쪽 메뉴 띠와 안 겹치게 첫 화면 맨 위에만 (스크롤하면 같이 올라감) */
 .vctl.abs{position:absolute}
 """
@@ -1884,7 +1885,8 @@ def vctl_html(classic):
     return ('<div class="vctl%s" role="group" aria-label="화면 설정">' % (" abs" if classic else "") +
             '<button type="button" class="mswitch" role="switch" aria-checked="true" title="배경 움직임 켜기/끄기">'
             '<span class="sw-l">움직임</span><span class="sw-t" aria-hidden="true"><i></i></span></button>'
-            '<label title="체크하면 다음에도 클래식 화면으로 열림"><input type="checkbox" id="vclassic"%s> 클래식</label></div>'
+            '<label title="체크하면 다음에도 클래식 화면으로 열림"><input type="checkbox" id="vclassic"%s> 클래식</label>'
+            '<label title="체크하면 다음에도 엑셀 장표 모양(글만)으로 열림"><input type="checkbox" id="vwork"> 회사<span class="vlg"> 모드</span></label></div>'
             % (" checked" if classic else ""))
 
 
@@ -1895,12 +1897,17 @@ c.addEventListener('change',function(){
   try{if(c.checked)localStorage.setItem('swai.classic','1');else localStorage.removeItem('swai.classic');}catch(e){}
   location.href=c.checked?'classic.html':'./?3d';
 });
-addEventListener('pageshow',function(){c.checked=d;});
+addEventListener('pageshow',function(){c.checked=d;w&&(w.checked=false);});
+var w=document.getElementById('vwork');
+w&&w.addEventListener('change',function(){if(!w.checked)return;
+  try{localStorage.setItem('swai.work','1');}catch(e){}
+  location.href='work/';
+});
 })();
 """
 # 3D 첫 화면 맨 앞: 클래식을 골라 뒀으면 바로 클래식으로 ('?3d' 로 들어오면 그대로 3D)
-CLASSIC_REDIRECT = ("<script>try{if(localStorage.getItem('swai.classic')==='1'&&!/[?&]3d\\b/.test(location.search))"
-                    "location.replace('classic.html'+location.hash);}catch(e){}</script>")
+CLASSIC_REDIRECT = ("<script>try{if(!/[?&]3d\\b/.test(location.search)){if(localStorage.getItem('swai.work')==='1')location.replace('work/');"
+                    "else if(localStorage.getItem('swai.classic')==='1')location.replace('classic.html'+location.hash);}}catch(e){}</script>")
 
 
 def hero_sign(site):
@@ -2372,6 +2379,11 @@ def main(argv=None):
           '<meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../">'
           '<p><a href="../">스와이 첫 화면으로 →</a></p></html>\n')
     write(root / "404.html", build_404())
+    try:  # 회사 모드(엑셀 장표 모양, 글만) → work/
+        import work
+        work.build_work(sys.modules[__name__], site, root)
+    except Exception as ex:  # noqa: BLE001
+        print("경고: 회사 모드 생성 실패: %s" % ex, file=sys.stderr)
     print("완료: 일간 %d개, 주간 %d개%s -> %s" % (len(site.days), len(site.weeks),
                                           ", GitHub 순위 페이지" if gh else "", root))
     return 0
