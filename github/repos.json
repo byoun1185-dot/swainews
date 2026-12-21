@@ -228,5 +228,45 @@
     "body": "중국어권 크리에이터 Khazix가 만든 에이전트용 스킬 7개 묶음임. 긴 작업 목표를 정리하는 leader, 디스크 정리 보고서를 만드는 storage-analyzer, 프로젝트 문서를 최신으로 맞추는 neat-freak 등이 들어 있음. Claude Code나 Codex 같은 에이전트에서 쓰는 스킬이고, 웹 채팅만으로는 안 된다고 함. MIT.",
     "prompt": "GitHub 저장소 KKKKhazix/khazix-skills 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치 명령: `/plugin marketplace add KKKKhazix/khazix-skills 후 /plugin install khazix-skills@khazix-skills`",
     "checked": "2026-12-18"
+  },
+  "Leonxlnx/cinetic": {
+    "body": "Claude Code나 Codex 같은 코딩 에이전트한테 짧은 제품 소개 영상 만드는 법을 가르치는 스킬임. 대본 쓰기, 그림 움직이기, 음악 넣기, 결과 확인까지 맡기고, 영상과 고칠 수 있는 소스 코드를 같이 줌. 제품 런치 영상이나 기능 데모를 만들고 싶은 개발자에게 맞음. Python 3.10 이상과 FFmpeg를 쓰고 MIT 라이선스임.",
+    "prompt": "GitHub 저장소 Leonxlnx/cinetic 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에 나온 Claude Code 설치 방법은 `/plugin marketplace add Leonxlnx/cinetic` 다음 `/plugin install cinetic@cinetic` 임(한 줄씩 따로 실행). 그 방법으로 설치하고, 필요한 준비물(Python 3.10+, FFmpeg)도 확인해 줘.",
+    "checked": "2026-12-21"
+  },
+  "google/GNM": {
+    "body": "사람 머리를 3D로 정확하게 표현하는 Google의 오픈소스 파이썬 모음임. 첫 공개물 GNM Head가 머리 모델이고, GNM Prediction은 사진·영상을 그 3D 머리 모양으로 바꿈. 컴퓨터 비전·그래픽·생성 AI 연구자나 개발자에게 맞음. Python 3.12 이상, Apache 2.0.",
+    "prompt": "GitHub 저장소 google/GNM 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에는 mamba로 Python 3.12 환경을 만들고 저장소를 clone한 뒤 `pip install -e \".[all]\"` 하는 방법이 나와 있음.",
+    "checked": "2026-12-21"
+  },
+  "fastrepl/anarlog": {
+    "body": "회의 중 기기 소리를 들어서 노트를 써 주는 로컬 우선 AI 메모장임. 봇이 회의에 들어오지 않고, 노트는 내 컴퓨터의 SQLite에 저장됨. 내 API 키나 로컬 모델을 쓸 수 있어서, 회의 내용을 남에게 안 넘기고 싶은 사람에게 맞음. Rust 기반 데스크톱 앱, MIT.",
+    "prompt": "GitHub 저장소 fastrepl/anarlog 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에 macOS 15 이상은 `brew install --cask anarlog` 로 설치한다고 나와 있음. Debian/Ubuntu는 README의 서명된 APT 저장소를 추가한 뒤 `sudo apt install anarlog` 임. Windows와 다른 Linux는 베타라서 anarlog.so/download 에서 받는다고 함. 내 운영체제에 맞는 방법을 골라 줘.",
+    "checked": "2026-12-21"
+  },
+  "google-research/harness2": {
+    "body": "모델 자체는 그대로 두고, 모델을 둘러싼 프롬프트·도구·기억·스킬·진행 방식(harness)을 일마다 다듬어 주는 파이썬 프레임워크임. 앞 일에서 배운 걸 다음 일에 넘기고, OpenCode와 Codex 실행기와 벤치마크를 지원함. 에이전트 시스템을 설계하거나 평가하는 연구자·개발자에게 맞음. Python 3.12, Apache 2.0.",
+    "prompt": "GitHub 저장소 google-research/harness2 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에는 `uv venv --python 3.12 .venv`, `source .venv/bin/activate`, `uv pip install -e '.[render]'` 다음 `harness2-demo --output runs/demo --k 2` 로 모델 키 없이 돌려 보는 데모가 나와 있음. 그 순서대로 보여 주고 확인받고 진행해 줘.",
+    "checked": "2026-12-21"
+  },
+  "HiveForensics-AI/knolo-core": {
+    "body": "지식을 하나로 묶은 이식 가능한 \"Knowledge Image\"로 만들어 에이전트끼리 나누고 내 컴퓨터에 붙여 쓰게 하는 프레임워크임. 벡터 DB 없이 같은 질문에 같은 결과가 나오는 검색을 씀. 오프라인·사내 AI나 출처 확인이 필요한 업무를 만드는 팀에게 맞음. TypeScript 중심에 Rust·Python 패키지, Apache 2.0.",
+    "prompt": "GitHub 저장소 HiveForensics-AI/knolo-core 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에는 새 앱을 만드는 `npx create-knolo-app my-knowledge-app` 과 CLI 설치 `npm install -g @knolo/cli` 가 나와 있음. 이 중 내게 필요한 쪽을 설명하고 확인받고 진행해 줘.",
+    "checked": "2026-12-21"
+  },
+  "antirez/ds4": {
+    "body": "DeepSeek V4 Flash·PRO 같은 오픈 모델을 내 컴퓨터에서 돌리는 작은 C 언어 추론 엔진임. Metal, NVIDIA CUDA, ROCm을 지원함. 메모리 큰 Mac이나 DGX Spark, Strix Halo 같은 개인 기기를 가진 사람에게 맞음. MIT.",
+    "prompt": "GitHub 저장소 antirez/ds4 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에는 `git clone https://github.com/antirez/ds4.git`, `make`(Apple Silicon Metal 기준이고 다른 대상은 `make cuda-spark`, `make strix-halo`, `make cuda-generic`), `./download_model.sh ds4f-q2` 가 나와 있음. 내 기기에 맞는 대상과 모델 크기를 먼저 확인해 줘.",
+    "checked": "2026-12-21"
+  },
+  "1jehuang/jcode": {
+    "body": "코딩 에이전트 여러 개를 하나의 백그라운드 프로세스에서 동시에 돌리는 Rust 기반 도구임. 에이전트를 많이 병렬로 돌리는 개발자에게 맞음. MIT.",
+    "prompt": "GitHub 저장소 1jehuang/jcode 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README의 설치는 macOS·Linux에서 `curl -fsSL https://jcode.sh/install | bash`, Windows PowerShell에서 `irm https://jcode.sh/install.ps1 | iex` 이고 설치 후 `jcode` 로 시작함. 인터넷에서 받은 스크립트를 실행하는 방식이라 먼저 내용을 보여 주고 확인받고 진행해 줘.",
+    "checked": "2026-12-21"
+  },
+  "ag-ui-protocol/ag-ui": {
+    "body": "AI 에이전트가 답변, 도구 호출, 상태를 앱 화면으로 흘려보내는 방식을 정한 열린 약속(프로토콜)임. LangChain, CrewAI 같은 프레임워크로 만든 에이전트를 웹·모바일·터미널 앱에 같은 방식으로 연결할 수 있음. 에이전트 화면을 만드는 개발자에게 맞음. TypeScript 중심에 Python·.NET SDK, MIT.",
+    "prompt": "GitHub 저장소 ag-ui-protocol/ag-ui 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에는 `npm install @ag-ui/client`, `pip install ag-ui-protocol`, `dotnet add package AGUI.Client`, 새 앱 생성 `npx create-ag-ui-app@latest` 가 나와 있음. 내가 쓰는 언어에 맞는 걸 골라 안내해 줘.",
+    "checked": "2026-12-21"
   }
 }

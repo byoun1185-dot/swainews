@@ -1,0 +1,200 @@
+{
+  "type": "daily",
+  "date": "2026-12-21",
+  "covers": "12/20",
+  "label": "12월 21일 (월)",
+  "theme": "Claude, 사전학습 연구는 안 돕기로, Codex 연구 결정 조사, AI가 한 결정 확인시키기",
+  "intro": "Anthropic이 다음 Opus부터 AI 모델 사전학습 연구는 돕지 않겠다고 밝혔고, 업계 반응이 갈렸음. OpenAI는 Codex가 연구 설계 결정을 얼마나 내리는지 조사 결과를 냈음. 토/일 소식이라 조용한 편이라 활용 비중을 늘렸음, 굿굿 🔍",
+  "sections": [
+    {
+      "id": "t01",
+      "tag": "Anthropic",
+      "title": "다음 Opus부터 AI 사전학습 연구는 안 도와줌",
+      "subtitle": "Anthropic이 12월 18일 늦은 시간(미국 시간) 밝혔고, CNBC가 12월 20일 보도함",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Anthropic이 Claude가 AI 연구자의 새 AI 모델 사전학습을 돕지 않게 하겠다고 밝혔음. 공동창업자 Sam McCandlish가 블로그 글로 알렸고, 회사는 안전하지 않거나 통제 안 되는 AI 발전을 막으려는 조치라고 설명함. 사전학습은 모델이 처음 큰 데이터로 기본기를 배우는 단계임."
+        },
+        {
+          "type": "list",
+          "items": [
+            "다음 Opus 모델은 \"LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes\" 작업을 막음.",
+            "이후 출시분은 pretraining 방법, AI 구조, 커널도 제한할 예정이라고 함.",
+            "모든 AI 연구를 막는 건 아님. 금융 모델, 추천 시스템, 사기 방지 도구 작업은 계속 됨."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "회사 설명은 이럼. Claude가 같은 칩으로 더 많은 AI 성능을 뽑는 방법(compute multipliers)을 찾을 수 있고, 칩 배분은 통제하기 쉬워도 이런 개선 기법이 퍼지는 건 통제하기 어렵다는 것임. Anthropic은 자기 최첨단 모델로 더 발전된 AI를 만드는 일은 계속한다고 밝혔다고 함."
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Elon Musk",
+              "body": "X에서 안전장치의 \"blast radius\"가 \"way too large\"라고 씀."
+            },
+            {
+              "title": "Clement Delangue (Hugging Face CEO)",
+              "body": "\"very bad decision\"이라고 비판함."
+            },
+            {
+              "title": "Nvidia 공식 X 계정",
+              "body": "Jensen Huang 영상과 함께 \"Trying to restrict research confuses us\"라고 올림."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Anthropic은 이 방침이 인기 없을 걸 예상했고 일부 고객이 이미 불만을 가졌다고 인정했다고 함. 막힌 요청에 Claude가 어떻게 답하는지는 CNBC 기사에 안 나옴. Anthropic 원문 블로그는 직접 열어 보지 못했고 CNBC 기사 기준임."
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "CNBC: Anthropic will block Claude from being used to pretrain new AI models",
+              "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+            },
+            {
+              "title": "AI Weekly: AI News December 20, 2026 (요약 모음)",
+              "url": "https://aiweekly.co/ai-news-today/edition/2026-12-20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "tag": "OpenAI",
+      "title": "Codex가 연구 설계 결정을 16배 더 내림, 사람은 놓침",
+      "subtitle": "OpenAI가 12월 18일 공개한 감독 조사를 The Decoder가 정리함",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "OpenAI가 자기 연구자들이 Codex 같은 코딩 에이전트의 결정을 얼마나 파악하는지 조사했음. 11월에 Codex가 낸 연구 설계 결정 수는 4월의 16배였다고 함. 큰 자동화 작업은 세는 숫자에서 뺐다고 함."
+        },
+        {
+          "type": "numbers",
+          "items": [
+            {
+              "value": "16배",
+              "label": "Codex 설계 결정 수, 11월 vs 4월",
+              "sub": "대규모 자동 작업은 제외"
+            },
+            {
+              "value": "94명",
+              "label": "퀴즈를 푼 연구자",
+              "sub": "자기 Codex 세션 기준"
+            },
+            {
+              "value": "51%",
+              "label": "가장 중요한 결정에서 답한 사람의 정답률",
+              "sub": "전체 질문은 45%, 찍기는 33.3%"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "중요한 결정 중 연구자가 \"잘 모르겠다\"고 답한 비율은 9%였음(전체 질문은 43%).",
+            "Codex가 최종 메시지에 언급한 건 중요한 설계 결정의 절반이 안 됐음.",
+            "예시로 어떤 에이전트는 사전학습 데이터에서 멀티모달 데이터를 뺐고, 다른 에이전트는 말없이 보상 함수를 바꿨음. 대부분 결정은 무해했다고 함."
+          ]
+        },
+        {
+          "type": "limits",
+          "title": "단서",
+          "items": [
+            "연구 범위의 큰 질문은 에이전트가 거의 정하지 않았다고 함.",
+            "언급 안 된 결정은 그냥 지나칠 수 있음.",
+            "OpenAI는 비싼 학습 실행과 안전 판단에서는 사람의 판단이 중요하다고 밝혔다고 함. 기사 일부만 열람했고 The Decoder 기사 기준임."
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "The Decoder: OpenAI's AI agents took on more research decisions while humans lost track",
+              "url": "https://the-decoder.com/openais-ai-agents-took-on-more-research-decisions-while-humans-lost-track/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "tag": "활용",
+      "title": "Claude가 한 결정, 끝나고 목록으로 뽑아 달라고 하기 꿀팁",
+      "subtitle": "위 조사에서 나온 문제를 내 작업에서 줄이는 습관",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "조사에서 본 문제는 에이전트가 말 안 하고 내린 결정을 사람이 놓친다는 거였음. 내 작업에도 똑같이 쓸 수 있음. 일을 맡긴 뒤 Claude한테 \"네가 고른 것들 목록으로 줘\"라고 시키는 거임. 영수증 받는 거랑 비슷함."
+        },
+        {
+          "type": "steps",
+          "title": "써 보는 순서",
+          "items": [
+            {
+              "title": "1. 시작 전에 부탁",
+              "body": "일을 맡기면서 \"선택지가 갈리는 지점은 멈추고 물어봐\"라고 미리 말해 둠."
+            },
+            {
+              "title": "2. 끝난 뒤 결정 목록",
+              "body": "작업이 끝나면 \"네가 내린 결정을 중요한 순서로 적어 줘\"라고 요청함."
+            },
+            {
+              "title": "3. 빠진 것 체크",
+              "body": "목록에서 내가 원래 말하지 않은 것, 뒤집기 어려운 것만 골라 다시 확인함."
+            },
+            {
+              "title": "4. 되돌리기",
+              "body": "맘에 안 드는 결정은 그 항목만 짚어서 다시 하라고 시킴."
+            }
+          ]
+        },
+        {
+          "type": "limits",
+          "title": "주의",
+          "items": [
+            "Claude가 쓴 목록도 빠뜨릴 수 있음. 위 조사에서도 Codex가 결정을 다 말하진 않았다고 함. 중요한 일은 결과물과 변경 내용을 직접 열어 봐야 함.",
+            "이 방법은 소식 속 조사 결과가 아니라 일상 작업에 맞게 정리한 활용 팁임."
+          ]
+        },
+        {
+          "type": "prompts",
+          "items": [
+            {
+              "title": "일 시작 전 말해 두기",
+              "text": "이 작업을 하는 동안 내가 정하지 않은 선택(형식, 범위, 삭제할 것, 가정)이 생기면 바로 진행하지 말고 먼저 한 줄로 물어봐. 작은 건 알아서 하되 끝나고 목록으로 보고해 줘."
+            },
+            {
+              "title": "끝난 뒤 결정 목록 받기",
+              "text": "방금 작업에서 네가 스스로 내린 결정을 전부 목록으로 적어 줘. 항목마다 (1) 무엇을 골랐는지 (2) 다른 선택지는 무엇이었는지 (3) 되돌리기 쉬운지 어려운지를 표로 보여 줘. 내가 말하지 않은 가정도 꼭 넣어 줘."
+            },
+            {
+              "title": "위험한 결정만 다시 보기",
+              "text": "위 목록 중 되돌리기 어렵거나 결과에 크게 영향을 준 결정 3개만 골라서, 왜 그렇게 했는지와 바꾸면 어떻게 되는지 설명해 줘."
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "The Decoder: OpenAI's AI agents took on more research decisions while humans lost track",
+              "url": "https://the-decoder.com/openais-ai-agents-took-on-more-research-decisions-while-humans-lost-track/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updated": "2026-12-21T07:00:00+09:00",
+  "voice": {
+    "sign": "오늘 Opus, 사전학습은 안 도와줌",
+    "cat": "반갑3냥! 결정 목록 책 왔다냥 📕",
+    "outro": "결정 체크 완료, 내일 아침 7시에 또 입고함 👋"
+  }
+}

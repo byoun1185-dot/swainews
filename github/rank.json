@@ -1,117 +1,133 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-21",
   "daily": {
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-21",
     "items": [
       {
-        "name": "mattpocock/skills",
-        "value": "1,341★"
+        "name": "Leonxlnx/cinetic",
+        "value": "1,369★"
       },
       {
-        "name": "shanraisshan/claude-code-best-practice",
-        "value": "1,270★"
+        "name": "google/GNM",
+        "value": "1,240★"
       },
       {
-        "name": "openai/plugins",
-        "value": "1,238★"
+        "name": "debpalash/VoiceStudio",
+        "value": "659★"
       },
       {
-        "name": "obra/superpowers",
-        "value": "576★"
+        "name": "fastrepl/anarlog",
+        "value": "533★"
       },
       {
-        "name": "google-gemini/gemini-skills",
-        "value": "242★"
+        "name": "google-research/harness2",
+        "value": "352★"
+      },
+      {
+        "name": "HiveForensics-AI/knolo-core",
+        "value": "327★"
+      },
+      {
+        "name": "antirez/ds4",
+        "value": "202★"
+      },
+      {
+        "name": "1jehuang/jcode",
+        "value": "180★"
+      },
+      {
+        "name": "ag-ui-protocol/ag-ui",
+        "value": "57★"
       }
     ]
   },
   "weekly": {
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-21",
     "items": [
       {
-        "name": "hindsightai/hindsight",
-        "value": "7,890★"
+        "name": "stablyai/orca",
+        "value": "19,558★"
       },
       {
-        "name": "DietrichGebert/ponytail",
-        "value": "7,014★"
-      },
-      {
-        "name": "magnitudedev/magnitude",
-        "value": "6,972★"
+        "name": "mattpocock/skills",
+        "value": "7,773★"
       },
       {
         "name": "mksglu/context-mode",
-        "value": "6,499★"
+        "value": "4,725★"
       },
       {
-        "name": "langbot-app/LangBot",
-        "value": "5,035★"
-      },
-      {
-        "name": "NousResearch/hermes-agent",
-        "value": "4,237★"
-      },
-      {
-        "name": "jesdga95/basalt",
-        "value": "2,714★"
+        "name": "magnitudedev/magnitude",
+        "value": "4,510★"
       },
       {
         "name": "shanraisshan/claude-code-best-practice",
-        "value": "1,319★"
+        "value": "4,495★"
       },
       {
-        "name": "KKKKhazix/khazix-skills",
-        "value": "1,082★"
+        "name": "Leonxlnx/cinetic",
+        "value": "4,287★"
       },
       {
-        "name": "MiniMax-AI/minimax-code",
-        "value": "1,071★"
+        "name": "openai/plugins",
+        "value": "3,746★"
+      },
+      {
+        "name": "NousResearch/hermes-agent",
+        "value": "3,706★"
+      },
+      {
+        "name": "google-gemini/gemini-skills",
+        "value": "2,090★"
+      },
+      {
+        "name": "langbot-app/LangBot",
+        "value": "1,952★"
       }
     ]
   },
   "monthly": {
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-21",
     "items": [
       {
         "name": "stablyai/orca",
-        "value": "62,548★"
+        "value": "68,391★"
       },
       {
         "name": "pingdotgg/t3code",
-        "value": "41,063★"
+        "value": "40,056★"
       },
       {
         "name": "obra/superpowers",
-        "value": "24,808★"
+        "value": "21,489★"
       },
       {
         "name": "mvanhorn/last30days-skill",
-        "value": "17,534★"
+        "value": "15,273★"
       },
       {
         "name": "HKUDS/CLI-Anything",
-        "value": "15,566★"
+        "value": "14,224★"
       },
       {
         "name": "anthropics/skills",
-        "value": "13,539★"
-      },
-      {
-        "name": "jingyaogong/minimind",
-        "value": "12,011★"
+        "value": "12,753★"
       },
       {
         "name": "kajisho5/ffmpeg-skill",
-        "value": "11,066★"
+        "value": "9,511★"
       },
       {
         "name": "cursor/plugins",
-        "value": "9,125★"
+        "value": "8,997★"
+      },
+      {
+        "name": "mksglu/context-mode",
+        "value": "8,968★"
       },
       {
         "name": "google-labs-code/stitch-skills",
-        "value": "8,828★"
+        "value": "7,815★"
       }
     ]
   },
