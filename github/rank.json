@@ -1,60 +1,52 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "daily": {
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-22",
     "items": [
       {
         "name": "Leonxlnx/cinetic",
-        "value": "1,369★"
+        "value": "1,919★"
       },
       {
         "name": "google/GNM",
-        "value": "1,240★"
+        "value": "1,826★"
       },
       {
         "name": "debpalash/VoiceStudio",
-        "value": "659★"
+        "value": "1,738★"
       },
       {
         "name": "fastrepl/anarlog",
-        "value": "533★"
+        "value": "791★"
       },
       {
-        "name": "google-research/harness2",
-        "value": "352★"
+        "name": "affaan-m/ECC",
+        "value": "605★"
+      },
+      {
+        "name": "MengTo/Skills",
+        "value": "550★"
+      },
+      {
+        "name": "deepseek-ai/3FS",
+        "value": "482★"
       },
       {
         "name": "HiveForensics-AI/knolo-core",
-        "value": "327★"
-      },
-      {
-        "name": "antirez/ds4",
-        "value": "202★"
+        "value": "471★"
       },
       {
         "name": "1jehuang/jcode",
-        "value": "180★"
-      },
-      {
-        "name": "ag-ui-protocol/ag-ui",
-        "value": "57★"
+        "value": "454★"
       }
     ]
   },
   "weekly": {
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-22",
     "items": [
-      {
-        "name": "stablyai/orca",
-        "value": "19,558★"
-      },
       {
         "name": "mattpocock/skills",
         "value": "7,773★"
-      },
-      {
-        "name": "mksglu/context-mode",
-        "value": "4,725★"
       },
       {
         "name": "magnitudedev/magnitude",
@@ -81,13 +73,17 @@
         "value": "2,090★"
       },
       {
-        "name": "langbot-app/LangBot",
-        "value": "1,952★"
+        "name": "fastrepl/anarlog",
+        "value": "1,326★"
+      },
+      {
+        "name": "deepseek-ai/3FS",
+        "value": "419★"
       }
     ]
   },
   "monthly": {
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-22",
     "items": [
       {
         "name": "stablyai/orca",
@@ -114,6 +110,10 @@
         "value": "12,753★"
       },
       {
+        "name": "lemomo-ai/lemo-opuscar",
+        "value": "12,331★"
+      },
+      {
         "name": "kajisho5/ffmpeg-skill",
         "value": "9,511★"
       },
@@ -124,10 +124,6 @@
       {
         "name": "mksglu/context-mode",
         "value": "8,968★"
-      },
-      {
-        "name": "google-labs-code/stitch-skills",
-        "value": "7,815★"
       }
     ]
   },

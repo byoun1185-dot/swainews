@@ -268,5 +268,20 @@
     "body": "AI 에이전트가 답변, 도구 호출, 상태를 앱 화면으로 흘려보내는 방식을 정한 열린 약속(프로토콜)임. LangChain, CrewAI 같은 프레임워크로 만든 에이전트를 웹·모바일·터미널 앱에 같은 방식으로 연결할 수 있음. 에이전트 화면을 만드는 개발자에게 맞음. TypeScript 중심에 Python·.NET SDK, MIT.",
     "prompt": "GitHub 저장소 ag-ui-protocol/ag-ui 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에는 `npm install @ag-ui/client`, `pip install ag-ui-protocol`, `dotnet add package AGUI.Client`, 새 앱 생성 `npx create-ag-ui-app@latest` 가 나와 있음. 내가 쓰는 언어에 맞는 걸 골라 안내해 줘.",
     "checked": "2026-12-21"
+  },
+  "deepseek-ai/3FS": {
+    "body": "DeepSeek이 공개한 AI 학습·추론용 분산 파일 시스템임. SSD와 RDMA 네트워크로 공유 저장소를 만들고, 데이터 준비, 체크포인트 저장, 추론용 KVCache 같은 데 쓴다고 함. 서버 여러 대를 굴리는 인프라 담당자용이고, C++·Rust, MIT.",
+    "prompt": "GitHub 저장소 deepseek-ai/3FS 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에는 Docker 빌드 환경(docker/Dockerfile.build-env)과 CMake 네이티브 빌드(Clang/LLVM 18, CMake 3.25+)가 나오고, 전체 빌드에는 약 32 GiB RAM과 60 GiB 디스크를 권장한다고 함. 공통으로 `git submodule update --init --recursive` 를 먼저 실행함. 내 PC에서 가능한지 먼저 판단해 줘.",
+    "checked": "2026-12-22"
+  },
+  "MengTo/Skills": {
+    "body": "DesignCode 강사 Meng To가 만든 에이전트 스킬 모음임. 랜딩 페이지, 게임, 영상 작업 절차를 SKILL.md 파일로 정리해서 Codex, Claude Code, Cursor가 읽게 함. 스냅샷 기준 310개 스킬이 12개 카테고리로 나뉨. 디자인 작업을 AI에게 맡기는 사람에게 맞고, MIT.",
+    "prompt": "GitHub 저장소 MengTo/Skills 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에는 설치 명령이 없고, Claude Code는 CLAUDE.md에서 스킬을 참조하거나 Claude 스킬 설정에 복사하거나 SKILL.md를 컨텍스트로 직접 여는 방식이라고 함. 내 작업에 맞는 스킬 몇 개만 골라서 어떻게 넣을지 알려 줘.",
+    "checked": "2026-12-22"
+  },
+  "lemomo-ai/lemo-opuscar": {
+    "body": "Claude Code용 영상 스타일 도구상자임. 99가지 스타일마다 스타일 프롬프트와 코드만으로 만든 데모 영상이 있고, 영상 생성 모델은 안 쓴다고 함. 코드로 홍보 영상이나 모션 디자인을 만들어 보고 싶은 사람에게 맞음. 코드는 MIT이고 나머지 파일의 라이선스는 LICENSE·REUSE.toml 확인 필요.",
+    "prompt": "GitHub 저장소 lemomo-ai/lemo-opuscar 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에 나온 설치 방법은 `claude plugin marketplace add lemomo-ai/lemo-opuscar` 다음 `claude plugin install lemo-opuscar@lemolab` 이고, 또는 저장소를 clone 해서 claude 를 실행하는 방식이라고 함. Node 20 이상, ffmpeg 7 이상, Python 3.11 이상(또는 uv)이 필요하다고 함. 일부 스타일은 별도 이미지 생성기가 필요하다고 함.",
+    "checked": "2026-12-22"
   }
 }
