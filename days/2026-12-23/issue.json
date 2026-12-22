@@ -1,0 +1,187 @@
+{
+  "type": "daily",
+  "date": "2026-12-23",
+  "covers": "12/22",
+  "label": "12월 23일 (수)",
+  "theme": "Claude Opus 5.6·Sonnet 5.6 출시, OpenAI Voyager로 GPT-Ada 먼저 공개, 모델 골라 쓰는 법",
+  "intro": "Anthropic이 Opus 5.6과 Sonnet 5.6을 냈고, 무료 플랜 기본 모델도 Sonnet 5.6으로 바뀜. OpenAI는 아직 일반 공개 안 한 GPT-Ada를 소수 기업·연구 기관에 먼저 열었음. 쌩큐베리감사, 모델 고르는 꿀팁도 챙겨 왔음 🎁",
+  "sections": [
+    {
+      "id": "t01",
+      "tag": "Anthropic",
+      "title": "Opus 5.6·Sonnet 5.6 나옴, 가격은 그대로",
+      "subtitle": "Anthropic이 12월 21일(미국 시간) 발표함",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Anthropic이 Claude Opus 5.6과 Claude Sonnet 5.6을 냈음. 둘 다 이전 5.5보다 크게 좋아졌다고 하고, 토큰당 가격은 같음. Opus 5.6은 코딩, 이미지·공간 이해, 프론트엔드 작업, 3D 모델링이 나아졌다고 함. Sonnet 5.6은 받은편지함 확인이나 스프레드시트 점검 같은 반복 작업이 더 안정적이라고 함."
+        },
+        {
+          "type": "numbers",
+          "items": [
+            {
+              "value": "$4 / $20",
+              "label": "Opus 5.6 입력·출력 가격",
+              "sub": "100만 토큰당, 회사 발표 기준"
+            },
+            {
+              "value": "$2 / $10",
+              "label": "Sonnet 5.6 입력·출력 가격",
+              "sub": "100만 토큰당, 회사 발표 기준"
+            },
+            {
+              "value": "73.0% / 67.9%",
+              "label": "Terminal-Bench 4.1",
+              "sub": "Opus 5.6 / Sonnet 5.6, 회사 발표 기준"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sonnet 5.6이 claude.ai 무료 플랜의 새 기본 모델이 됨.",
+            "유료 플랜 전체에서 쓸 수 있고, Claude Platform·AWS·Google Cloud·Microsoft Foundry에서도 됨.",
+            "12월 21일부터 1월 3일까지 일부 유료 플랜은 사용량 한도가 최대 2배로 늘어남.",
+            "Opus 5.6에는 Fast mode가 있음. 최대 2.5배 빠르고 가격은 입력 $8, 출력 $40임."
+          ]
+        },
+        {
+          "type": "limits",
+          "title": "안전장치 단서",
+          "items": [
+            "생물학, 사이버보안, 암호학, LLM 사전학습 연구 같은 고위험 영역엔 분류기가 걸리고, 해당 요청은 이전 모델로 넘어감.",
+            "Anthropic은 오탐이 생길 수 있다고 인정했고, \"We would rather start too strict, and narrow the safeguards as we reduce false positives over time.\"라고 밝힘.",
+            "Sonnet 5.6에는 생물학 관련 안전장치가 처음 적용됨.",
+            "벤치마크는 모두 Anthropic이 낸 수치임."
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "Anthropic: Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+              "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+            },
+            {
+              "title": "Anthropic: Expanding our safeguards on AI research",
+              "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "tag": "OpenAI",
+      "title": "GPT-Ada, Voyager로 소수 기업에 먼저 열림",
+      "subtitle": "OpenAI가 12월 21일(미국 시간) Voyager를 발표함",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "OpenAI가 Voyager라는 프로그램을 시작했음. 기업과 연구 기관에 다음 세대 AI 기능을 먼저 주고, 같이 새 기능을 만든다는 거임. GPT-Ada가 Voyager로 처음 나가는 모델임. 일반 사용자한테 열린 건 아님."
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "누가 쓰나",
+              "body": "일단 소수 기업과 연구 기관부터 시작함. 관심 있는 조직은 문의하거나 관심 등록 양식을 내면 됨."
+            },
+            {
+              "title": "어디서 쓰나",
+              "body": "Codex, OpenAI API, 파트너 플랫폼에서 쓸 수 있다고 함. 사용 사례별로 승인받는 방식임."
+            },
+            {
+              "title": "앞으로",
+              "body": "배운 걸 모든 사용자용 모델 개선에 쓴다고 함. 일반 공개 시기는 안 나옴."
+            }
+          ]
+        },
+        {
+          "type": "limits",
+          "title": "담백하게 단서",
+          "items": [
+            "OpenAI는 GPT-Ada가 사이버보안에서 Critical, 생물·화학과 AI 자기개선에서 High 임계치에 해당한다고 밝힘.",
+            "가격, 계약 조건, 일반 공개 일정은 발표에 없음.",
+            "로보틱스 같은 물리 세계 적용은 더 높은 안전성 기준이 필요하고 아직 초기라고 함."
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "OpenAI: Voyager",
+              "url": "https://openai.com/index/voyager"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "tag": "활용",
+      "title": "Opus냐 Sonnet이냐, 일 크기로 고르는 꿀팁",
+      "subtitle": "5.6 둘 다 나온 김에 정하는 기준",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Anthropic 설명대로면 Opus 5.6은 코딩·시각 작업 같은 어려운 일에, Sonnet 5.6은 반복 업무와 일상 대화에 맞음. 값도 Sonnet이 반이라 일단 Sonnet으로 찍먹하고 막히면 Opus로 올리는 게 국룰 느낌임."
+        },
+        {
+          "type": "steps",
+          "title": "고르는 순서",
+          "items": [
+            {
+              "title": "1. Sonnet으로 시작",
+              "body": "메일 정리, 표 점검, 짧은 글 같은 반복 일은 Sonnet 5.6으로 먼저 돌려 봄."
+            },
+            {
+              "title": "2. 막히면 Opus",
+              "body": "결과가 아쉽거나 코드·차트·문서 판독처럼 어려운 일이면 Opus 5.6으로 같은 프롬프트를 다시 돌림."
+            },
+            {
+              "title": "3. 급하면 Fast mode",
+              "body": "Opus 5.6 Fast mode는 최대 2.5배 빠르지만 가격이 올라감. 급한 일에만 씀."
+            },
+            {
+              "title": "4. 넘어갔는지 확인",
+              "body": "고위험 영역 요청은 이전 모델로 넘어갈 수 있으니, 답이 평소와 다르면 어떤 모델이 답했는지 봄."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "모델 선택 기준은 발표 설명을 바탕으로 정리한 활용법이고, 내 작업에서 어느 쪽이 나은지는 직접 비교해 봐야 함."
+        },
+        {
+          "type": "prompts",
+          "items": [
+            {
+              "title": "같은 일 두 모델로 비교",
+              "text": "아래 작업을 먼저 짧게 풀어 줘. 그리고 이 작업이 더 큰 모델이 필요한 어려운 일인지, 가벼운 모델로 충분한 반복 일인지 이유와 함께 판단해 줘.\n\n[작업 내용]"
+            },
+            {
+              "title": "반복 업무 점검 틀",
+              "text": "아래 표를 점검해 줘. 빈 칸, 합계가 안 맞는 곳, 날짜 형식이 다른 곳을 찾아서 (위치, 문제, 고칠 방법) 표로 알려 줘. 확실하지 않은 건 \"확인 필요\"라고 써 줘.\n\n[표 붙여넣기]"
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "Anthropic: Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+              "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updated": "2026-12-23T07:00:00+09:00",
+  "voice": {
+    "sign": "어서오삼, 오늘 Claude 5.6 나옴",
+    "cat": "반갑3냥! 새 Claude 5.6 책 왔다냥 📕",
+    "outro": "5.6 읽느라 고생함, 내일 아침 7시에 또 입고함 👋"
+  }
+}

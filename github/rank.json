@@ -1,129 +1,129 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "daily": {
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "items": [
       {
-        "name": "Leonxlnx/cinetic",
-        "value": "1,919★"
+        "name": "NVIDIA/NOCA",
+        "value": "2,494★"
       },
       {
         "name": "google/GNM",
-        "value": "1,826★"
+        "value": "2,300★"
       },
       {
-        "name": "debpalash/VoiceStudio",
-        "value": "1,738★"
-      },
-      {
-        "name": "fastrepl/anarlog",
-        "value": "791★"
-      },
-      {
-        "name": "affaan-m/ECC",
-        "value": "605★"
+        "name": "Leonxlnx/cinetic",
+        "value": "1,932★"
       },
       {
         "name": "MengTo/Skills",
-        "value": "550★"
+        "value": "918★"
+      },
+      {
+        "name": "HKUDS/Vibe-Trading",
+        "value": "829★"
+      },
+      {
+        "name": "fastrepl/anarlog",
+        "value": "803★"
       },
       {
         "name": "deepseek-ai/3FS",
-        "value": "482★"
+        "value": "568★"
       },
       {
-        "name": "HiveForensics-AI/knolo-core",
-        "value": "471★"
+        "name": "google-research/harness2",
+        "value": "516★"
+      },
+      {
+        "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "value": "415★"
       },
       {
         "name": "1jehuang/jcode",
-        "value": "454★"
+        "value": "336★"
       }
     ]
   },
   "weekly": {
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "items": [
       {
         "name": "mattpocock/skills",
-        "value": "7,773★"
-      },
-      {
-        "name": "magnitudedev/magnitude",
-        "value": "4,510★"
-      },
-      {
-        "name": "shanraisshan/claude-code-best-practice",
-        "value": "4,495★"
+        "value": "7,815★"
       },
       {
         "name": "Leonxlnx/cinetic",
-        "value": "4,287★"
+        "value": "6,203★"
+      },
+      {
+        "name": "shanraisshan/claude-code-best-practice",
+        "value": "4,857★"
       },
       {
         "name": "openai/plugins",
-        "value": "3,746★"
-      },
-      {
-        "name": "NousResearch/hermes-agent",
-        "value": "3,706★"
+        "value": "3,891★"
       },
       {
         "name": "google-gemini/gemini-skills",
-        "value": "2,090★"
+        "value": "2,247★"
       },
       {
         "name": "fastrepl/anarlog",
-        "value": "1,326★"
+        "value": "2,079★"
+      },
+      {
+        "name": "HKUDS/Vibe-Trading",
+        "value": "1,452★"
       },
       {
         "name": "deepseek-ai/3FS",
-        "value": "419★"
+        "value": "830★"
       }
     ]
   },
   "monthly": {
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "items": [
       {
         "name": "stablyai/orca",
-        "value": "68,391★"
+        "value": "70,792★"
       },
       {
         "name": "pingdotgg/t3code",
-        "value": "40,056★"
+        "value": "39,454★"
+      },
+      {
+        "name": "heygen-com/hyperframes",
+        "value": "24,240★"
       },
       {
         "name": "obra/superpowers",
-        "value": "21,489★"
+        "value": "21,084★"
       },
       {
         "name": "mvanhorn/last30days-skill",
-        "value": "15,273★"
+        "value": "15,040★"
       },
       {
         "name": "HKUDS/CLI-Anything",
-        "value": "14,224★"
+        "value": "13,616★"
       },
       {
         "name": "anthropics/skills",
-        "value": "12,753★"
+        "value": "12,731★"
       },
       {
         "name": "lemomo-ai/lemo-opuscar",
         "value": "12,331★"
       },
       {
-        "name": "kajisho5/ffmpeg-skill",
-        "value": "9,511★"
+        "name": "mksglu/context-mode",
+        "value": "9,475★"
       },
       {
         "name": "cursor/plugins",
-        "value": "8,997★"
-      },
-      {
-        "name": "mksglu/context-mode",
-        "value": "8,968★"
+        "value": "9,011★"
       }
     ]
   },
