@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light">
+<title>2026_AI동향.xlsx</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='2' fill='%23fff' stroke='%23667' /%3E%3Cpath d='M1 6h14M1 10.5h14M6 1v14' stroke='%23667' /%3E%3C/svg%3E">
+<style>
+:root{--fs:13px;--line:#e2e2e2;--hd:#f3f3f3;--hdl:#cfcfcf;--acc:#1f7a4d;--txt:#222;--sub:#666}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--txt);font:var(--fs)/1.45 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.tb{display:flex;align-items:center;gap:10px;padding:6px 12px;padding-top:max(6px,env(safe-area-inset-top));background:#f7f7f7;border-bottom:1px solid var(--hdl);font-size:12px}
+.fn{font-weight:700}
+.ro{color:var(--sub);border:1px solid var(--hdl);border-radius:3px;padding:0 5px;font-size:11px}
+.wk{margin-left:auto;display:flex;align-items:center;gap:6px;cursor:pointer;-webkit-user-select:none;user-select:none;min-height:30px}
+.wk input{width:15px;height:15px;margin:0;accent-color:var(--acc)}
+.rib{display:flex;align-items:center;gap:8px;padding:4px 10px;border-bottom:1px solid var(--line);background:#fff;font-size:12px}
+.rib button,.zm button{font:inherit;font-size:12px;color:var(--txt);background:#fff;border:1px solid var(--hdl);border-radius:3px;padding:3px 9px;cursor:pointer;min-height:28px}
+.rib button[aria-pressed=true]{background:#e3efe8;border-color:var(--acc);color:var(--acc)}
+.rib .sh{margin-left:auto;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx{display:flex;align-items:stretch;border-bottom:1px solid var(--hdl);font-size:12px;min-height:28px}
+.ref{flex:none;width:64px;padding:5px 8px;border-right:1px solid var(--hdl);color:var(--sub)}
+.fxi{flex:none;padding:5px 9px;border-right:1px solid var(--line);color:#999;font-style:italic;font-family:Georgia,serif}
+.fxv{flex:1;padding:5px 8px;max-height:6.5em;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.gw{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}
+.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;min-width:620px}
+.c0{width:40px}.ca{width:110px}.cc{width:150px}
+.g th,.g td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 7px;text-align:left;vertical-align:top;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g thead th{position:sticky;top:0;z-index:2;background:var(--hd);border-color:var(--hdl);font-weight:400;color:#555;text-align:center;height:22px;padding:2px 4px}
+.g thead tr.hd th{top:22px;text-align:left;font-weight:700;color:var(--txt);background:#fafafa;padding:3px 7px}
+.g thead tr.hd th:first-child,.g thead th.cn{text-align:center;color:#555;font-weight:400}
+.g tbody th{position:sticky;left:0;z-index:1;background:var(--hd);border-color:var(--hdl);color:#555;font-weight:400;text-align:center;padding:3px 2px}
+.g thead th:first-child{left:0;z-index:3}
+.g td:first-child{color:#444}
+html.wrap .g td,.g tr.open td{white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+.g td{cursor:cell}
+.g tr.sec td{font-weight:700;background:#f4f8f5}
+.g tr.meta td:first-child{font-weight:700}
+.g tr.sub td,.g tr.note td:nth-child(3){color:var(--sub)}
+.g tr.num td:nth-child(3){font-variant-numeric:tabular-nums}
+.g tr.gap td{height:1.45em}
+.g td[data-copy]{cursor:copy;background:#fbfbf6}
+.g td[data-copy] .pt{font-weight:700}
+.g td a{color:#1a5fb4;text-decoration:none}.g td a:hover{text-decoration:underline}
+.g td.sel{outline:2px solid var(--acc);outline-offset:-2px}
+.g tr.selrow th{background:#dbe9e1;color:var(--acc);font-weight:700}
+.g strong{font-weight:700}
+.ft{border-top:1px solid var(--hdl);background:#f7f7f7;padding-bottom:env(safe-area-inset-bottom)}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line)}
+.tabs a{flex:none;padding:6px 14px;font-size:12px;color:#444;text-decoration:none;border-right:1px solid var(--line);white-space:nowrap}
+.tabs a:hover{background:#eee}
+.tabs a.on{background:#fff;color:var(--acc);font-weight:700;box-shadow:inset 0 -2px 0 var(--acc)}
+.tabs .pin{position:sticky;left:0;z-index:1;flex:none;display:flex;background:#f7f7f7;border-right:2px solid var(--hdl);box-shadow:4px 0 6px -4px rgba(0,0,0,.18)}
+.tabs .pin a.on{background:#fff}
+.sb{display:flex;align-items:center;justify-content:space-between;padding:2px 10px;font-size:11px;color:var(--sub);min-height:28px}
+.zm{display:flex;align-items:center;gap:6px}.zm button{padding:0 8px;min-height:24px}.zm b{font-weight:400;min-width:3em;text-align:center}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+@media (max-width:699px){.g{min-width:0}.c0{width:30px}.ca{width:66px}.cc{width:70px}.g th,.g td{padding:3px 5px}.ref{width:48px}.rib .sh{max-width:50vw}}
+</style>
+<script>try{var z=localStorage.getItem('swai.wrap');if(z==='1'||(z===null&&innerWidth<700))document.documentElement.classList.add('wrap');
+var f=localStorage.getItem('swai.zoom');if(f)document.documentElement.style.setProperty('--fs',f+'px');}catch(e){}</script>
+</head><body>
+<div class="app">
+<header class="tb"><span class="fn">2026_AI동향.xlsx</span><span class="ro">읽기 전용</span>
+<label class="wk" title="체크를 풀면 원래 화면으로"><input type="checkbox" id="vwork" checked> 회사 모드</label></header>
+<div class="rib"><button type="button" id="bwrap" aria-pressed="false">자동 줄 바꿈</button><span class="sh">일간 12월 24일 (목)</span></div>
+<div class="fx"><span class="ref" id="ref">B2</span><span class="fxi">fx</span><div class="fxv" id="fxv"></div></div>
+<div class="gw" id="gw"><table class="g"><colgroup><col class="c0"><col class="ca"><col class="cb"><col class="cc"></colgroup>
+<thead><tr><th class="cn"></th><th>A</th><th>B</th><th>C</th></tr>
+<tr class="hd"><th>1</th><th>구분</th><th>내용</th><th>출처</th></tr></thead>
+<tbody><tr class="meta"><th>2</th><td>호</td><td>일간 · 12월 24일 (목)</td><td></td></tr><tr class="meta"><th>3</th><td>주제</td><td>DeepMind 감시 에이전트, OpenAI Voyager로 애니메이션 미리보기, 에이전트 행동 전에 물어보게 하기</td><td></td></tr><tr class="meta"><th>4</th><td>요약</td><td>Google DeepMind가 AI 에이전트 행동을 실행 전에 검사하는 감시 에이전트를 공개했음. OpenAI는 Voyager 파트너 한정으로 GPT-Ada 애니메이션 작업을 미리 보여 줬음. 오늘은 땡큐 마음으로 에이전트 안전하게 굴리는 꿀팁도 챙겨 옴</td><td></td></tr><tr class="gap"><th>5</th><td></td><td></td><td></td></tr><tr class="sec"><th>6</th><td>Google</td><td>1. DeepMind, 에이전트 행동 전에 검사하는 감시 에이전트 공개</td><td></td></tr><tr class="sub"><th>7</th><td></td><td>DeepMind 블로그 기준 12월 21일 글임</td><td></td></tr><tr><th>8</th><td>내용</td><td>Google DeepMind가 자율 에이전트가 하려는 행동을 실행 전에 점검하는 security oversight agent를 소개했음. 보안 경비원이 에이전트 옆에서 하나하나 확인하는 느낌임. 평범한 작업은 조용히 통과시키고, 위협으로 보이면 막고, 위험한 행동은 사용자 승인을 받게 한다고 함.</td><td></td></tr><tr><th>9</th><td>판정 흐름 1</td><td>1. 규칙으로 먼저 검사 — 대부분의 결정은 코드로 짠 규칙이 내림. AI는 꼭 필요한 목적에만 골라서 부른다고 함.</td><td></td></tr><tr><th>10</th><td>판정 흐름 2</td><td>2. 필요하면 LLM이 판단 — 규칙으로 안 풀리면 LLM-as-judge를 거치고, 세션 상태를 계속 따라가며 Allow, Ask, Deny 중 하나로 정함.</td><td></td></tr><tr><th>11</th><td>판정 흐름 3</td><td>3. 출처도 추적 — 세션 안 파일과 데이터가 어디서 왔는지 따라가서 여러 단계에 걸친 공격을 잡는다고 함. 알려진 악성 코드는 Open Source Insights 같은 Google 도구로 실행 전에 막음.</td><td></td></tr><tr><th>12</th><td>판정 흐름 4</td><td>4. 위험한 건 사람한테 물음 — 낯선 사이트로 데이터를 보내거나 저장 안 된 작업을 지우는 행동은 멈추거나 승인을 받게 함.</td><td></td></tr><tr class="num"><th>13</th><td>공격 성공, 순수 AI 모니터 대비</td><td>4배 적음 (외부 공개 공격 프레임워크로 에이전트를 직접 겨냥한 테스트, 회사 발표 기준)</td><td></td></tr><tr class="num"><th>14</th><td>간접 프롬프트 인젝션 성공</td><td>거의 3배 줄음 (Gray Swan AI 평가, Gemini 3.8 Flash 기반 에이전트, 기존 안전장치에 더했을 때)</td><td></td></tr><tr class="num"><th>15</th><td>중단 없이 통과한 행동</td><td>약 99% (Google 내부 실시간 워크플로 기준)</td><td></td></tr><tr><th>16</th><td>목록</td><td>지금은 Google Antigravity Auto 모드(명령 실행·웹 링크 접근 같은 핵심 행동)와 Gemini 앱의 코드 실행에 적용됨.</td><td></td></tr><tr><th>17</th><td></td><td>Google 내부 개발자 행동 수천만 건 이상을 이미 보호 중이라고 함.</td><td></td></tr><tr><th>18</th><td>담백하게 단서</td><td>DeepMind는 이번 글이 early assessment이고 점진적 롤아웃 단계라고 밝힘.</td><td></td></tr><tr><th>19</th><td></td><td>원문 표현: &quot;No single safeguard stops every attack, and strengthening these defenses remains an active area of research.&quot;</td><td></td></tr><tr><th>20</th><td></td><td>위 수치는 모두 상대적 감소 폭이고, 절대적인 공격 성공률은 본문에 안 나옴. 자세한 벤치마크는 백서에 있음.</td><td></td></tr><tr class="src"><th>21</th><td>출처</td><td>Google DeepMind: Bringing real-time security oversight to AI agents</td><td><a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener noreferrer">deepmind.google</a></td></tr><tr class="gap"><th>22</th><td></td><td></td><td></td></tr><tr class="sec"><th>23</th><td>OpenAI</td><td>2. GPT-Ada로 편집 가능한 애니메이션 만든다고 미리 보여 줌</td><td></td></tr><tr class="sub"><th>24</th><td></td><td>OpenAI 뉴스 목록 기준 12월 23일 글, Voyager 파트너 한정</td><td></td></tr><tr><th>25</th><td>내용</td><td>OpenAI가 Voyager로 먼저 열어 준 모델들로 애니메이션 만드는 법을 미리 보여 줬음. GPT-Ada가 코드를 쓰고 전문 3D 도구를 써서 캐릭터, 환경, 카메라 움직임을 만든다고 함. 요소마다 따로 편집할 수 있어서 결정을 되돌리거나 다른 방향을 실험할 수 있다는 게 포인트임.</td><td></td></tr><tr><th>26</th><td>항목</td><td>장면 만들기 — 스카프 천 시뮬레이션, 물속 기포 흐름, 빛과 재질, 카메라 워크 같은 예시 영상을 보여 줌.</td><td></td></tr><tr><th>27</th><td>항목</td><td>대화로 고치기 — 공룡 시점 장면에서 조명, 날씨, 색, 외형을 대화로 계속 바꾸거나 직접 편집할 수 있다고 함.</td><td></td></tr><tr><th>28</th><td>항목</td><td>게임·사운드 — 같은 3D 세계를 플레이 가능한 게임으로 바꾸는 사례도 있음. 화면 움직임에 맞춰 효과음도 맞춘다고 함.</td><td></td></tr><tr><th>29</th><td>담백하게 단서</td><td>정식 출시가 아니라 &quot;더 깊은 미리보기&quot;이고, 접근은 선별된 파트너에게만 열려 있음.</td><td></td></tr><tr><th>30</th><td></td><td>예시 영상은 AI 혼자 만든 게 아니라 사람이 Voyager 모델을 써서 만든 것이라고 명시함.</td><td></td></tr><tr><th>31</th><td></td><td>OpenAI도 모델이 부족한 부분이 있다고 인정했고, 애니메이터 의견으로 그 한계를 파악 중이라고 함.</td><td></td></tr><tr class="src"><th>32</th><td>출처</td><td>OpenAI: Animating worlds</td><td><a href="https://openai.com/index/animating-worlds/" target="_blank" rel="noopener noreferrer">openai.com</a></td></tr><tr class="src"><th>33</th><td>출처</td><td>OpenAI 뉴스 목록</td><td><a href="https://openai.com/news/" target="_blank" rel="noopener noreferrer">openai.com</a></td></tr><tr class="gap"><th>34</th><td></td><td></td><td></td></tr><tr class="sec"><th>35</th><td>활용</td><td>3. 에이전트 굴릴 때 위험한 건 먼저 물어보게 시키기 꿀팁</td><td></td></tr><tr class="sub"><th>36</th><td></td><td>DeepMind 감시 에이전트 아이디어를 내 작업에 가져오기</td><td></td></tr><tr><th>37</th><td>내용</td><td>DeepMind 글의 핵심은 평범한 일은 그냥 두고 위험한 행동만 사람한테 묻는다는 거임. 이걸 Claude한테 맡기는 일에도 그대로 써 볼 만함. 시작할 때 지우기, 외부 전송, 되돌리기 어려운 명령은 먼저 물어보라고 못 박아 두면 됨.</td><td></td></tr><tr><th>38</th><td>써 보는 순서 1</td><td>1. 위험 목록 정하기 — 파일 삭제, 외부로 데이터 보내기, 결제·발송처럼 되돌리기 어려운 걸 적어 둠.</td><td></td></tr><tr><th>39</th><td>써 보는 순서 2</td><td>2. 규칙으로 말해 주기 — 목록에 있는 행동은 하기 전에 멈추고 뭘 할지 보여 달라고 시킴.</td><td></td></tr><tr><th>40</th><td>써 보는 순서 3</td><td>3. 승인은 짧게 — 괜찮으면 &quot;진행&quot;이라고만 답하고, 이상하면 이유를 물어봄.</td><td></td></tr><tr><th>41</th><td>써 보는 순서 4</td><td>4. 끝나고 기록 받기 — 작업 끝에 실행한 것과 멈춘 것을 목록으로 받아 둠.</td><td></td></tr><tr class="note"><th>42</th><td>참고</td><td>DeepMind의 감시 에이전트는 코드 규칙과 AI 판단을 섞은 별도 시스템이고, 아래 프롬프트는 같은 발상을 대화 지시로 옮긴 활용법임. 같은 수준의 보호를 보장하진 않음.</td><td></td></tr><tr class="copy"><th>43</th><td>프롬프트</td><td data-copy="지금부터 작업하는 동안 아래 행동은 실행하기 전에 반드시 멈추고 나에게 물어봐 줘.
+- 파일이나 폴더 삭제, 덮어쓰기
+- 외부 사이트나 서비스로 데이터 보내기
+- 되돌리기 어려운 명령 실행
+물어볼 때는 (하려는 행동, 이유, 되돌릴 수 있는지) 세 가지를 한 줄씩 보여 줘. 내가 &quot;진행&quot;이라고 답하면 그때 실행해 줘.
+
+[작업 내용]" title="누르면 복사"><span class="pt">위험한 행동은 먼저 묻기</span> 지금부터 작업하는 동안 아래 행동은 실행하기 전에 반드시 멈추고 나에게 물어봐 줘.
+- 파일이나 폴더 삭제, 덮어쓰기
+- 외부 사이트나 서비스로 데이터 보내기
+- 되돌리기 어려운 명령 실행
+물어볼 때는 (하려는 행동, 이유, 되돌릴 수 있는지) 세 가지를 한 줄씩 보여 줘. 내가 &quot;진행&quot;이라고 답하면 그때 실행해 줘.
+
+[작업 내용]</td><td></td></tr><tr class="copy"><th>44</th><td>프롬프트</td><td data-copy="방금 한 작업에서 네가 실제로 실행한 행동과, 내 승인을 받으려고 멈춘 행동을 각각 목록으로 정리해 줘. 확실하지 않은 건 &quot;확인 필요&quot;라고 써 줘." title="누르면 복사"><span class="pt">작업 끝나고 행동 기록 받기</span> 방금 한 작업에서 네가 실제로 실행한 행동과, 내 승인을 받으려고 멈춘 행동을 각각 목록으로 정리해 줘. 확실하지 않은 건 &quot;확인 필요&quot;라고 써 줘.</td><td></td></tr><tr class="src"><th>45</th><td>출처</td><td>Google DeepMind: Bringing real-time security oversight to AI agents</td><td><a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener noreferrer">deepmind.google</a></td></tr></tbody></table></div>
+<footer class="ft"><nav class="tabs" aria-label="시트"><span class="pin"><a href="github.html">GitHub</a><a href="list.html">목록</a></span><a href="./" class="on" aria-current="page">12-24</a><a href="d-2026-12-23.html">12-23</a><a href="d-2026-12-22.html">12-22</a><a href="d-2026-12-21.html">12-21</a><a href="d-2026-12-18.html">12-18</a><a href="d-2026-12-17.html">12-17</a><a href="d-2026-12-16.html">12-16</a><a href="d-2026-12-15.html">12-15</a><a href="d-2026-12-14.html">12-14</a><a href="d-2026-12-13.html">12-13</a><a href="w-2026-12-14.html">주간 12-14</a><a href="w-2026-12-07.html">주간 12-07</a></nav>
+<div class="sb"><span id="st">준비</span><span class="zm"><button type="button" id="zo" aria-label="글자 작게">−</button><b id="zv">100%</b><button type="button" id="zi" aria-label="글자 크게">+</button></span></div></footer>
+</div>
+<script>
+(function(){
+var H=document.documentElement,gw=document.getElementById('gw'),ref=document.getElementById('ref'),fxv=document.getElementById('fxv'),st=document.getElementById('st');
+var bw=document.getElementById('bwrap'),cur=null,tm=0;
+function say(t){st.textContent=t;clearTimeout(tm);tm=setTimeout(function(){st.textContent='준비';},2200);}
+function sync(){bw.setAttribute('aria-pressed',H.classList.contains('wrap')?'true':'false');}
+sync();
+bw.addEventListener('click',function(){H.classList.toggle('wrap');sync();try{localStorage.setItem('swai.wrap',H.classList.contains('wrap')?'1':'0');}catch(e){}});
+function pick(td,scroll){
+  if(cur){cur.classList.remove('sel');cur.parentNode.classList.remove('selrow');}
+  cur=td;td.classList.add('sel');td.parentNode.classList.add('selrow');
+  ref.textContent='ABC'.charAt(td.cellIndex-1)+td.parentNode.firstChild.textContent;
+  fxv.textContent=td.getAttribute('data-copy')||td.textContent;
+  if(scroll)td.scrollIntoView({block:'nearest'});
+}
+function copy(t){
+  function ok(){say('복사했음 · 붙여넣기 하면 됨');}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){old(t)&&ok();});}
+  else if(old(t))ok();
+}
+function old(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+  var r=false;try{r=document.execCommand('copy');}catch(e){}a.remove();return r;}
+gw.addEventListener('click',function(e){
+  var td=e.target.closest('td');if(!td||e.target.closest('a'))return;
+  var again=td===cur;pick(td);
+  if(td.hasAttribute('data-copy')){copy(td.getAttribute('data-copy'));}
+  if(!H.classList.contains('wrap')){if(again)td.parentNode.classList.toggle('open');else if(td.scrollWidth>td.clientWidth)td.parentNode.classList.add('open');}
+});
+document.addEventListener('keydown',function(e){
+  if(!cur||e.altKey||e.ctrlKey||e.metaKey)return;
+  var tr=cur.parentNode,i=cur.cellIndex,n=null;
+  if(e.key==='ArrowDown'){n=tr.nextElementSibling;n=n&&n.cells[i];}
+  else if(e.key==='ArrowUp'){n=tr.previousElementSibling;n=n&&n.cells[i];}
+  else if(e.key==='ArrowRight'&&i<3)n=tr.cells[i+1];
+  else if(e.key==='ArrowLeft'&&i>1)n=tr.cells[i-1];
+  else if(e.key==='Enter'){tr.classList.toggle('open');e.preventDefault();return;}
+  if(n){pick(n,true);e.preventDefault();}
+});
+var fs=parseFloat(getComputedStyle(H).getPropertyValue('--fs'))||13,zv=document.getElementById('zv');
+function zoom(d){fs=Math.max(11,Math.min(18,fs+d));H.style.setProperty('--fs',fs+'px');zv.textContent=Math.round(fs/13*100)+'%';try{localStorage.setItem('swai.zoom',fs);}catch(e){}}
+zoom(0);
+document.getElementById('zo').addEventListener('click',function(){zoom(-1);});
+document.getElementById('zi').addEventListener('click',function(){zoom(1);});
+var c=document.getElementById('vwork');
+c.addEventListener('change',function(){if(c.checked)return;
+  var cl=false;try{localStorage.removeItem('swai.work');cl=localStorage.getItem('swai.classic')==='1';}catch(e){}
+  location.href=cl?'../classic.html':'../?3d';});
+addEventListener('pageshow',function(){c.checked=true;});
+var first=document.querySelector('.g tbody td:nth-child(3)');if(first)pick(first);
+})();
+</script>
+</body></html>
