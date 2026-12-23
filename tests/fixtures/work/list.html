@@ -49,6 +49,8 @@ html.wrap .g td,.g tr.open td{white-space:normal;overflow-wrap:anywhere;word-bre
 .tabs a{flex:none;padding:6px 14px;font-size:12px;color:#444;text-decoration:none;border-right:1px solid var(--line);white-space:nowrap}
 .tabs a:hover{background:#eee}
 .tabs a.on{background:#fff;color:var(--acc);font-weight:700;box-shadow:inset 0 -2px 0 var(--acc)}
+.tabs .pin{position:sticky;left:0;z-index:1;flex:none;display:flex;background:#f7f7f7;border-right:2px solid var(--hdl);box-shadow:4px 0 6px -4px rgba(0,0,0,.18)}
+.tabs .pin a.on{background:#fff}
 .sb{display:flex;align-items:center;justify-content:space-between;padding:2px 10px;font-size:11px;color:var(--sub);min-height:28px}
 .zm{display:flex;align-items:center;gap:6px}.zm button{padding:0 8px;min-height:24px}.zm b{font-weight:400;min-width:3em;text-align:center}
 :focus-visible{outline:2px solid var(--acc);outline-offset:1px}
@@ -66,7 +68,7 @@ var f=localStorage.getItem('swai.zoom');if(f)document.documentElement.style.setP
 <thead><tr><th class="cn"></th><th>A</th><th>B</th><th>C</th></tr>
 <tr class="hd"><th>1</th><th>구분</th><th>제목</th><th></th></tr></thead>
 <tbody><tr class="meta"><th>2</th><td>구분</td><td>전체 목록 (최근 것부터)</td><td></td></tr><tr class="gap"><th>3</th><td></td><td></td><td></td></tr><tr><th>4</th><td>주간</td><td><a href="w-2026-12-07.html">12/07 ~ 12/13</a> 예시: 한 주를 돌아보며 (예시 데이터입니다)</td><td></td></tr><tr class="gap"><th>5</th><td></td><td></td><td></td></tr><tr><th>6</th><td>일간</td><td><a href="./">12월 12일 (토)</a> 예시: 습관을 바꾸는 작은 요령 (예시 데이터입니다)</td><td></td></tr><tr><th>7</th><td>일간</td><td><a href="d-2026-12-11.html">12월 11일 (금)</a> 예시: 일을 먼저 챙겨 주는 AI (예시 데이터입니다)</td><td></td></tr></tbody></table></div>
-<footer class="ft"><nav class="tabs" aria-label="시트"><a href="./">12-12</a><a href="d-2026-12-11.html">12-11</a><a href="w-2026-12-07.html">주간 12-07</a><a href="github.html">GitHub</a><a href="list.html" class="on" aria-current="page">목록</a></nav>
+<footer class="ft"><nav class="tabs" aria-label="시트"><span class="pin"><a href="github.html">GitHub</a><a href="list.html" class="on" aria-current="page">목록</a></span><a href="./">12-12</a><a href="d-2026-12-11.html">12-11</a><a href="w-2026-12-07.html">주간 12-07</a></nav>
 <div class="sb"><span id="st">준비</span><span class="zm"><button type="button" id="zo" aria-label="글자 작게">−</button><b id="zv">100%</b><button type="button" id="zi" aria-label="글자 크게">+</button></span></div></footer>
 </div>
 <script>

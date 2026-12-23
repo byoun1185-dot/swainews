@@ -165,16 +165,17 @@ def fname(issue, site=None):
 
 
 def tabs(B, site, current):
-    out = []
+    pin, out = [], []
+    if site.gh:
+        pin.append(("github.html", "GitHub", current == "gh"))
+    pin.append(("list.html", "목록", current == "list"))
     for d in list(reversed(site.days))[:DAY_TABS]:
         out.append((fname(d, site), d["date"][5:], d is current))
     for w in list(reversed(site.weeks))[:WEEK_TABS]:
         out.append((fname(w), "주간 " + w["date"][5:], w is current))
-    if site.gh:
-        out.append(("github.html", "GitHub", current == "gh"))
-    out.append(("list.html", "목록", current == "list"))
-    return "".join('<a href="%s"%s>%s</a>' % (h, ' class="on" aria-current="page"' if on else "", B.esc(t))
-                   for h, t, on in out)
+    a = lambda xs: "".join('<a href="%s"%s>%s</a>' % (h, ' class="on" aria-current="page"' if on else "", B.esc(t))
+                           for h, t, on in xs)
+    return '<span class="pin">%s</span>%s' % (a(pin), a(out))   # GitHub·목록은 왼쪽에 고정(밀어도 보임)
 
 
 def page(B, site, rows, current, sheet, head=("구분", "내용", "출처")):
@@ -282,6 +283,8 @@ html.wrap .g td,.g tr.open td{white-space:normal;overflow-wrap:anywhere;word-bre
 .tabs a{flex:none;padding:6px 14px;font-size:12px;color:#444;text-decoration:none;border-right:1px solid var(--line);white-space:nowrap}
 .tabs a:hover{background:#eee}
 .tabs a.on{background:#fff;color:var(--acc);font-weight:700;box-shadow:inset 0 -2px 0 var(--acc)}
+.tabs .pin{position:sticky;left:0;z-index:1;flex:none;display:flex;background:#f7f7f7;border-right:2px solid var(--hdl);box-shadow:4px 0 6px -4px rgba(0,0,0,.18)}
+.tabs .pin a.on{background:#fff}
 .sb{display:flex;align-items:center;justify-content:space-between;padding:2px 10px;font-size:11px;color:var(--sub);min-height:28px}
 .zm{display:flex;align-items:center;gap:6px}.zm button{padding:0 8px;min-height:24px}.zm b{font-weight:400;min-width:3em;text-align:center}
 :focus-visible{outline:2px solid var(--acc);outline-offset:1px}
