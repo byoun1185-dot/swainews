@@ -1,129 +1,133 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "daily": {
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-25",
     "items": [
       {
+        "name": "stablyai/orca",
+        "value": "3,015★"
+      },
+      {
         "name": "NVIDIA/NOCA",
-        "value": "2,976★"
-      },
-      {
-        "name": "Leonxlnx/cinetic",
-        "value": "1,287★"
-      },
-      {
-        "name": "nextlevelbuilder/ui-ux-pro-max-skill",
-        "value": "1,255★"
-      },
-      {
-        "name": "google/GNM",
-        "value": "1,059★"
+        "value": "1,654★"
       },
       {
         "name": "kalil0321/reverse-api-engineer",
-        "value": "851★"
+        "value": "1,391★"
       },
       {
-        "name": "google-research/harness2",
-        "value": "839★"
+        "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "value": "1,267★"
       },
       {
-        "name": "HKUDS/Vibe-Trading",
-        "value": "744★"
+        "name": "pingdotgg/t3code",
+        "value": "1,050★"
       },
       {
-        "name": "fastrepl/anarlog",
-        "value": "648★"
+        "name": "google-gemini/demolab",
+        "value": "550★"
       },
       {
-        "name": "MengTo/Skills",
-        "value": "571★"
+        "name": "alibaba/open-code-review",
+        "value": "440★"
+      },
+      {
+        "name": "anthropics/sandbox-runtime",
+        "value": "429★"
       },
       {
         "name": "earendil-works/pi",
-        "value": "534★"
+        "value": "424★"
+      },
+      {
+        "name": "anthropics/skills",
+        "value": "417★"
       }
     ]
   },
   "weekly": {
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-25",
     "items": [
       {
         "name": "Leonxlnx/cinetic",
-        "value": "8,028★"
-      },
-      {
-        "name": "mattpocock/skills",
-        "value": "7,707★"
+        "value": "9,219★"
       },
       {
         "name": "shanraisshan/claude-code-best-practice",
-        "value": "5,211★"
+        "value": "4,733★"
       },
       {
         "name": "openai/plugins",
-        "value": "3,920★"
+        "value": "3,459★"
       },
       {
         "name": "fastrepl/anarlog",
-        "value": "2,823★"
+        "value": "3,416★"
       },
       {
-        "name": "google-gemini/gemini-skills",
-        "value": "2,379★"
+        "name": "anomalyco/rune",
+        "value": "3,396★"
       },
       {
         "name": "HKUDS/Vibe-Trading",
-        "value": "2,103★"
+        "value": "2,785★"
+      },
+      {
+        "name": "kalil0321/reverse-api-engineer",
+        "value": "2,748★"
+      },
+      {
+        "name": "google-gemini/gemini-skills",
+        "value": "2,498★"
       },
       {
         "name": "deepseek-ai/3FS",
-        "value": "1,383★"
+        "value": "1,847★"
       }
     ]
   },
   "monthly": {
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-25",
     "items": [
       {
         "name": "stablyai/orca",
-        "value": "72,467★"
+        "value": "74,100★"
       },
       {
         "name": "pingdotgg/t3code",
-        "value": "38,900★"
-      },
-      {
-        "name": "heygen-com/hyperframes",
-        "value": "24,312★"
-      },
-      {
-        "name": "obra/superpowers",
-        "value": "20,925★"
+        "value": "37,026★"
       },
       {
         "name": "mvanhorn/last30days-skill",
-        "value": "14,720★"
-      },
-      {
-        "name": "HKUDS/CLI-Anything",
-        "value": "13,189★"
+        "value": "14,246★"
       },
       {
         "name": "anthropics/skills",
-        "value": "12,610★"
+        "value": "12,468★"
       },
       {
         "name": "lemomo-ai/lemo-opuscar",
-        "value": "12,372★"
+        "value": "12,417★"
       },
       {
         "name": "mksglu/context-mode",
-        "value": "9,706★"
+        "value": "9,936★"
+      },
+      {
+        "name": "thesysdev/openui",
+        "value": "9,639★"
       },
       {
         "name": "cursor/plugins",
-        "value": "8,970★"
+        "value": "8,802★"
+      },
+      {
+        "name": "langbot-app/LangBot",
+        "value": "7,733★"
+      },
+      {
+        "name": "google-labs-code/stitch-skills",
+        "value": "6,836★"
       }
     ]
   },

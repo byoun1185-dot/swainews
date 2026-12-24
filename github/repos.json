@@ -308,5 +308,25 @@
     "body": "작게 시작해서 내 입맛대로 늘려 쓰는 코딩 에이전트 도구임. 터미널 화면과 코딩 에이전트 CLI가 들어 있고, 확장·스킬·프롬프트 템플릿으로 고쳐 쓸 수 있음. 터미널에서 직접 만져 가며 에이전트를 쓰고 싶은 개발자에게 맞음. Node.js 22.19 이상, MIT.",
     "prompt": "GitHub 저장소 earendil-works/pi 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치 명령: macOS/Linux `curl -fsSL https://pi.dev/install.sh | sh`, npm `npm install -g --ignore-scripts @earendil-works/pi-coding-agent`. 설치 후 프로젝트 폴더에서 `pi` 실행, `/login`으로 AI 제공자를 연결함.",
     "checked": "2026-12-24"
+  },
+  "google-gemini/demolab": {
+    "body": "Gemini 팀이 만든 에이전트 스킬 모음임. 여러 에이전트가 조사해 출처 달린 보고서를 만드는 deep-research, 웹 화면 디자인 가이드 gemini-frontend-design 같은 스킬이 들어 있음. 공식 지원 제품은 아니라고 README에 적혀 있음. Apache-2.0.",
+    "prompt": "GitHub 저장소 google-gemini/demolab 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치 명령: `/plugin marketplace add google-gemini/demolab 후 /plugin install demolab@demolab`",
+    "checked": "2026-12-25"
+  },
+  "anthropics/sandbox-runtime": {
+    "body": "컨테이너 없이 프로그램이 건드릴 수 있는 파일과 접속할 수 있는 사이트를 OS 차원에서 막아 주는 도구(srt)임. 에이전트나 로컬 MCP 서버를 가둬 놓고 돌리고 싶은 개발자에게 맞음. 베타 연구 미리보기라 설정 형식이 바뀔 수 있다고 함. TypeScript, Apache-2.0.",
+    "prompt": "GitHub 저장소 anthropics/sandbox-runtime 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치 명령: `npm install -g @anthropic-ai/sandbox-runtime`",
+    "checked": "2026-12-25"
+  },
+  "anomalyco/rune": {
+    "body": "Rust로 만든 화면(UI) 프레임워크임. 앱을 화면 없이 돌려서 PNG로 뽑고 요소 구조를 확인할 수 있어서 코딩 에이전트가 직접 결과를 검사하게 쓰기 좋다고 README가 설명함. 아직 정식 전(pre-release) 단계임. Rust, MIT.",
+    "prompt": "GitHub 저장소 anomalyco/rune 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치 명령: `cargo install --git https://github.com/anomalyco/rune --rev <dev rev> rune-cli` (rev는 README에서 확인)",
+    "checked": "2026-12-25"
+  },
+  "thesysdev/openui": {
+    "body": "AI가 답을 글이 아니라 화면 부품(UI)으로 실시간으로 내놓게 하는 오픈소스 프레임워크임. 개발자가 부품 목록을 정해 주면 모델이 그 부품으로 화면을 짜서 보여 줌. README는 JSON보다 토큰이 최대 67% 적다고 내세움. 챗봇 화면을 만드는 개발자에게 맞음. MIT.",
+    "prompt": "GitHub 저장소 thesysdev/openui 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치 명령: `npx @openuidev/cli@latest create --name genui-chat-app`",
+    "checked": "2026-12-25"
   }
 }
