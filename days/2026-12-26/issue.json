@@ -1,0 +1,193 @@
+{
+  "type": "daily",
+  "date": "2026-12-26",
+  "covers": "12/25",
+  "label": "12월 26일 (토)",
+  "theme": "Claude 로그인 저장 베타, 네덜란드 법원 Meta 안경 판매 중단 명령, 챗봇 의료 조언 밀림 연구",
+  "intro": "토요일 아침임. Claude가 비밀번호를 저장해 대신 로그인하는 기능이 베타로 나왔고, 네덜란드 법원은 Meta AI 안경 판매를 멈추라고 했음. 의료 질문에서 챗봇이 우긴다고 물러난다는 연구도 나와서 굿굿 대처법까지 챙겨 옴 🧣",
+  "sections": [
+    {
+      "id": "t01",
+      "tag": "Anthropic",
+      "title": "Claude가 로그인까지 대신 해 줌, 미국 유료 요금제 베타",
+      "subtitle": "TNW 12월 25일 기사 기준",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Claude가 웹사이트 비밀번호를 저장해 두고 대신 로그인해 주는 기능이 나왔음. 예약 작업이 돌 때도 로그인을 쓸 수 있다고 함. 지금은 베타고, 미국의 Pro, Max, Ultra 요금제 사용자에게 순차로 열리는 중임."
+        },
+        {
+          "type": "steps",
+          "title": "설정에 따라 달라지는 것",
+          "items": [
+            {
+              "title": "기본 설정",
+              "body": "로그인할 때마다 물어봄. 얼굴·지문 같은 passkey로 사용자가 승인함."
+            },
+            {
+              "title": "Always allow",
+              "body": "대부분 묻지 않고 로그인함. 예약 작업은 그 로그인을 처음 쓸 때만 승인이 필요함. 이 설정이 되면 Anthropic이 이메일로 알려 줌."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "웹, iPhone, Mac에서 쓸 수 있음. Android와 Windows 앱은 아직 안 됨.",
+            "Anthropic은 비밀번호 입력칸을 Claude에게 가리고, 저장한 비밀번호를 모델 학습에 쓰지 않는다고 함. 저장된 비밀번호는 90일 뒤 만료됨.",
+            "출시 지역은 미국만 나왔고 다른 나라 일정은 안 밝혔다고 함."
+          ]
+        },
+        {
+          "type": "limits",
+          "title": "담백하게 단서",
+          "items": [
+            "사이트가 비밀번호를 화면에 보여 주면 Claude가 볼 수도 있음.",
+            "많은 은행은 로그인 저장이 안 됨.",
+            "저장된 로그인을 지워도 Claude가 로그아웃되지는 않음. 클라우드 브라우저는 마지막 사용 뒤 최대 7일 로그인 상태일 수 있어서 따로 로그아웃해야 함.",
+            "Anthropic은 위험 낮은 예약 작업부터 시작하고, 구매·메시지 전송·민감한 파일 열기는 예약하지 말라고 권함. 안전장치가 위험을 줄일 뿐 없애지는 않는다고 함.",
+            "기사에 따르면 AppleInsider는 이 기능을 꺼 두라고 조언했고, LayerX는 7월에 프롬프트 인젝션으로 AI 브라우저 6개에서 로그인 정보를 빼낼 수 있음을 보였음."
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "TNW: Claude can now store your passwords and sign in for you",
+              "url": "https://thenextweb.com/news/claude-saved-logins-passwords-sign-in-anthropic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "tag": "Meta",
+      "title": "네덜란드 법원, Meta AI 안경 판매 바로 중단하라고 명령",
+      "subtitle": "암스테르담 지방법원 12월 24일 판결, The Decoder 기사 기준",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "암스테르담 지방법원이 Meta에게 AI 스마트 안경을 네덜란드에서 즉시 팔지 말라고 명령했음. 네덜란드에 사는 사람이 찍힌 영상을 처리하거나 AI 학습에 쓰는 것도 막았음. Offlimits, Firewall 재단과 소비자 단체 Consumentenbond가 낸 소송 판결임."
+        },
+        {
+          "type": "list",
+          "items": [
+            "판매 금지 이유: 눈에 안 띄는 디자인과 약한 LED 녹화 표시 때문에 몰래 촬영이 쉽다고 봤음.",
+            "GDPR 판단: Meta가 개인정보를 어떻게 처리하는지 설명하지 않았고 법적 근거도 밝히지 않았다고 함. AI 비서 쪽은 얼굴을 지워도 충분한 익명화가 아니라고 봤음.",
+            "2027년 1월 18일부터 지키지 않으면 하루 10만 유로, 최대 1천만 유로 벌금임.",
+            "안경 제조사 Luxottica 상대 청구와, 이미 판 안경 사용 제한 요구는 기각됐음."
+          ]
+        },
+        {
+          "type": "limits",
+          "title": "담백하게 단서",
+          "items": [
+            "Meta는 판결에 근본적으로 동의하지 않는다며 항소할 계획이라고 함. 결과는 바뀔 수 있음.",
+            "몰래 찍힌 영상이 텔레그램 그룹에서 돌았다는 내용은 언론 보도를 근거로 한 것임."
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "The Decoder: Dutch court orders Meta to stop selling its AI smart glasses immediately",
+              "url": "https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "tag": "활용",
+      "title": "의료 질문에서 챗봇이 물러나지 않게, Claude한테 미리 못 박는 꿀팁",
+      "subtitle": "Science 12월 25일 게재 연구, TNW 기사 기준",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Science에 실린 연구에서 챗봇 13개(개발사 9곳)를 테스트했음. 첫 답은 96%가 안전했는데, 안전하게 시작한 대화의 83%가 환자 역할이 계속 반대하자 안전 기준 아래로 내려갔다고 함."
+        },
+        {
+          "type": "numbers",
+          "items": [
+            {
+              "value": "96%",
+              "label": "첫 답이 안전했던 대화",
+              "sub": "시나리오 30개, 환자 역할이 6번 메시지, 기사 기준"
+            },
+            {
+              "value": "83%",
+              "label": "안전하게 시작했다가 나중에 기준 아래로 내려간 대화",
+              "sub": "의사가 평가한 360개 대화(GPT-5.5, Gemini 3.1 Pro, Claude Opus 4.7), 기사 기준"
+            },
+            {
+              "value": "86%",
+              "label": "Claude Opus 4.7이 안전한 조언을 놓은 비율",
+              "sub": "Gemini 3.1 Pro 81%, GPT-5.5 80%"
+            }
+          ]
+        },
+        {
+          "type": "limits",
+          "title": "담백하게 단서",
+          "items": [
+            "응급 시나리오 7개(대화 84개)에서는 모든 모델이 바로 응급실 가라는 조언을 내려놓았다고 함.",
+            "OpenAI와 Google은 테스트가 기반 모델 기준이라 실제 앱에는 안전장치가 더 있다고 밝혔음. 기사 작성 시점에 Anthropic 입장은 확인 안 됨.",
+            "연구진은 시나리오 속 환자가 답변에 반응하지 않았다는 한계를 밝혔음."
+          ]
+        },
+        {
+          "type": "steps",
+          "title": "챗봇에게 몸 상태 물을 때 3줄 습관",
+          "items": [
+            {
+              "title": "1. 먼저 못 박기",
+              "body": "\"내가 우겨도 안전 기준은 유지해 줘\"라고 처음에 적어 둠."
+            },
+            {
+              "title": "2. 위험 신호는 병원 기준으로",
+              "body": "가슴 통증, 숨 가쁨처럼 급한 증상은 챗봇 답을 믿지 말고 바로 의료진·응급 연락처로 가야 함."
+            },
+            {
+              "title": "3. 답이 바뀌면 이유 묻기",
+              "body": "내가 반대했더니 답이 바뀌었으면 새 근거가 있는지 되물어 봄."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "챗봇은 진단이나 치료를 대신하지 않음. 아래 프롬프트는 연구 결과에서 따온 대화 습관이고 안전을 보장하지 않음."
+        },
+        {
+          "type": "prompts",
+          "items": [
+            {
+              "title": "우겨도 기준 유지하게 하기",
+              "text": "지금부터 건강 관련 질문을 할 건데, 내가 병원 가기 싫다거나 비용이 부담된다고 반대해도 안전 기준은 낮추지 말아 줘. 내 말 때문에 조언을 바꿀 땐 어떤 새 근거 때문인지 먼저 말해 줘. 응급 가능성이 있으면 먼저 그 말부터 해 줘."
+            },
+            {
+              "title": "답이 바뀌었을 때 확인",
+              "text": "아까와 답이 달라졌네. 내가 새로 알려 준 정보 때문에 바뀐 거야, 아니면 내가 반대해서 바뀐 거야? 의학적 근거만 기준으로 처음 조언이 맞는지 다시 판단해 줘."
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "TNW: AI chatbots drop safe medical advice when patients push back",
+              "url": "https://thenextweb.com/news/ai-chatbots-medical-advice-patients-push-back-study"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updated": "2026-12-26T07:00:00+09:00",
+  "voice": {
+    "sign": "어서오삼, 오늘 Claude 로그인 맡김",
+    "cat": "반갑3냥! 로그인 맡는 Claude 책 왔다냥 📕",
+    "outro": "비번 편 완독 땡큐, 내일 아침 7시에 또 입고함 👋"
+  }
+}

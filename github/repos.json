@@ -328,5 +328,25 @@
     "body": "AI가 답을 글이 아니라 화면 부품(UI)으로 실시간으로 내놓게 하는 오픈소스 프레임워크임. 개발자가 부품 목록을 정해 주면 모델이 그 부품으로 화면을 짜서 보여 줌. README는 JSON보다 토큰이 최대 67% 적다고 내세움. 챗봇 화면을 만드는 개발자에게 맞음. MIT.",
     "prompt": "GitHub 저장소 thesysdev/openui 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치 명령: `npx @openuidev/cli@latest create --name genui-chat-app`",
     "checked": "2026-12-25"
+  },
+  "Thysrael/Horizon": {
+    "body": "AI가 RSS, Hacker News, Reddit, Telegram, X, GitHub 같은 곳의 소식을 모아서 걸러 주고 점수까지 매기는 뉴스 모음 도구임. 매일 영어·중국어 브리핑을 만들어 Markdown, GitHub Pages, 이메일, 웹훅 등으로 보내 줌. 소식 챙기기 귀찮은 사람에게 맞음. Python, MIT.",
+    "prompt": "GitHub 저장소 Thysrael/Horizon 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치: `git clone https://github.com/Thysrael/Horizon.git`, `cd Horizon`, `uv sync` 후 `uv run horizon-wizard` 로 설정하고 `uv run horizon` 으로 실행. Python 3.11.5 이상 필요.",
+    "checked": "2026-12-26"
+  },
+  "ccch1mneyyy/dsh-Go": {
+    "body": "DeepSeek Harness와 Claude Code, Codex 같은 코딩 에이전트를 폰·PC에서 쓰게 해 주는 무료 오픈소스 클라이언트 앱임. 폰에서 직접 돌리거나 SSH·LAN으로 내 컴퓨터를 원격으로 다룰 수 있음. 코딩 에이전트를 밖에서도 쓰고 싶은 사람에게 맞음. 핵심은 AGPL-3.0, sdk/·examples/ 는 MIT.",
+    "prompt": "GitHub 저장소 ccch1mneyyy/dsh-Go 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에는 GitHub Releases의 설치 파일(Android APK, Windows zip, macOS dmg, Linux AppImage)이 안내돼 있으니 내 기기에 맞는 것을 고르게 해 줘. 폰 제어 기능은 민감한 작업이니 권한을 하나씩 확인받고 켜 줘.",
+    "checked": "2026-12-26"
+  },
+  "pydantic/monty": {
+    "body": "AI가 쓴 파이썬 코드를 안전하게 돌리는 Rust 기반 샌드박스임. 안에서는 파일, 환경 변수, 네트워크가 아예 없어서 넘겨 준 함수와 마운트로만 바깥과 통함. 컨테이너보다 가볍게 AI 코드를 돌리고 싶은 개발자에게 맞음. MIT.",
+    "prompt": "GitHub 저장소 pydantic/monty 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치: Python은 `uv add pydantic-monty`, JavaScript/TypeScript는 `npm install @pydantic/monty`, Rust는 `cargo add monty`.",
+    "checked": "2026-12-26"
+  },
+  "BerriAI/litellm": {
+    "body": "100개 넘는 LLM을 OpenAI 형식 하나로 부르게 해 주는 오픈소스 AI 게이트웨이임. 파이썬 SDK로 쓰거나 서버(프록시)로 띄울 수 있음. 여러 모델 회사를 갈아끼우며 쓰는 개발자에게 맞음. 일부 기업 기능은 별도 상용 라이선스가 있다고 README에 나옴.",
+    "prompt": "GitHub 저장소 BerriAI/litellm 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치: SDK는 `uv add litellm`, 프록시는 `uv tool install 'litellm[proxy]'` 후 `litellm --model <모델 이름>`. API 키는 내가 직접 넣게 해 줘.",
+    "checked": "2026-12-26"
   }
 }
