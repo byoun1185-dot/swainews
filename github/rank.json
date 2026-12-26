@@ -1,133 +1,133 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "daily": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-27",
     "items": [
       {
-        "name": "ccch1mneyyy/dsh-Go",
-        "value": "2,386★"
-      },
-      {
-        "name": "nextlevelbuilder/ui-ux-pro-max-skill",
-        "value": "1,963★"
-      },
-      {
         "name": "kalil0321/reverse-api-engineer",
-        "value": "1,522★"
-      },
-      {
-        "name": "pingdotgg/t3code",
-        "value": "1,283★"
+        "value": "1,377★"
       },
       {
         "name": "Thysrael/Horizon",
-        "value": "1,026★"
+        "value": "1,295★"
       },
       {
-        "name": "google-gemini/demolab",
-        "value": "882★"
-      },
-      {
-        "name": "alibaba/open-code-review",
-        "value": "455★"
+        "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "value": "1,280★"
       },
       {
         "name": "thesysdev/openui",
-        "value": "301★"
+        "value": "910★"
       },
       {
-        "name": "pydantic/monty",
-        "value": "281★"
+        "name": "google-gemini/demolab",
+        "value": "736★"
       },
       {
-        "name": "BerriAI/litellm",
-        "value": "267★"
+        "name": "future-agi/future-agi",
+        "value": "698★"
+      },
+      {
+        "name": "0x0funky/agent-sprite-forge",
+        "value": "519★"
+      },
+      {
+        "name": "alibaba/open-code-review",
+        "value": "437★"
+      },
+      {
+        "name": "anthropics/claude-code-action",
+        "value": "251★"
+      },
+      {
+        "name": "meta/astryx",
+        "value": "230★"
       }
     ]
   },
   "weekly": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-27",
     "items": [
       {
         "name": "Leonxlnx/cinetic",
-        "value": "9,476★"
+        "value": "9,306★"
       },
       {
-        "name": "shanraisshan/claude-code-best-practice",
-        "value": "3,798★"
-      },
-      {
-        "name": "fastrepl/anarlog",
-        "value": "3,757★"
-      },
-      {
-        "name": "anomalyco/rune",
-        "value": "3,444★"
+        "name": "google/GNM",
+        "value": "7,767★"
       },
       {
         "name": "kalil0321/reverse-api-engineer",
-        "value": "3,416★"
+        "value": "4,978★"
+      },
+      {
+        "name": "fastrepl/anarlog",
+        "value": "4,169★"
       },
       {
         "name": "HKUDS/Vibe-Trading",
-        "value": "3,183★"
+        "value": "3,482★"
       },
       {
-        "name": "google-gemini/gemini-skills",
-        "value": "2,406★"
+        "name": "shanraisshan/claude-code-best-practice",
+        "value": "2,788★"
+      },
+      {
+        "name": "Thysrael/Horizon",
+        "value": "2,685★"
       },
       {
         "name": "deepseek-ai/3FS",
-        "value": "2,094★"
+        "value": "2,137★"
       },
       {
-        "name": "1jehuang/jcode",
-        "value": "1,402★"
+        "name": "mlflow/mlflow",
+        "value": "934★"
       }
     ]
   },
   "monthly": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-27",
     "items": [
       {
         "name": "stablyai/orca",
-        "value": "75,633★"
+        "value": "76,589★"
       },
       {
         "name": "ccch1mneyyy/dsh-Go",
-        "value": "46,586★"
-      },
-      {
-        "name": "pingdotgg/t3code",
-        "value": "35,219★"
+        "value": "47,045★"
       },
       {
         "name": "mvanhorn/last30days-skill",
-        "value": "13,821★"
+        "value": "13,118★"
       },
       {
         "name": "mksglu/context-mode",
-        "value": "10,117★"
+        "value": "10,252★"
       },
       {
         "name": "thesysdev/openui",
-        "value": "9,800★"
+        "value": "10,163★"
+      },
+      {
+        "name": "zhouxiaoka/autoclip",
+        "value": "8,714★"
       },
       {
         "name": "cursor/plugins",
-        "value": "8,651★"
-      },
-      {
-        "name": "jesdga95/basalt",
-        "value": "7,833★"
+        "value": "8,439★"
       },
       {
         "name": "langbot-app/LangBot",
-        "value": "7,830★"
+        "value": "7,999★"
       },
       {
-        "name": "google-labs-code/stitch-skills",
-        "value": "6,526★"
+        "name": "jesdga95/basalt",
+        "value": "7,891★"
+      },
+      {
+        "name": "MengTo/Skills",
+        "value": "5,758★"
       }
     ]
   },

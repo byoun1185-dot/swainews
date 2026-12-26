@@ -1,0 +1,225 @@
+{
+  "type": "daily",
+  "date": "2026-12-27",
+  "covers": "12/26",
+  "label": "12월 27일 (일)",
+  "theme": "ChatGPT·Codex 소리 만들기, NVIDIA NOCA 공개, GitHub에서 @claude 부르기",
+  "intro": "일요일 아침임. ChatGPT와 Codex에서 효과음·배경음악을 만들 수 있다고 하고, NVIDIA는 컴퓨터 쓰는 에이전트를 안전하게 실험하는 NOCA를 올렸음. 쌩큐베리감사, 오늘은 PR에서 Claude 부르는 꿀팁도 챙겨 옴 🎧",
+  "sections": [
+    {
+      "id": "t01",
+      "tag": "OpenAI",
+      "title": "ChatGPT·Codex가 효과음과 배경음악까지 만들어 줌",
+      "subtitle": "OpenAI 도움말 기준, 정확한 시작일은 문서에 없음",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "OpenAI 도움말에 ChatGPT와 Codex에서 소리를 만드는 기능이 올라와 있음. 효과음, 주변 소리(ambience), 악기 음악, 음성을 말로 설명하면 만들어 줌. 영상·애니메이션·게임 작업용임."
+        },
+        {
+          "type": "list",
+          "items": [
+            "모든 유료 ChatGPT 요금제에서 웹과 데스크톱으로 쓸 수 있고, 자격 되는 사용자는 기본으로 켜져 있다고 함.",
+            "ChatGPT에서는 Work 모드에서 높은 reasoning을 켜야 함. Instant 모드는 안 됨.",
+            "API로는 아직 안 됨. 사용량 제한이 있다고만 하고 숫자는 안 나옴.",
+            "회사 workspace는 관리자 권한이 필요할 수 있음."
+          ]
+        },
+        {
+          "type": "steps",
+          "title": "써 보는 순서",
+          "items": [
+            {
+              "title": "1. 장면 정하기",
+              "body": "어떤 영상이나 게임에 넣을지 먼저 말함."
+            },
+            {
+              "title": "2. 소리와 타이밍 설명",
+              "body": "도움말 예시는 \"장면 내내 잔잔한 빗소리, 하늘이 번쩍일 때 천둥 한 번\" 같은 식임."
+            },
+            {
+              "title": "3. 말로 고치기",
+              "body": "더 작게, 더 늦게처럼 바꾸고 싶은 걸 말하면 됨."
+            }
+          ]
+        },
+        {
+          "type": "limits",
+          "title": "담백하게 단서",
+          "items": [
+            "음악은 악기 연주만 됨. 가사 있는 노래와 노래 부르기는 안 됨.",
+            "특정 아티스트 스타일 흉내는 안 됨. 악기·분위기·타이밍으로 설명하라고 함.",
+            "목소리는 합성 음성이고 목소리 복제는 안 됨.",
+            "새로 만드는 기능이라 올린 오디오 편집, 잡음 제거, 참고 클립 쓰기는 안 됨."
+          ]
+        },
+        {
+          "type": "prompts",
+          "items": [
+            {
+              "title": "장면에 소리 입히기",
+              "text": "내가 만든 15초짜리 비 오는 골목 애니메이션에 소리를 넣어 줘. 장면 내내 잔잔한 빗소리를 깔고, 하늘이 번쩍일 때 천둥을 한 번 넣어 줘. 배경음악은 가사 없는 느린 피아노로 해 줘."
+            },
+            {
+              "title": "소리 고치기",
+              "text": "천둥 소리를 조금 작게 하고 1초 늦게 나오게 바꿔 줘. 빗소리는 그대로 두고, 바뀐 버전을 다시 들려줘."
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "OpenAI Help: Generating sound in ChatGPT and Codex",
+              "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "tag": "도구",
+      "title": "NVIDIA, 컴퓨터 쓰는 에이전트 실험 도구 NOCA 공개",
+      "subtitle": "GitHub 저장소 README 기준, 연구자용 실험 도구",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "NVIDIA가 NOCA(NVIDIA Open Computer Agent)를 GitHub에 올렸음. 화면·브라우저·터미널을 쓰는 AI 에이전트가 어떻게 움직이는지 안전하게 실험하는 도구라고 함. NOCA는 에이전트를 격리된 방에 넣고 하는 일을 다 기록하는 실험실 같은 거임."
+        },
+        {
+          "type": "steps",
+          "title": "돌아가는 방식",
+          "items": [
+            {
+              "title": "1. 대상 VM 준비",
+              "body": "CLI가 Multipass 가상머신(또는 SSH로 연결한 내 머신)을 만들고 computer, browser, terminal 서비스를 켬."
+            },
+            {
+              "title": "2. 샌드박스 연결",
+              "body": "에이전트 이미지로 OpenShell sandbox를 만들어 VM에 연결함."
+            },
+            {
+              "title": "3. 모델에게 물으며 진행",
+              "body": "에이전트가 설정한 모델 endpoint에 다음 행동을 물어봄. CLI의 router가 모델 제공자 인증 정보를 sandbox 밖에 둠."
+            },
+            {
+              "title": "4. 기록 남기기",
+              "body": "작업 상태와 실행 이벤트가 저장돼서 로그, 승인 내역을 다시 볼 수 있음."
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "planner",
+              "body": "목표를 계획으로 바꾸는 역할임."
+            },
+            {
+              "title": "executors",
+              "body": "computer, browser, terminal 도구로 실제 행동하는 역할임."
+            },
+            {
+              "title": "assessor",
+              "body": "결과를 평가하는 역할임."
+            }
+          ]
+        },
+        {
+          "type": "limits",
+          "title": "담백하게 단서",
+          "items": [
+            "README가 실험용(experimental)이고 연구자 대상이라고 밝힘.",
+            "OpenAI 호환 모델 endpoint가 필요하고 모델 자체는 들어 있지 않음.",
+            "결과는 쓰는 모델·작업·환경에 따라 달라짐.",
+            "라이선스는 NVIDIA 코드 Apache 2.0, 제3자 구성요소는 각자 조건임. 설치 명령은 README 대신 docs quickstart에 있음."
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "GitHub: NVIDIA/NOCA",
+              "url": "https://github.com/NVIDIA/NOCA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "tag": "활용",
+      "title": "PR에서 @claude 한 줄로 리뷰 맡기는 꿀팁",
+      "subtitle": "anthropics/claude-code-action README와 usage 문서 기준",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "claude-code-action은 Anthropic 공식 GitHub Action임. PR이나 issue 댓글에 @claude 를 쓰면 Claude Code가 돌아서 질문에 답하고, 코드를 리뷰하고, 수정도 해 줌. 오늘 GitHub Trending 일간에도 올라왔음."
+        },
+        {
+          "type": "steps",
+          "title": "붙이는 순서",
+          "items": [
+            {
+              "title": "1. 터미널에서 claude 실행",
+              "body": "README 빠른 시작은 claude를 켜고 /install-github-app 을 입력하는 것임."
+            },
+            {
+              "title": "2. 앱 설치와 secret 등록",
+              "body": "안내를 따라 GitHub app을 깔고 필요한 secret을 넣음. 저장소 admin이어야 하고, 이 방법은 Anthropic API 직접 사용자 기준임."
+            },
+            {
+              "title": "3. 댓글에 @claude",
+              "body": "PR·issue 댓글, 리뷰 코멘트, issue 본문과 제목에서도 작동함."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Bedrock, Vertex AI, Foundry는 docs/cloud-providers.md 를 따로 봐야 함.",
+            "trigger_phrase, label_trigger, assignee_trigger 같은 입력으로 부르는 방식을 바꿀 수 있음.",
+            "문서 기준 기본은 auto permission mode임. 예전 기본으로 돌리려면 claude_args에 --permission-mode acceptEdits 를 넣음."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "자동 실행은 저장소 권한과 secret을 씀. 먼저 작은 저장소나 테스트 브랜치에서 써 보고 허용 범위를 확인하는 게 좋음."
+        },
+        {
+          "type": "prompts",
+          "items": [
+            {
+              "title": "PR 리뷰 맡기기 (PR 댓글에)",
+              "text": "@claude 이 PR을 리뷰해 줘. 버그 가능성, 빠진 에러 처리, 테스트가 없는 부분을 나눠서 알려 주고, 바로 고칠 수 있는 건 제안하는 코드로 보여 줘."
+            },
+            {
+              "title": "함수 설명 부탁 (PR 댓글에)",
+              "text": "@claude 이 함수가 뭘 하는지 쉬운 말로 설명하고, 개선할 점 두 가지만 알려 줘."
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "GitHub: anthropics/claude-code-action",
+              "url": "https://github.com/anthropics/claude-code-action"
+            },
+            {
+              "title": "claude-code-action docs: usage",
+              "url": "https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updated": "2026-12-27T07:00:00+09:00",
+  "voice": {
+    "sign": "어서오삼, 오늘 ChatGPT 소리 냄",
+    "cat": "반갑3냥! 소리 나는 책 왔다냥 📕",
+    "outro": "소리 편 완독 아자스, 내일 아침 7시에 또 입고함 👋"
+  }
+}

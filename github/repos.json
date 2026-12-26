@@ -348,5 +348,35 @@
     "body": "100개 넘는 LLM을 OpenAI 형식 하나로 부르게 해 주는 오픈소스 AI 게이트웨이임. 파이썬 SDK로 쓰거나 서버(프록시)로 띄울 수 있음. 여러 모델 회사를 갈아끼우며 쓰는 개발자에게 맞음. 일부 기업 기능은 별도 상용 라이선스가 있다고 README에 나옴.",
     "prompt": "GitHub 저장소 BerriAI/litellm 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치: SDK는 `uv add litellm`, 프록시는 `uv tool install 'litellm[proxy]'` 후 `litellm --model <모델 이름>`. API 키는 내가 직접 넣게 해 줘.",
     "checked": "2026-12-26"
+  },
+  "future-agi/future-agi": {
+    "body": "LLM과 AI 에이전트 앱을 평가하고 지켜보고 고치는 오픈소스 플랫폼임. tracing, evals, simulations, datasets, gateway, guardrails를 갖췄다고 함. 에이전트 앱을 직접 운영하는 개발자에게 맞음. 핵심은 Apache 2.0이고 ee/ 폴더 코드는 별도 Enterprise License임.",
+    "prompt": "GitHub 저장소 future-agi/future-agi 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README는 git clone 후 ./bin/install 로 Docker 실행을 안내함.",
+    "checked": "2026-12-27"
+  },
+  "0x0funky/agent-sprite-forge": {
+    "body": "Claude Code, Codex 같은 에이전트에서 말로 시키면 2D 게임 그림을 만들어 주는 스킬 모음임. 먼저 캐릭터 한 장을 만들고 거기서 움직이는 스프라이트, 맵, 브라우저 게임까지 이어 감. 인디 게임 만들어 보려는 사람에게 맞음. 코드는 MIT인데 생성된 이미지·영상에는 적용 안 됨.",
+    "prompt": "GitHub 저장소 0x0funky/agent-sprite-forge 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README의 Claude Code 설치는 `claude plugin marketplace add 0x0funky/agent-sprite-forge --sparse .claude-plugin skills`, `claude plugin install agent-sprite-forge@agent-sprite-forge`, 그리고 `python -m pip install \"numpy>=1.26\" \"Pillow>=10.1\" \"scipy>=1.11\"` 임.",
+    "checked": "2026-12-27"
+  },
+  "anthropics/claude-code-action": {
+    "body": "Anthropic 공식 GitHub Action임. PR·issue에서 @claude 를 부르면 Claude Code가 질문에 답하고 코드 리뷰와 수정을 해 줌. Anthropic API, Bedrock, Vertex AI, Foundry를 지원함. GitHub로 팀 작업하는 개발자에게 맞음. MIT.",
+    "prompt": "GitHub 저장소 anthropics/claude-code-action 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 빠른 시작은 터미널에서 `claude` 를 실행하고 `/install-github-app` 을 입력하는 것임. 저장소 admin이어야 하고 Anthropic API 직접 사용자 기준임. Bedrock·Vertex AI·Foundry는 docs/cloud-providers.md 를 먼저 읽어 줘.",
+    "checked": "2026-12-27"
+  },
+  "meta/astryx": {
+    "body": "Meta가 낸 오픈소스 디자인 시스템임. React 컴포넌트 150개 이상에 테마와 다크 모드를 갖췄고, 사람과 AI 코딩 에이전트가 함께 쓰게 만들었다고 함. init 하면 가이드를 AGENTS.md 나 CLAUDE.md 에 저장해 줌. React 앱 만드는 사람에게 맞음. MIT.",
+    "prompt": "GitHub 저장소 meta/astryx 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README는 @astryxdesign/core, 테마(예: @astryxdesign/theme-neutral), @stylexjs/stylex 를 설치하고 개발 의존성 @astryxdesign/cli 로 `npx @astryxdesign/cli init` 을 한 번 실행하라고 함.",
+    "checked": "2026-12-27"
+  },
+  "mlflow/mlflow": {
+    "body": "에이전트, LLM, 머신러닝 모델을 디버그하고 평가하고 모니터링하는 오픈소스 AI 엔지니어링 플랫폼임. 운영 중인 AI 앱 품질을 챙기려는 개발자에게 맞음. Apache-2.0.",
+    "prompt": "GitHub 저장소 mlflow/mlflow 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 빠른 시작은 `uvx mlflow server` 임. 선택으로 설정 마법사(`curl -LsSf https://mlflow.org/wizard/setup.sh | sh`)도 있는데 실행 전에 스크립트 내용을 먼저 보여 줘.",
+    "checked": "2026-12-27"
+  },
+  "zhouxiaoka/autoclip": {
+    "body": "팟캐스트, 인터뷰, 방송 다시보기를 자막·커버·게시글 문구까지 붙은 세로 숏클립으로 바꿔 주는 로컬 우선 AI 도구임. 데스크톱 앱, CLI, MCP 서버로 나옴. 영상 편집 시간을 줄이고 싶은 크리에이터에게 맞음. MIT.",
+    "prompt": "GitHub 저장소 zhouxiaoka/autoclip 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README의 설치 방법은 macOS `brew install --cask autoclip`, CLI/MCP `uvx autoclip-mcp` 또는 `pip install autoclip-mcp`, 에이전트 스킬 `npx skills add zhouxiaoka/autoclip`, Docker(`cp env.example .env` 후 `docker compose up -d --build`)임. CLI/MCP는 Python 3.10+와 FFmpeg가 필요하고 API 키는 선택임(Ollama·LM Studio로 오프라인도 가능).",
+    "checked": "2026-12-27"
   }
 }
