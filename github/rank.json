@@ -1,133 +1,129 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "daily": {
-    "as_of": "2026-12-27",
+    "as_of": "2026-12-28",
     "items": [
       {
-        "name": "kalil0321/reverse-api-engineer",
-        "value": "1,377★"
+        "name": "Panniantong/Agent-Reach",
+        "value": "1,925★"
       },
       {
         "name": "Thysrael/Horizon",
-        "value": "1,295★"
+        "value": "1,578★"
       },
       {
-        "name": "nextlevelbuilder/ui-ux-pro-max-skill",
-        "value": "1,280★"
-      },
-      {
-        "name": "thesysdev/openui",
-        "value": "910★"
-      },
-      {
-        "name": "google-gemini/demolab",
-        "value": "736★"
-      },
-      {
-        "name": "future-agi/future-agi",
-        "value": "698★"
+        "name": "opendatalab/MinerU",
+        "value": "962★"
       },
       {
         "name": "0x0funky/agent-sprite-forge",
-        "value": "519★"
+        "value": "770★"
       },
       {
-        "name": "alibaba/open-code-review",
-        "value": "437★"
+        "name": "sergebulaev/linkedin-skills",
+        "value": "679★"
       },
       {
-        "name": "anthropics/claude-code-action",
-        "value": "251★"
+        "name": "google-gemini/demolab",
+        "value": "505★"
       },
       {
-        "name": "meta/astryx",
-        "value": "230★"
+        "name": "openai/whisper",
+        "value": "249★"
+      },
+      {
+        "name": "agegr/pi-web",
+        "value": "196★"
+      },
+      {
+        "name": "lusor-ai/lusor",
+        "value": "46★"
       }
     ]
   },
   "weekly": {
-    "as_of": "2026-12-27",
+    "as_of": "2026-12-28",
     "items": [
       {
         "name": "Leonxlnx/cinetic",
-        "value": "9,306★"
+        "value": "8,807★"
       },
       {
         "name": "google/GNM",
-        "value": "7,767★"
+        "value": "7,764★"
       },
       {
         "name": "kalil0321/reverse-api-engineer",
-        "value": "4,978★"
+        "value": "6,164★"
       },
       {
         "name": "fastrepl/anarlog",
-        "value": "4,169★"
+        "value": "3,827★"
       },
       {
         "name": "HKUDS/Vibe-Trading",
-        "value": "3,482★"
-      },
-      {
-        "name": "shanraisshan/claude-code-best-practice",
-        "value": "2,788★"
+        "value": "3,586★"
       },
       {
         "name": "Thysrael/Horizon",
-        "value": "2,685★"
+        "value": "2,691★"
       },
       {
         "name": "deepseek-ai/3FS",
-        "value": "2,137★"
+        "value": "2,021★"
       },
       {
         "name": "mlflow/mlflow",
-        "value": "934★"
+        "value": "1,207★"
+      },
+      {
+        "name": "Jakubantalik/transitions.dev",
+        "value": "1,165★"
       }
     ]
   },
   "monthly": {
-    "as_of": "2026-12-27",
+    "as_of": "2026-12-28",
     "items": [
       {
         "name": "stablyai/orca",
-        "value": "76,589★"
+        "value": "76,151★"
       },
       {
         "name": "ccch1mneyyy/dsh-Go",
-        "value": "47,045★"
+        "value": "48,794★"
       },
       {
         "name": "mvanhorn/last30days-skill",
-        "value": "13,118★"
-      },
-      {
-        "name": "mksglu/context-mode",
-        "value": "10,252★"
+        "value": "12,685★"
       },
       {
         "name": "thesysdev/openui",
-        "value": "10,163★"
+        "value": "10,996★"
       },
       {
-        "name": "zhouxiaoka/autoclip",
-        "value": "8,714★"
+        "name": "mksglu/context-mode",
+        "value": "10,371★"
       },
       {
         "name": "cursor/plugins",
-        "value": "8,439★"
+        "value": "8,366★"
       },
       {
         "name": "langbot-app/LangBot",
-        "value": "7,999★"
+        "value": "8,146★"
       },
       {
         "name": "jesdga95/basalt",
-        "value": "7,891★"
+        "value": "8,035★"
+      },
+      {
+        "name": "shanraisshan/claude-code-best-practice",
+        "value": "6,823★"
       },
       {
         "name": "MengTo/Skills",
-        "value": "5,758★"
+        "value": "5,835★"
       }
     ]
   },

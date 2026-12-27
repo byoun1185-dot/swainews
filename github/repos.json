@@ -378,5 +378,40 @@
     "body": "팟캐스트, 인터뷰, 방송 다시보기를 자막·커버·게시글 문구까지 붙은 세로 숏클립으로 바꿔 주는 로컬 우선 AI 도구임. 데스크톱 앱, CLI, MCP 서버로 나옴. 영상 편집 시간을 줄이고 싶은 크리에이터에게 맞음. MIT.",
     "prompt": "GitHub 저장소 zhouxiaoka/autoclip 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README의 설치 방법은 macOS `brew install --cask autoclip`, CLI/MCP `uvx autoclip-mcp` 또는 `pip install autoclip-mcp`, 에이전트 스킬 `npx skills add zhouxiaoka/autoclip`, Docker(`cp env.example .env` 후 `docker compose up -d --build`)임. CLI/MCP는 Python 3.10+와 FFmpeg가 필요하고 API 키는 선택임(Ollama·LM Studio로 오프라인도 가능).",
     "checked": "2026-12-27"
+  },
+  "Panniantong/Agent-Reach": {
+    "body": "AI 에이전트가 Bilibili, YouTube, Reddit, GitHub, 샤오홍슈 같은 사이트를 읽고 검색하게 해 주는 CLI임. 읽기 전용이라 글을 올리거나 댓글·좋아요는 안 함. 일부 채널은 로그인이 필요한데 로그인 정보는 내 컴퓨터에 남음. 여러 사이트를 훑어 자료를 모으고 싶은 사람에게 맞음. Python 3.10 이상, MIT.",
+    "prompt": "GitHub 저장소 Panniantong/Agent-Reach 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README의 직접 설치 명령은 `uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip` 임. PyPI의 agent-reach 는 다른 프로젝트라 pip로 설치하지 말라고 README가 경고함.",
+    "checked": "2026-12-28"
+  },
+  "opendatalab/MinerU": {
+    "body": "PDF와 Office 문서를 LLM이 읽기 좋은 Markdown이나 JSON으로 바꿔 주는 도구임. 스캔본 OCR과 표·수식·그림 추출도 한다고 함. 긴 문서를 AI에게 먹이기 전에 정리하고 싶은 사람에게 맞음. Python 3.11 이상, 기본은 CPU로 돌아감. 라이선스는 Apache 2.0 기반에 추가 조건이 붙은 MinerU Open Source License임.",
+    "prompt": "GitHub 저장소 opendatalab/MinerU 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 설치는 `pip install uv`, `uv venv .mineru --python 3.12`, 가상환경 켠 뒤 `uv pip install -U \"mineru>=4.0,<5\"`, 실행은 `mineru-kit parse document.pdf -o document.md --tier standard` 임. 모델은 처음 쓸 때 내려받음.",
+    "checked": "2026-12-28"
+  },
+  "sergebulaev/linkedin-skills": {
+    "body": "Claude Code와 Codex에서 쓰는 LinkedIn용 스킬 12개 묶음임. 내 말투로 글·댓글 초안을 쓰고, AI 티 나는 표현을 점검하고, 한 주 콘텐츠를 계획해 줌. 올리기 전엔 항상 내 승인을 받는다고 함. LinkedIn 글쓰기에 시간이 드는 사람에게 맞음. MIT.",
+    "prompt": "GitHub 저장소 sergebulaev/linkedin-skills 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. Claude Code 설치는 README대로 `/plugin marketplace add sergebulaev/linkedin-skills` 후 `/plugin install linkedin-skills@linkedin-skills` 임. 글 게시·데이터 읽기 연동은 선택이고 별도 API 키가 필요함.",
+    "checked": "2026-12-28"
+  },
+  "openai/whisper": {
+    "body": "OpenAI가 공개한 음성 인식 모델임. 여러 언어 받아쓰기, 영어로 번역, 언어 알아맞히기를 하고 명령줄이나 Python에서 씀. 녹음 파일을 글로 바꾸고 싶은 사람에게 맞음. ffmpeg가 꼭 필요하고, 모델 크기에 따라 GPU 메모리 약 1GB에서 10GB가 든다고 함. MIT.",
+    "prompt": "GitHub 저장소 openai/whisper 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 설치는 `pip install -U openai-whisper` 이고 ffmpeg를 먼저 깔아야 함(Mac은 `brew install ffmpeg`, Windows는 `choco install ffmpeg` 또는 `scoop install ffmpeg`).",
+    "checked": "2026-12-28"
+  },
+  "agegr/pi-web": {
+    "body": "pi 코딩 에이전트를 브라우저에서 쓰게 해 주는 로컬 웹 화면임. pi와 같은 설정·세션 파일을 써서 대화를 열어 보고 이어 가고, 모델 설정과 프로젝트 파일 확인도 됨. 터미널보다 화면으로 에이전트를 쓰고 싶은 사람에게 맞음. Node.js 22.19.0 이상, MIT.",
+    "prompt": "GitHub 저장소 agegr/pi-web 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 설치는 `npx @agegr/pi-web@latest` (한 번 실행) 또는 `npm install -g @agegr/pi-web@latest` 후 `pi-web` 임. 기본 주소는 http://127.0.0.1:30141 임.",
+    "checked": "2026-12-28"
+  },
+  "lusor-ai/lusor": {
+    "body": "AI 에이전트나 코드가 진짜 iPhone·Android 앱을 조작하게 해 주는 도구임. 내 폰이나 클라우드 폰에서 화면을 읽고, 앱을 긁어 오고, 정해 둔 동작을 돌린다고 함. 모바일 앱 자동화를 실험하려는 개발자에게 맞음. Node 22.19 이상이 필요하고 일부 패키지는 AGPL-3.0임.",
+    "prompt": "GitHub 저장소 lusor-ai/lusor 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README의 실행은 `npx lusor-ai` 임. Claude Code 연결은 `claude mcp add --transport http lusor https://mcp.lusor.ai/mcp` 라고 나와 있음. 에이전트 실행엔 모델 API 키가 필요한데 내가 직접 넣을 것.",
+    "checked": "2026-12-28"
+  },
+  "Jakubantalik/transitions.dev": {
+    "body": "코딩 에이전트용 UI 움직임 도구 모음임. 코드의 움직임을 0~100점으로 매겨 고칠 점을 제안하는 Motion Agent, 전환 효과 66개 라이브러리(무료 51, Pro 15), 에이전트용 스킬로 이뤄짐. 웹 화면 움직임을 다듬고 싶은 개발자에게 맞음. CLI는 MIT이고 전환 효과는 재배포 제한이 있음.",
+    "prompt": "GitHub 저장소 Jakubantalik/transitions.dev 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 명령은 `npx transitions-agent` (점검), `npx transitions-dev list` (목록), `npx skills add Jakubantalik/transitions.dev` (스킬) 임. Pro는 브라우저 로그인이 필요함.",
+    "checked": "2026-12-28"
   }
 }
