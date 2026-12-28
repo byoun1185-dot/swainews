@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light">
+<title>2026_AI동향.xlsx</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='2' fill='%23fff' stroke='%23667' /%3E%3Cpath d='M1 6h14M1 10.5h14M6 1v14' stroke='%23667' /%3E%3C/svg%3E">
+<style>
+:root{--fs:13px;--line:#e2e2e2;--hd:#f3f3f3;--hdl:#cfcfcf;--acc:#1f7a4d;--txt:#222;--sub:#666}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--txt);font:var(--fs)/1.45 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.tb{display:flex;align-items:center;gap:10px;padding:6px 12px;padding-top:max(6px,env(safe-area-inset-top));background:#f7f7f7;border-bottom:1px solid var(--hdl);font-size:12px}
+.fn{font-weight:700}
+.ro{color:var(--sub);border:1px solid var(--hdl);border-radius:3px;padding:0 5px;font-size:11px}
+.wk{margin-left:auto;display:flex;align-items:center;gap:6px;cursor:pointer;-webkit-user-select:none;user-select:none;min-height:30px}
+.wk input{width:15px;height:15px;margin:0;accent-color:var(--acc)}
+.rib{display:flex;align-items:center;gap:8px;padding:4px 10px;border-bottom:1px solid var(--line);background:#fff;font-size:12px}
+.rib button,.zm button{font:inherit;font-size:12px;color:var(--txt);background:#fff;border:1px solid var(--hdl);border-radius:3px;padding:3px 9px;cursor:pointer;min-height:28px}
+.rib button[aria-pressed=true]{background:#e3efe8;border-color:var(--acc);color:var(--acc)}
+.rib .sh{margin-left:auto;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx{display:flex;align-items:stretch;border-bottom:1px solid var(--hdl);font-size:12px;min-height:28px}
+.ref{flex:none;width:64px;padding:5px 8px;border-right:1px solid var(--hdl);color:var(--sub)}
+.fxi{flex:none;padding:5px 9px;border-right:1px solid var(--line);color:#999;font-style:italic;font-family:Georgia,serif}
+.fxv{flex:1;padding:5px 8px;max-height:6.5em;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.gw{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}
+.g{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;min-width:620px}
+.c0{width:40px}.ca{width:110px}.cc{width:150px}
+.g th,.g td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 7px;text-align:left;vertical-align:top;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g thead th{position:sticky;top:0;z-index:2;background:var(--hd);border-color:var(--hdl);font-weight:400;color:#555;text-align:center;height:22px;padding:2px 4px}
+.g thead tr.hd th{top:22px;text-align:left;font-weight:700;color:var(--txt);background:#fafafa;padding:3px 7px}
+.g thead tr.hd th:first-child,.g thead th.cn{text-align:center;color:#555;font-weight:400}
+.g tbody th{position:sticky;left:0;z-index:1;background:var(--hd);border-color:var(--hdl);color:#555;font-weight:400;text-align:center;padding:3px 2px}
+.g thead th:first-child{left:0;z-index:3}
+.g td:first-child{color:#444}
+html.wrap .g td,.g tr.open td{white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+.g td{cursor:cell}
+.g tr.sec td{font-weight:700;background:#f4f8f5}
+.g tr.meta td:first-child{font-weight:700}
+.g tr.sub td,.g tr.note td:nth-child(3){color:var(--sub)}
+.g tr.num td:nth-child(3){font-variant-numeric:tabular-nums}
+.g tr.gap td{height:1.45em}
+.g td[data-copy]{cursor:copy;background:#fbfbf6}
+.g td[data-copy] .pt{font-weight:700}
+.g td a{color:#1a5fb4;text-decoration:none}.g td a:hover{text-decoration:underline}
+.g td.sel{outline:2px solid var(--acc);outline-offset:-2px}
+.g tr.selrow th{background:#dbe9e1;color:var(--acc);font-weight:700}
+.g strong{font-weight:700}
+.ft{border-top:1px solid var(--hdl);background:#f7f7f7;padding-bottom:env(safe-area-inset-bottom)}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line)}
+.tabs a{flex:none;padding:6px 14px;font-size:12px;color:#444;text-decoration:none;border-right:1px solid var(--line);white-space:nowrap}
+.tabs a:hover{background:#eee}
+.tabs a.on{background:#fff;color:var(--acc);font-weight:700;box-shadow:inset 0 -2px 0 var(--acc)}
+.tabs .pin{position:sticky;left:0;z-index:1;flex:none;display:flex;background:#f7f7f7;border-right:2px solid var(--hdl);box-shadow:4px 0 6px -4px rgba(0,0,0,.18)}
+.tabs .pin a.on{background:#fff}
+.sb{display:flex;align-items:center;justify-content:space-between;padding:2px 10px;font-size:11px;color:var(--sub);min-height:28px}
+.zm{display:flex;align-items:center;gap:6px}.zm button{padding:0 8px;min-height:24px}.zm b{font-weight:400;min-width:3em;text-align:center}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+@media (max-width:699px){.g{min-width:0}.c0{width:30px}.ca{width:66px}.cc{width:70px}.g th,.g td{padding:3px 5px}.ref{width:48px}.rib .sh{max-width:50vw}}
+</style>
+<script>try{var z=localStorage.getItem('swai.wrap');if(z==='1'||(z===null&&innerWidth<700))document.documentElement.classList.add('wrap');
+var f=localStorage.getItem('swai.zoom');if(f)document.documentElement.style.setProperty('--fs',f+'px');}catch(e){}</script>
+</head><body>
+<div class="app">
+<header class="tb"><span class="fn">2026_AI동향.xlsx</span><span class="ro">읽기 전용</span>
+<label class="wk" title="체크를 풀면 원래 화면으로"><input type="checkbox" id="vwork" checked> 회사 모드</label></header>
+<div class="rib"><button type="button" id="bwrap" aria-pressed="false">자동 줄 바꿈</button><span class="sh">일간 12월 29일 (화)</span></div>
+<div class="fx"><span class="ref" id="ref">B2</span><span class="fxi">fx</span><div class="fxv" id="fxv"></div></div>
+<div class="gw" id="gw"><table class="g"><colgroup><col class="c0"><col class="ca"><col class="cb"><col class="cc"></colgroup>
+<thead><tr><th class="cn"></th><th>A</th><th>B</th><th>C</th></tr>
+<tr class="hd"><th>1</th><th>구분</th><th>내용</th><th>출처</th></tr></thead>
+<tbody><tr class="meta"><th>2</th><td>호</td><td>일간 · 12월 29일 (화)</td><td></td></tr><tr class="meta"><th>3</th><td>주제</td><td>Google, Gemini의 암호 해독 용도 막는 안전장치 도입, 정책 뉴스 정리 꿀팁</td><td></td></tr><tr class="meta"><th>4</th><td>요약</td><td>화요일 아침임. 큰 소식은 하나, Google DeepMind가 Gemini를 암호 해독에 못 쓰게 하는 안전장치를 넣기 시작했다고 함. 조용한 날이라 오늘은 정책 뉴스 내 일에 맞게 정리시키는 꿀팁을 챙겨 옴</td><td></td></tr><tr class="gap"><th>5</th><td></td><td></td><td></td></tr><tr class="sec"><th>6</th><td>정책</td><td>1. Google, Gemini로 암호 깨는 것 막는 안전장치 넣기 시작함</td><td></td></tr><tr class="sub"><th>7</th><td></td><td>Yahoo Finance 12월 28일 기사 기준, Google DeepMind 발표는 일요일(12월 27일)</td><td></td></tr><tr><th>8</th><td>내용</td><td>Google DeepMind가 Gemini 모델을 널리 쓰는 암호를 깨는 데 쓰지 못하게 하는 안전장치를 넣기 시작했다고 함. 기사 기준으로 Gemini Carbon과 Neon에 먼저 적용되고, 미국 정부와 논의한 뒤라고 함.</td><td></td></tr><tr><th>9</th><td>내용</td><td>방어용 사이버보안 작업은 계속 지원한다고 함. DeepMind는 &quot;The use of AI in cryptanalysis is rapidly accelerating the risk of breaking widely used cryptography.&quot;라고 밝혔다고 함.</td><td></td></tr><tr><th>10</th><td>목록</td><td>Anthropic은 12월 8일에 Claude를 비슷한 용도로 못 쓰게 금지했다고 함.</td><td></td></tr><tr><th>11</th><td></td><td>OpenAI는 12월 17일에 같은 방향으로 따라갔다고 함.</td><td></td></tr><tr><th>12</th><td></td><td>기사에 따르면 두 회사가 미공개 모델을 시험하다 기존 암호의 약한 곳을 찾았지만, 지금 당장 대중에게 위협은 아니라고 함.</td><td></td></tr><tr><th>13</th><td>단서</td><td>다른 보도는 막는 범위를 직접 해독, 보안 수학 가정 약화, 계산 난이도 차이 좁히기 세 가지로 정리함. 둘 다 언론 기사 기준이고 DeepMind 원문은 열어 보지 못했음.</td><td></td></tr><tr><th>14</th><td></td><td>Google도 불필요한 거절이 생길 수 있다고 인정하고 계속 고치겠다고 했다고 함.</td><td></td></tr><tr><th>15</th><td></td><td>공동 성명에 서명한 회사는 기사마다 다르게 나와서 확인 안 됨.</td><td></td></tr><tr class="src"><th>16</th><td>출처</td><td>Yahoo Finance: Google follows Anthropic in blocking AI from breaking widely used cryptography</td><td><a href="https://finance.yahoo.com/technology/article/google-follows-anthropic-in-blocking-ai-from-breaking-widely-used-cryptography-141222884.html" target="_blank" rel="noopener noreferrer">finance.yahoo.com</a></td></tr><tr class="src"><th>17</th><td>출처</td><td>Longbridge: Three AI Giants Block Cryptography Cracking</td><td><a href="https://longbridge.com/en/news/309837873" target="_blank" rel="noopener noreferrer">longbridge.com</a></td></tr><tr class="gap"><th>18</th><td></td><td></td><td></td></tr><tr class="sec"><th>19</th><td>활용</td><td>2. 정책 뉴스 터지면, Claude한테 &#x27;내 일에 뭐가 달라지나&#x27; 시키기</td><td></td></tr><tr class="sub"><th>20</th><td></td><td>위 소식처럼 규칙 바뀐 날 쓰는 습관</td><td></td></tr><tr><th>21</th><td>내용</td><td>AI 회사들 이용 규칙이 바뀌는 날은 기사만 읽으면 내 일에 뭐가 달라지는지 감이 안 옴. 기사 링크나 본문을 붙여 주고 내 상황에 맞게 풀어 달라고 하면 순삭임. 이건 위 소식을 바탕으로 정리한 활용법임.</td><td></td></tr><tr><th>22</th><td>정리 순서 1</td><td>1. 기사 본문 붙이기 — 링크만 말고 본문을 붙이면 Claude가 있는 내용만 보고 정리함.</td><td></td></tr><tr><th>23</th><td>정리 순서 2</td><td>2. 내 상황 한 줄 — 어떤 일을 하는지, 어떤 AI를 쓰는지 한 줄로 적음.</td><td></td></tr><tr><th>24</th><td>정리 순서 3</td><td>3. 사실과 추측 나누기 — 기사에 있는 것과 없는 것을 따로 달라고 함.</td><td></td></tr><tr><th>25</th><td>정리 순서 4</td><td>4. 할 일만 뽑기 — 내가 확인할 약관·설정만 체크리스트로 받음.</td><td></td></tr><tr class="note"><th>26</th><td>참고</td><td>Claude는 기사에 없는 내용을 알 수 없고, 약관의 실제 문구는 공식 페이지에서 직접 확인해야 함.</td><td></td></tr><tr class="copy"><th>27</th><td>프롬프트</td><td data-copy="아래 기사 본문을 읽고, 기사에 적힌 사실만 3줄로 요약해 줘. 그다음 나는 [내 일: 예) 회사에서 문서 요약에 Gemini를 씀] 이야. 내 일에 영향이 있을 수 있는 점을, 기사에 근거가 있는 것과 추측인 것으로 나눠서 알려 줘.
+
+[기사 본문]" title="누르면 복사"><span class="pt">정책 뉴스 내 일에 맞게 풀기</span> 아래 기사 본문을 읽고, 기사에 적힌 사실만 3줄로 요약해 줘. 그다음 나는 [내 일: 예) 회사에서 문서 요약에 Gemini를 씀] 이야. 내 일에 영향이 있을 수 있는 점을, 기사에 근거가 있는 것과 추측인 것으로 나눠서 알려 줘.
+
+[기사 본문]</td><td></td></tr><tr class="copy"><th>28</th><td>프롬프트</td><td data-copy="위 내용에서 내가 직접 공식 약관이나 설정 페이지에서 확인해야 할 항목만 체크리스트로 만들어 줘. 확실하지 않은 건 &quot;확인 필요&quot;라고 써 줘." title="누르면 복사"><span class="pt">확인할 약관 체크리스트</span> 위 내용에서 내가 직접 공식 약관이나 설정 페이지에서 확인해야 할 항목만 체크리스트로 만들어 줘. 확실하지 않은 건 &quot;확인 필요&quot;라고 써 줘.</td><td></td></tr><tr class="src"><th>29</th><td>출처</td><td>Yahoo Finance: Google follows Anthropic in blocking AI from breaking widely used cryptography</td><td><a href="https://finance.yahoo.com/technology/article/google-follows-anthropic-in-blocking-ai-from-breaking-widely-used-cryptography-141222884.html" target="_blank" rel="noopener noreferrer">finance.yahoo.com</a></td></tr></tbody></table></div>
+<footer class="ft"><nav class="tabs" aria-label="시트"><span class="pin"><a href="github.html">GitHub</a><a href="list.html">목록</a></span><a href="./" class="on" aria-current="page">12-29</a><a href="d-2026-12-28.html">12-28</a><a href="d-2026-12-27.html">12-27</a><a href="d-2026-12-26.html">12-26</a><a href="d-2026-12-25.html">12-25</a><a href="d-2026-12-24.html">12-24</a><a href="d-2026-12-23.html">12-23</a><a href="d-2026-12-22.html">12-22</a><a href="d-2026-12-21.html">12-21</a><a href="d-2026-12-18.html">12-18</a><a href="w-2026-12-21.html">주간 12-21</a><a href="w-2026-12-14.html">주간 12-14</a><a href="w-2026-12-07.html">주간 12-07</a></nav>
+<div class="sb"><span id="st">준비</span><span class="zm"><button type="button" id="zo" aria-label="글자 작게">−</button><b id="zv">100%</b><button type="button" id="zi" aria-label="글자 크게">+</button></span></div></footer>
+</div>
+<script>
+(function(){
+var H=document.documentElement,gw=document.getElementById('gw'),ref=document.getElementById('ref'),fxv=document.getElementById('fxv'),st=document.getElementById('st');
+var bw=document.getElementById('bwrap'),cur=null,tm=0;
+function say(t){st.textContent=t;clearTimeout(tm);tm=setTimeout(function(){st.textContent='준비';},2200);}
+function sync(){bw.setAttribute('aria-pressed',H.classList.contains('wrap')?'true':'false');}
+sync();
+bw.addEventListener('click',function(){H.classList.toggle('wrap');sync();try{localStorage.setItem('swai.wrap',H.classList.contains('wrap')?'1':'0');}catch(e){}});
+function pick(td,scroll){
+  if(cur){cur.classList.remove('sel');cur.parentNode.classList.remove('selrow');}
+  cur=td;td.classList.add('sel');td.parentNode.classList.add('selrow');
+  ref.textContent='ABC'.charAt(td.cellIndex-1)+td.parentNode.firstChild.textContent;
+  fxv.textContent=td.getAttribute('data-copy')||td.textContent;
+  if(scroll)td.scrollIntoView({block:'nearest'});
+}
+function copy(t){
+  function ok(){say('복사했음 · 붙여넣기 하면 됨');}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){old(t)&&ok();});}
+  else if(old(t))ok();
+}
+function old(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+  var r=false;try{r=document.execCommand('copy');}catch(e){}a.remove();return r;}
+gw.addEventListener('click',function(e){
+  var td=e.target.closest('td');if(!td||e.target.closest('a'))return;
+  var again=td===cur;pick(td);
+  if(td.hasAttribute('data-copy')){copy(td.getAttribute('data-copy'));}
+  if(!H.classList.contains('wrap')){if(again)td.parentNode.classList.toggle('open');else if(td.scrollWidth>td.clientWidth)td.parentNode.classList.add('open');}
+});
+document.addEventListener('keydown',function(e){
+  if(!cur||e.altKey||e.ctrlKey||e.metaKey)return;
+  var tr=cur.parentNode,i=cur.cellIndex,n=null;
+  if(e.key==='ArrowDown'){n=tr.nextElementSibling;n=n&&n.cells[i];}
+  else if(e.key==='ArrowUp'){n=tr.previousElementSibling;n=n&&n.cells[i];}
+  else if(e.key==='ArrowRight'&&i<3)n=tr.cells[i+1];
+  else if(e.key==='ArrowLeft'&&i>1)n=tr.cells[i-1];
+  else if(e.key==='Enter'){tr.classList.toggle('open');e.preventDefault();return;}
+  if(n){pick(n,true);e.preventDefault();}
+});
+var fs=parseFloat(getComputedStyle(H).getPropertyValue('--fs'))||13,zv=document.getElementById('zv');
+function zoom(d){fs=Math.max(11,Math.min(18,fs+d));H.style.setProperty('--fs',fs+'px');zv.textContent=Math.round(fs/13*100)+'%';try{localStorage.setItem('swai.zoom',fs);}catch(e){}}
+zoom(0);
+document.getElementById('zo').addEventListener('click',function(){zoom(-1);});
+document.getElementById('zi').addEventListener('click',function(){zoom(1);});
+var c=document.getElementById('vwork');
+c.addEventListener('change',function(){if(c.checked)return;
+  var cl=false;try{localStorage.removeItem('swai.work');cl=localStorage.getItem('swai.classic')==='1';}catch(e){}
+  location.href=cl?'../classic.html':'../?3d';});
+addEventListener('pageshow',function(){c.checked=true;});
+var first=document.querySelector('.g tbody td:nth-child(3)');if(first)pick(first);
+})();
+</script>
+</body></html>

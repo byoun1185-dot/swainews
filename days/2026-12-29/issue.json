@@ -1,0 +1,122 @@
+{
+  "type": "daily",
+  "date": "2026-12-29",
+  "covers": "12/28",
+  "label": "12월 29일 (화)",
+  "theme": "Google, Gemini의 암호 해독 용도 막는 안전장치 도입, 정책 뉴스 정리 꿀팁",
+  "intro": "화요일 아침임. 큰 소식은 하나, Google DeepMind가 Gemini를 암호 해독에 못 쓰게 하는 안전장치를 넣기 시작했다고 함. 조용한 날이라 오늘은 정책 뉴스 내 일에 맞게 정리시키는 꿀팁을 챙겨 옴 ☕",
+  "sections": [
+    {
+      "id": "t01",
+      "tag": "정책",
+      "title": "Google, Gemini로 암호 깨는 것 막는 안전장치 넣기 시작함",
+      "subtitle": "Yahoo Finance 12월 28일 기사 기준, Google DeepMind 발표는 일요일(12월 27일)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Google DeepMind가 Gemini 모델을 널리 쓰는 암호를 깨는 데 쓰지 못하게 하는 안전장치를 넣기 시작했다고 함. 기사 기준으로 Gemini Carbon과 Neon에 먼저 적용되고, 미국 정부와 논의한 뒤라고 함."
+        },
+        {
+          "type": "text",
+          "text": "방어용 사이버보안 작업은 계속 지원한다고 함. DeepMind는 \"The use of AI in cryptanalysis is rapidly accelerating the risk of breaking widely used cryptography.\"라고 밝혔다고 함."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Anthropic은 12월 8일에 Claude를 비슷한 용도로 못 쓰게 금지했다고 함.",
+            "OpenAI는 12월 17일에 같은 방향으로 따라갔다고 함.",
+            "기사에 따르면 두 회사가 미공개 모델을 시험하다 기존 암호의 약한 곳을 찾았지만, 지금 당장 대중에게 위협은 아니라고 함."
+          ]
+        },
+        {
+          "type": "limits",
+          "title": "단서",
+          "items": [
+            "다른 보도는 막는 범위를 직접 해독, 보안 수학 가정 약화, 계산 난이도 차이 좁히기 세 가지로 정리함. 둘 다 언론 기사 기준이고 DeepMind 원문은 열어 보지 못했음.",
+            "Google도 불필요한 거절이 생길 수 있다고 인정하고 계속 고치겠다고 했다고 함.",
+            "공동 성명에 서명한 회사는 기사마다 다르게 나와서 확인 안 됨."
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "Yahoo Finance: Google follows Anthropic in blocking AI from breaking widely used cryptography",
+              "url": "https://finance.yahoo.com/technology/article/google-follows-anthropic-in-blocking-ai-from-breaking-widely-used-cryptography-141222884.html"
+            },
+            {
+              "title": "Longbridge: Three AI Giants Block Cryptography Cracking",
+              "url": "https://longbridge.com/en/news/309837873"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "tag": "활용",
+      "title": "정책 뉴스 터지면, Claude한테 '내 일에 뭐가 달라지나' 시키기",
+      "subtitle": "위 소식처럼 규칙 바뀐 날 쓰는 습관",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "AI 회사들 이용 규칙이 바뀌는 날은 기사만 읽으면 내 일에 뭐가 달라지는지 감이 안 옴. 기사 링크나 본문을 붙여 주고 내 상황에 맞게 풀어 달라고 하면 순삭임. 이건 위 소식을 바탕으로 정리한 활용법임."
+        },
+        {
+          "type": "steps",
+          "title": "정리 순서",
+          "items": [
+            {
+              "title": "1. 기사 본문 붙이기",
+              "body": "링크만 말고 본문을 붙이면 Claude가 있는 내용만 보고 정리함."
+            },
+            {
+              "title": "2. 내 상황 한 줄",
+              "body": "어떤 일을 하는지, 어떤 AI를 쓰는지 한 줄로 적음."
+            },
+            {
+              "title": "3. 사실과 추측 나누기",
+              "body": "기사에 있는 것과 없는 것을 따로 달라고 함."
+            },
+            {
+              "title": "4. 할 일만 뽑기",
+              "body": "내가 확인할 약관·설정만 체크리스트로 받음."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Claude는 기사에 없는 내용을 알 수 없고, 약관의 실제 문구는 공식 페이지에서 직접 확인해야 함."
+        },
+        {
+          "type": "prompts",
+          "items": [
+            {
+              "title": "정책 뉴스 내 일에 맞게 풀기",
+              "text": "아래 기사 본문을 읽고, 기사에 적힌 사실만 3줄로 요약해 줘. 그다음 나는 [내 일: 예) 회사에서 문서 요약에 Gemini를 씀] 이야. 내 일에 영향이 있을 수 있는 점을, 기사에 근거가 있는 것과 추측인 것으로 나눠서 알려 줘.\n\n[기사 본문]"
+            },
+            {
+              "title": "확인할 약관 체크리스트",
+              "text": "위 내용에서 내가 직접 공식 약관이나 설정 페이지에서 확인해야 할 항목만 체크리스트로 만들어 줘. 확실하지 않은 건 \"확인 필요\"라고 써 줘."
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "Yahoo Finance: Google follows Anthropic in blocking AI from breaking widely used cryptography",
+              "url": "https://finance.yahoo.com/technology/article/google-follows-anthropic-in-blocking-ai-from-breaking-widely-used-cryptography-141222884.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updated": "2026-12-29T07:00:00+09:00",
+  "voice": {
+    "sign": "아침임, 오늘 Gemini 암호 해독 제한",
+    "cat": "안녕냥, 암호 정책 책 한 권 왔다냥 📕",
+    "outro": "오늘도 완독 아자스, 내일 아침 7시에 또 입고함 👋"
+  }
+}

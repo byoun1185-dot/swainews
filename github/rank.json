@@ -1,129 +1,125 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "daily": {
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "items": [
       {
         "name": "Panniantong/Agent-Reach",
-        "value": "1,925★"
+        "value": "2,228★"
       },
       {
         "name": "Thysrael/Horizon",
-        "value": "1,578★"
-      },
-      {
-        "name": "opendatalab/MinerU",
-        "value": "962★"
+        "value": "1,851★"
       },
       {
         "name": "0x0funky/agent-sprite-forge",
-        "value": "770★"
+        "value": "1,490★"
       },
       {
-        "name": "sergebulaev/linkedin-skills",
-        "value": "679★"
-      },
-      {
-        "name": "google-gemini/demolab",
-        "value": "505★"
-      },
-      {
-        "name": "openai/whisper",
-        "value": "249★"
-      },
-      {
-        "name": "agegr/pi-web",
-        "value": "196★"
+        "name": "opendatalab/MinerU",
+        "value": "1,076★"
       },
       {
         "name": "lusor-ai/lusor",
-        "value": "46★"
+        "value": "922★"
+      },
+      {
+        "name": "sergebulaev/linkedin-skills",
+        "value": "911★"
+      },
+      {
+        "name": "thisnick/agent-wechat",
+        "value": "873★"
       }
     ]
   },
   "weekly": {
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "items": [
       {
         "name": "Leonxlnx/cinetic",
-        "value": "8,807★"
+        "value": "8,024★"
       },
       {
-        "name": "google/GNM",
-        "value": "7,764★"
+        "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "value": "7,935★"
       },
       {
         "name": "kalil0321/reverse-api-engineer",
-        "value": "6,164★"
+        "value": "7,331★"
       },
       {
-        "name": "fastrepl/anarlog",
-        "value": "3,827★"
-      },
-      {
-        "name": "HKUDS/Vibe-Trading",
-        "value": "3,586★"
+        "name": "google/GNM",
+        "value": "6,797★"
       },
       {
         "name": "Thysrael/Horizon",
-        "value": "2,691★"
+        "value": "4,365★"
+      },
+      {
+        "name": "fastrepl/anarlog",
+        "value": "3,474★"
+      },
+      {
+        "name": "HKUDS/Vibe-Trading",
+        "value": "3,217★"
       },
       {
         "name": "deepseek-ai/3FS",
-        "value": "2,021★"
+        "value": "2,004★"
       },
       {
-        "name": "mlflow/mlflow",
-        "value": "1,207★"
+        "name": "0x0funky/agent-sprite-forge",
+        "value": "1,780★"
       },
       {
         "name": "Jakubantalik/transitions.dev",
-        "value": "1,165★"
+        "value": "1,326★"
       }
     ]
   },
   "monthly": {
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "items": [
       {
         "name": "stablyai/orca",
-        "value": "76,151★"
+        "value": "75,708★"
       },
       {
         "name": "ccch1mneyyy/dsh-Go",
-        "value": "48,794★"
+        "value": "50,250★"
       },
       {
         "name": "mvanhorn/last30days-skill",
-        "value": "12,685★"
+        "value": "12,262★"
       },
       {
         "name": "thesysdev/openui",
-        "value": "10,996★"
+        "value": "11,767★"
       },
       {
         "name": "mksglu/context-mode",
-        "value": "10,371★"
-      },
-      {
-        "name": "cursor/plugins",
-        "value": "8,366★"
+        "value": "10,519★"
       },
       {
         "name": "langbot-app/LangBot",
-        "value": "8,146★"
+        "value": "8,307★"
+      },
+      {
+        "name": "cursor/plugins",
+        "value": "8,280★"
       },
       {
         "name": "jesdga95/basalt",
-        "value": "8,035★"
+        "value": "8,194★"
       },
       {
         "name": "shanraisshan/claude-code-best-practice",
-        "value": "6,823★"
+        "value": "7,088★"
       },
       {
         "name": "MengTo/Skills",
-        "value": "5,835★"
+        "value": "5,889★"
       }
     ]
   },

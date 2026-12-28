@@ -413,5 +413,10 @@
     "body": "코딩 에이전트용 UI 움직임 도구 모음임. 코드의 움직임을 0~100점으로 매겨 고칠 점을 제안하는 Motion Agent, 전환 효과 66개 라이브러리(무료 51, Pro 15), 에이전트용 스킬로 이뤄짐. 웹 화면 움직임을 다듬고 싶은 개발자에게 맞음. CLI는 MIT이고 전환 효과는 재배포 제한이 있음.",
     "prompt": "GitHub 저장소 Jakubantalik/transitions.dev 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 명령은 `npx transitions-agent` (점검), `npx transitions-dev list` (목록), `npx skills add Jakubantalik/transitions.dev` (스킬) 임. Pro는 브라우저 로그인이 필요함.",
     "checked": "2026-12-28"
+  },
+  "thisnick/agent-wechat": {
+    "body": "WeChat을 터미널과 API로 다루게 해 주는 오픈소스 클라이언트임. 데스크톱 클라이언트, wx 명령줄 도구, HTTP/WebSocket API, AI 에이전트용 OpenClaw 플러그인으로 이뤄짐. 에이전트에 메신저를 붙여 보고 싶은 개발자에게 맞음. 라이선스는 MIT임.",
+    "prompt": "GitHub 저장소 thisnick/agent-wechat 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 명령은 `npm install -g --allow-scripts=@agent-wechat/cli @agent-wechat/cli` 후 `wx serve`, OpenClaw 플러그인은 `openclaw plugins install @agent-wechat/agent-wechat` 임. 데스크톱 설치 파일은 GitHub Releases에서 받음.",
+    "checked": "2026-12-29"
   }
 }
