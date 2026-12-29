@@ -1,0 +1,159 @@
+{
+  "type": "daily",
+  "date": "2026-12-30",
+  "covers": "12/29",
+  "label": "12월 30일 (수)",
+  "theme": "Claude Desktop 사기 방지 테스트 종료, Kakao Hats 베타 시작",
+  "intro": "수요일 아침임. Anthropic이 Claude Desktop의 사기 방지 테스트를 끝낸다고 했고, Kakao는 KakaoTalk 안 AI 에이전트 Hats 비공개 베타를 열었음. 활용 꿀팁은 약관 읽기 순삭 방법임 ☕",
+  "sections": [
+    {
+      "id": "t01",
+      "tag": "Anthropic",
+      "title": "Anthropic, Claude Desktop '사기 방지 테스트' 끝낸다고 함",
+      "subtitle": "Yahoo Finance 기사 기준, 12월 29일(미국 시간 화요일) 발표",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Anthropic이 Claude Desktop 앱에서 돌리던 '사기 방지 테스트(fraud prevention test)'를 끝낸다고 밝혔음. 앞으로 비슷한 테스트는 더 투명하게 알릴 방법을 찾겠다고 함."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Anthropic 설명으로는 사용자의 하드웨어, 네트워크, 지역, 보안 설정 정보를 모았다고 함.",
+            "12월 15일에 시작했고, 가짜 계정 대량 생성 같은 계정 악용이 늘어서 넣었다고 함.",
+            "Free, Pro, Max, Ultra 계정의 10% 미만에서 돌았고, Enterprise와 Team에는 안 돌았다고 함."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "주말에 사용자들이 코드를 찾아내면서 논란이 됐음. 보도로는 키 입력 수와 마우스 움직임도 추적했다고 함. Anthropic 직원 Addy Osmani는 채팅 내용은 읽지 않았다고 했고, 코드가 필요한 것보다 넓었다며 사과했다고 함."
+        },
+        {
+          "type": "limits",
+          "title": "단서",
+          "items": [
+            "기사 한 곳 기준이고 Anthropic 공식 글은 열어 보지 못해서 확인 안 됨.",
+            "수집 항목 전체 범위는 기사 설명 이상으로는 확인 안 됨."
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "Yahoo Finance: Anthropic axes Claude desktop 'fraud prevention test' amid privacy criticism",
+              "url": "https://finance.yahoo.com/technology/article/anthropic-axes-claude-desktop-fraud-prevention-test-amid-privacy-criticism-175927406.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "tag": "국내",
+      "title": "Kakao, KakaoTalk 안 AI 에이전트 Hats 비공개 베타 시작함",
+      "subtitle": "jkn 기사 기준, 12월 29일 시작",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kakao가 12월 29일에 개인 AI 에이전트 Hats의 비공개 베타를 시작했다고 함. 기사 제목엔 Hatz로 나옴. Kakao가 고른 소수 사용자부터 차례로 열어 준다고 함."
+        },
+        {
+          "type": "list",
+          "items": [
+            "별도 앱 없이 KakaoTalk 화면에서 두 손가락으로 아래로 쓸어서 부름.",
+            "음성이나 글로 시키면 메시지 작성·전송, 안 읽은 메시지 요약, 채팅방 찾기, 일정 관리를 해 줌.",
+            "글자 크기·알림 설정 바꾸기, 선물 추천, Kakao Pay 송금도 지원한다고 함.",
+            "대화 맥락을 보고 일정·상품·장소를 먼저 제안하는 기능은 계획 단계라고 함."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "정식 출시는 내년 상반기가 목표라고 함. 기존 Kanana in KakaoTalk은 단계적으로 Hats에 합쳐진다고 함."
+        },
+        {
+          "type": "limits",
+          "title": "단서",
+          "items": [
+            "기사에는 개인정보·안전장치 설명이 없어서 확인 안 됨.",
+            "언론 기사 한 곳 기준, Kakao 공식 글은 열어 보지 못했음."
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "JKN: Kakao Hatz personal AI agent closed beta",
+              "url": "https://news.jkn.co.kr/editions/english/post/1207032"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "tag": "활용",
+      "title": "AI 앱이 뭘 모으는지, Claude한테 약관 보여 주고 물어보기",
+      "subtitle": "Claude Desktop 테스트 논란 보고 챙기는 꿀팁",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "앱이 내 기기에서 뭘 수집하는지는 개인정보 처리방침에 적혀 있는데, 길어서 안 읽게 됨. 본문을 Claude에게 붙여 주고 항목별로 정리시키면 순삭임. 위 소식을 바탕으로 정리한 활용법임."
+        },
+        {
+          "type": "steps",
+          "title": "점검 순서",
+          "items": [
+            {
+              "title": "1. 방침 본문 붙이기",
+              "body": "공식 개인정보 처리방침 본문을 그대로 붙임. 링크만 주면 못 읽을 수 있음."
+            },
+            {
+              "title": "2. 항목별 표 요청",
+              "body": "수집 항목, 목적, 보관 기간을 표로 받음."
+            },
+            {
+              "title": "3. 끌 수 있는 것 찾기",
+              "body": "설정에서 끌 수 있는 항목만 따로 뽑아 달라고 함."
+            },
+            {
+              "title": "4. 애매한 문구 표시",
+              "body": "뜻이 넓거나 애매한 문장은 따로 표시시킴."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Claude는 붙여 준 글만 보고 정리함. 실제 앱이 그대로 동작하는지는 확인할 수 없으니 설정 화면은 직접 확인해야 함."
+        },
+        {
+          "type": "prompts",
+          "items": [
+            {
+              "title": "수집 항목 표로 정리",
+              "text": "아래는 내가 쓰는 앱의 개인정보 처리방침이야. 수집하는 정보를 항목, 수집 목적, 보관 기간 표로 정리해 줘. 글에 없는 내용은 \"글에 없음\"이라고 써 줘.\n\n[방침 본문]"
+            },
+            {
+              "title": "애매한 문구 찾기",
+              "text": "같은 글에서 뜻이 넓거나 애매해서 해석이 갈릴 수 있는 문장을 골라 줘. 각각 왜 애매한지 한 줄로 설명하고, 내가 앱 설정에서 확인할 것을 체크리스트로 만들어 줘."
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "Yahoo Finance: Anthropic axes Claude desktop 'fraud prevention test' amid privacy criticism",
+              "url": "https://finance.yahoo.com/technology/article/anthropic-axes-claude-desktop-fraud-prevention-test-amid-privacy-criticism-175927406.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updated": "2026-12-30T07:00:00+09:00",
+  "voice": {
+    "sign": "어서오삼, 오늘 Desktop 테스트 끝",
+    "cat": "안녕냥, 카톡 속 AI 책 왔다냥 📕",
+    "outro": "오늘도 완독 아자스, 내일 아침 7시에 또 입고함 👋"
+  }
+}

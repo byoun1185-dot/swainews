@@ -418,5 +418,15 @@
     "body": "WeChat을 터미널과 API로 다루게 해 주는 오픈소스 클라이언트임. 데스크톱 클라이언트, wx 명령줄 도구, HTTP/WebSocket API, AI 에이전트용 OpenClaw 플러그인으로 이뤄짐. 에이전트에 메신저를 붙여 보고 싶은 개발자에게 맞음. 라이선스는 MIT임.",
     "prompt": "GitHub 저장소 thisnick/agent-wechat 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 명령은 `npm install -g --allow-scripts=@agent-wechat/cli @agent-wechat/cli` 후 `wx serve`, OpenClaw 플러그인은 `openclaw plugins install @agent-wechat/agent-wechat` 임. 데스크톱 설치 파일은 GitHub Releases에서 받음.",
     "checked": "2026-12-29"
+  },
+  "infiniflow/ragflow": {
+    "body": "문서를 읽고 질문에 답해 주는 RAG 엔진임. Word·PPT·Excel·PDF·스캔본 같은 복잡한 파일에서 내용을 뽑고, 답에 출처를 달아 줌. 회사 문서로 질문 답변 봇을 만들려는 사람에게 맞음. Apache-2.0 라이선스이고 Docker로 설치하며 권장 사양이 큰 편임(CPU 4코어, RAM 16GB, 디스크 50GB).",
+    "prompt": "GitHub 저장소 infiniflow/ragflow 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 기준으로 Docker와 Docker Compose 버전 조건, 필요한 사양도 먼저 확인해 줘.",
+    "checked": "2026-12-30"
+  },
+  "shinyobjectz/raea": {
+    "body": "React·TypeScript로 영상, 모션 그래픽, 3D 장면, 게임을 만드는 렌더링 엔진임. AI 에이전트가 짠 코드를 내 GPU로 그려 주고, 에이전트가 결과 프레임을 보고 스스로 고칠 수 있음. 라이선스는 FSL-1.1-ALv2라 경쟁 제품 만드는 용도만 빼고 쓸 수 있고, 2년 뒤 Apache-2.0으로 바뀜.",
+    "prompt": "GitHub 저장소 shinyobjectz/raea 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에 나온 설치 스크립트는 실행 전에 내용을 먼저 읽고 설명해 줘. 그리고 DirectX 12 또는 Vulkan GPU 드라이버 조건도 확인해 줘.",
+    "checked": "2026-12-30"
   }
 }
