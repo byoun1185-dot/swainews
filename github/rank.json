@@ -1,133 +1,133 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "daily": {
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "items": [
       {
+        "name": "cursor/plugins",
+        "value": "2,631★"
+      },
+      {
         "name": "0x0funky/agent-sprite-forge",
-        "value": "2,028★"
-      },
-      {
-        "name": "thisnick/agent-wechat",
-        "value": "1,875★"
-      },
-      {
-        "name": "Panniantong/Agent-Reach",
-        "value": "1,682★"
-      },
-      {
-        "name": "Thysrael/Horizon",
-        "value": "1,223★"
+        "value": "2,252★"
       },
       {
         "name": "mattpocock/skills",
-        "value": "1,073★"
+        "value": "1,703★"
       },
       {
         "name": "pbakaus/impeccable",
-        "value": "528★"
+        "value": "1,077★"
+      },
+      {
+        "name": "thisnick/agent-wechat",
+        "value": "978★"
       },
       {
         "name": "NousResearch/hermes-agent",
-        "value": "365★"
+        "value": "779★"
       },
       {
         "name": "infiniflow/ragflow",
-        "value": "273★"
+        "value": "626★"
       },
       {
-        "name": "shinyobjectz/raea",
-        "value": "222★"
+        "name": "obra/superpowers",
+        "value": "584★"
+      },
+      {
+        "name": "firecrawl/firecrawl",
+        "value": "504★"
+      },
+      {
+        "name": "opendatalab/MinerU",
+        "value": "487★"
       }
     ]
   },
   "weekly": {
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "items": [
       {
         "name": "nextlevelbuilder/ui-ux-pro-max-skill",
-        "value": "8,272★"
+        "value": "8,920★"
       },
       {
         "name": "kalil0321/reverse-api-engineer",
-        "value": "7,825★"
-      },
-      {
-        "name": "NVIDIA/NOCA",
-        "value": "7,304★"
-      },
-      {
-        "name": "Leonxlnx/cinetic",
-        "value": "6,968★"
+        "value": "8,120★"
       },
       {
         "name": "Thysrael/Horizon",
-        "value": "6,163★"
+        "value": "7,285★"
+      },
+      {
+        "name": "NVIDIA/NOCA",
+        "value": "7,007★"
       },
       {
         "name": "Panniantong/Agent-Reach",
-        "value": "5,726★"
+        "value": "6,938★"
       },
       {
-        "name": "google/GNM",
-        "value": "5,340★"
-      },
-      {
-        "name": "HKUDS/Vibe-Trading",
-        "value": "3,228★"
+        "name": "Leonxlnx/cinetic",
+        "value": "5,743★"
       },
       {
         "name": "0x0funky/agent-sprite-forge",
-        "value": "3,153★"
+        "value": "5,225★"
       },
       {
-        "name": "fastrepl/anarlog",
-        "value": "2,923★"
+        "name": "opendatalab/MinerU",
+        "value": "3,455★"
+      },
+      {
+        "name": "sergebulaev/linkedin-skills",
+        "value": "2,594★"
       }
     ]
   },
   "monthly": {
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "items": [
       {
         "name": "stablyai/orca",
-        "value": "76,969★"
+        "value": "78,849★"
       },
       {
         "name": "ccch1mneyyy/dsh-Go",
-        "value": "51,425★"
+        "value": "52,290★"
+      },
+      {
+        "name": "Leonxlnx/cinetic",
+        "value": "14,602★"
       },
       {
         "name": "thesysdev/openui",
-        "value": "12,373★"
+        "value": "12,884★"
       },
       {
-        "name": "mvanhorn/last30days-skill",
-        "value": "12,086★"
+        "name": "kalil0321/reverse-api-engineer",
+        "value": "11,066★"
       },
       {
         "name": "mksglu/context-mode",
-        "value": "10,685★"
+        "value": "10,840★"
       },
       {
         "name": "google-gemini/demolab",
-        "value": "9,950★"
-      },
-      {
-        "name": "langbot-app/LangBot",
-        "value": "8,515★"
-      },
-      {
-        "name": "jesdga95/basalt",
-        "value": "8,430★"
+        "value": "9,343★"
       },
       {
         "name": "cursor/plugins",
-        "value": "8,325★"
+        "value": "9,082★"
       },
       {
-        "name": "shanraisshan/claude-code-best-practice",
-        "value": "7,323★"
+        "name": "langbot-app/LangBot",
+        "value": "8,715★"
+      },
+      {
+        "name": "jesdga95/basalt",
+        "value": "8,607★"
       }
     ]
   },

@@ -428,5 +428,10 @@
     "body": "React·TypeScript로 영상, 모션 그래픽, 3D 장면, 게임을 만드는 렌더링 엔진임. AI 에이전트가 짠 코드를 내 GPU로 그려 주고, 에이전트가 결과 프레임을 보고 스스로 고칠 수 있음. 라이선스는 FSL-1.1-ALv2라 경쟁 제품 만드는 용도만 빼고 쓸 수 있고, 2년 뒤 Apache-2.0으로 바뀜.",
     "prompt": "GitHub 저장소 shinyobjectz/raea 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에 나온 설치 스크립트는 실행 전에 내용을 먼저 읽고 설명해 줘. 그리고 DirectX 12 또는 Vulkan GPU 드라이버 조건도 확인해 줘.",
     "checked": "2026-12-30"
+  },
+  "firecrawl/firecrawl": {
+    "body": "AI 에이전트가 웹을 읽게 해 주는 도구임. 웹페이지를 깔끔한 Markdown이나 구조화된 데이터로 바꿔 주고, 사이트 전체 크롤링과 검색도 함. 라이선스는 AGPL-3.0이고 SDK 일부는 MIT라고 함. 에이전트에 웹 자료를 먹이고 싶은 개발자에게 쓸모 있음.",
+    "prompt": "GitHub 저장소 firecrawl/firecrawl 을 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. README에는 `npx -y firecrawl-cli@latest init --all --browser`(에이전트용 CLI), `npx -y firecrawl-mcp`(MCP 서버, FIRECRAWL_API_KEY 필요), 로컬 실행용 `firecrawl-local`이 나와 있으니 어느 쪽이 나에게 맞는지 비교해 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘.",
+    "checked": "2026-12-31"
   }
 }

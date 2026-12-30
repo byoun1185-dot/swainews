@@ -1,0 +1,176 @@
+{
+  "type": "daily",
+  "date": "2026-12-31",
+  "covers": "12/30",
+  "label": "12월 31일 (목)",
+  "theme": "Gemini 4 코드 침입 공개, MiniCPM-o 5.5 공개, 앱 수집 항목 확인 꿀팁",
+  "intro": "올해 마지막 날 아침임. Google이 Gemini 4 코드가 복사된 침입 사고를 밝혔고, 오픈소스에선 보고 듣고 말하는 MiniCPM-o 5.5가 올라왔음. 활용 꿀팁은 업데이트 전후 앱 점검 순삭 방법임 ☕",
+  "sections": [
+    {
+      "id": "t01",
+      "tag": "Google",
+      "title": "Google, Gemini 4 Hydrogen·Carbon 코드 복사된 침입 있었다고 밝힘",
+      "subtitle": "9to5Google 기사 기준, 12월 29일(미국 시간 화요일) Google 블로그 공개",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Google이 사이버 침입으로 Gemini 4 Hydrogen과 Gemini 4 Carbon의 코드를 누군가 가져갔다고 밝혔음."
+        },
+        {
+          "type": "list",
+          "items": [
+            "직원 로그인 정보가 털려서, Gemini 모델이 올라가는 독립된 클라우드 테스트 환경에 들어왔다고 함.",
+            "데이터를 빼 간 날은 12월 24일과 25일이라고 함.",
+            "Google은 고객·사용자·학습 데이터에 접근한 흔적이 없고, 모델 조작이나 내부자 관여 흔적도 없다고 함.",
+            "다른 모델이나 아직 안 나온 차세대 모델에 닿았다는 신호도 없다고 함.",
+            "Google은 제품과 운영은 평소대로 돌아간다고 했고, 수사기관과 같이 대응 중이라고 함."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Google은 AI 모델 코드를 빼내거나 증류(distill)하려는 시도가 계속 있었다고 함. 대응으로 자동 탐지, anti-distillation sampling, 계정 빠른 제재, SAIF(Secure AI Framework)를 든다고 함. 증류는 큰 모델의 답을 베껴 작은 모델을 만드는 방식임."
+        },
+        {
+          "type": "limits",
+          "title": "단서",
+          "items": [
+            "기사 한 곳 기준이고 Google 블로그 원문은 직접 열어 보지 못해서 확인 안 됨.",
+            "빠져나간 코드의 범위와 모델 가중치 유출 여부는 기사에 나온 설명 이상으로는 확인 안 됨."
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "9to5Google: Google says intruder copied Gemini 4 Hydrogen and Carbon code",
+              "url": "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "tag": "오픈소스",
+      "title": "MiniCPM-o 5.5 공개됨, 보고 듣고 말하면서 도구도 부른다고 함",
+      "subtitle": "Hugging Face 모델 카드 기준, Apache-2.0",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "OpenBMB가 MiniCPM-o 5.5를 Hugging Face에 올렸음. 영상·소리를 받으면서 동시에 말할 수 있는 모델이라고 소개함. 공개 날짜는 모델 카드에 없어서 확인 안 됨."
+        },
+        {
+          "type": "list",
+          "items": [
+            "MoE(전문가 여러 개 중 일부만 켜는 구조) 모델이고 이름에 35B-A3B가 붙음.",
+            "라이선스는 Apache-2.0이라고 함.",
+            "실시간 대화 중에 도구 호출도 한다고 함.",
+            "Python transformers와 NVIDIA GPU가 필요하고, `minicpmo-serve`로 실시간 서버를 띄운다고 함."
+          ]
+        },
+        {
+          "type": "numbers",
+          "items": [
+            {
+              "value": "42.4 → 7.58 GiB",
+              "label": "메모리 사용량",
+              "sub": "카드 설명으로는 82% 감소, 자체 측정"
+            },
+            {
+              "value": "2.28초 → 0.88초",
+              "label": "P95 프레임 단위 판단 지연",
+              "sub": "카드 설명 기준, 자체 측정"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "성능 점수는 모두 OpenBMB가 자체로 밝힌 값이라 외부 검증은 확인 안 됨."
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "Hugging Face: openbmb/MiniCPM-o-5_5",
+              "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "tag": "활용",
+      "title": "앱 업데이트 안내 뜨면, Claude한테 '뭐가 바뀌나' 체크리스트 시키기",
+      "subtitle": "Anthropic 모바일 앱 후속 안내 보고 챙기는 꿀팁",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Anthropic 도움말 기준으로 지난 Claude Desktop 테스트는 12월 15~27일에 있었고, iOS·Android 앱에도 비슷한 테스트 코드가 있었음. 지금은 꺼져 있고 수집도 안 하며, 제거 업데이트가 나올 예정이라고 함."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Desktop은 20.3155.2 이상(Stable 채널)이면 비활성 코드가 빠진다고 안내함.",
+            "자동 업데이트가 기본이고, 회사가 관리하는 PC면 IT팀에 물어보라고 함.",
+            "Anthropic은 채팅·문서·입력한 글은 읽지 않았다고 설명함."
+          ]
+        },
+        {
+          "type": "steps",
+          "title": "내 앱 점검 4단계",
+          "items": [
+            {
+              "title": "1. 버전 확인",
+              "body": "설정의 정보 화면에서 앱 버전을 확인함."
+            },
+            {
+              "title": "2. 안내문 붙이기",
+              "body": "공식 도움말이나 릴리스 노트 본문을 Claude에게 붙임."
+            },
+            {
+              "title": "3. 내 상황 알려 주기",
+              "body": "쓰는 기기(Windows/Mac/폰)와 회사 PC 여부를 알려 줌."
+            },
+            {
+              "title": "4. 할 일 목록 받기",
+              "body": "업데이트할 것, 직접 확인할 설정, IT팀에 물어볼 것으로 나눠 달라고 함."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "text": "Claude는 붙여 준 글만 보고 정리함. 앱의 실제 버전과 설정은 직접 확인해야 함."
+        },
+        {
+          "type": "prompts",
+          "items": [
+            {
+              "title": "업데이트 안내 체크리스트",
+              "text": "아래는 내가 쓰는 앱의 업데이트 안내문이야. 나는 [Windows/Mac/iPhone/Android]을 쓰고, 회사에서 관리하는 기기는 [맞음/아님]이야. 내가 할 일을 '지금 할 것', '직접 확인할 설정', 'IT팀에 물어볼 것' 세 가지로 나눠 체크리스트로 만들어 줘. 글에 없는 내용은 \"글에 없음\"이라고 써 줘.\n\n[안내문 본문]"
+            },
+            {
+              "title": "바뀐 점 한 줄 요약",
+              "text": "같은 안내문에서 사용자에게 영향이 있는 변경만 골라 한 줄씩 요약해 줘. 내가 안 해도 되는 것은 따로 표시해 줘."
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "title": "Claude 도움말: Removing a fraud prevention test from Claude",
+              "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updated": "2026-12-31T07:00:00+09:00",
+  "voice": {
+    "sign": "아침임, 오늘 Gemini 코드 침입",
+    "cat": "안녕냥, 연말 소식 책 왔다냥 📕",
+    "outro": "올해 마지막 완독 아자스, 새해 아침 7시에 또 입고함 👋"
+  }
+}
