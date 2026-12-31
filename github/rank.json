@@ -1,137 +1,180 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "daily": {
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "items": [
       {
-        "name": "cursor/plugins",
-        "value": "2,631★"
+        "name": "mattpocock/skills",
+        "value": "1,482★"
       },
       {
         "name": "0x0funky/agent-sprite-forge",
-        "value": "2,252★"
-      },
-      {
-        "name": "mattpocock/skills",
-        "value": "1,703★"
-      },
-      {
-        "name": "pbakaus/impeccable",
-        "value": "1,077★"
-      },
-      {
-        "name": "thisnick/agent-wechat",
-        "value": "978★"
-      },
-      {
-        "name": "NousResearch/hermes-agent",
-        "value": "779★"
-      },
-      {
-        "name": "infiniflow/ragflow",
-        "value": "626★"
-      },
-      {
-        "name": "obra/superpowers",
-        "value": "584★"
+        "value": "1,251★"
       },
       {
         "name": "firecrawl/firecrawl",
-        "value": "504★"
+        "value": "1,192★"
       },
       {
         "name": "opendatalab/MinerU",
-        "value": "487★"
+        "value": "971★"
+      },
+      {
+        "name": "shinyobjectz/raea",
+        "value": "430★"
+      },
+      {
+        "name": "bytedance/deer-flow",
+        "value": "403★"
+      },
+      {
+        "name": "OpenBMB/MiniCPM-o",
+        "value": "208★"
+      },
+      {
+        "name": "hatchet-dev/hatchet",
+        "value": "22★"
       }
     ]
   },
   "weekly": {
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "items": [
       {
-        "name": "nextlevelbuilder/ui-ux-pro-max-skill",
-        "value": "8,920★"
+        "name": "ccch1mneyyy/dsh-Go",
+        "value": "15,456★"
       },
       {
-        "name": "kalil0321/reverse-api-engineer",
-        "value": "8,120★"
+        "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "value": "8,594★"
       },
       {
         "name": "Thysrael/Horizon",
-        "value": "7,285★"
-      },
-      {
-        "name": "NVIDIA/NOCA",
-        "value": "7,007★"
+        "value": "8,288★"
       },
       {
         "name": "Panniantong/Agent-Reach",
-        "value": "6,938★"
+        "value": "8,092★"
       },
       {
-        "name": "Leonxlnx/cinetic",
-        "value": "5,743★"
+        "name": "kalil0321/reverse-api-engineer",
+        "value": "7,506★"
       },
       {
         "name": "0x0funky/agent-sprite-forge",
-        "value": "5,225★"
+        "value": "7,338★"
+      },
+      {
+        "name": "Leonxlnx/cinetic",
+        "value": "5,078★"
       },
       {
         "name": "opendatalab/MinerU",
-        "value": "3,455★"
+        "value": "3,770★"
       },
       {
         "name": "sergebulaev/linkedin-skills",
-        "value": "2,594★"
+        "value": "2,790★"
+      },
+      {
+        "name": "anhao/ai-pose-gallery-zh",
+        "value": "2,377★"
       }
     ]
   },
   "monthly": {
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "items": [
       {
         "name": "stablyai/orca",
-        "value": "78,849★"
+        "value": "81,784★"
       },
       {
         "name": "ccch1mneyyy/dsh-Go",
-        "value": "52,290★"
+        "value": "53,636★"
       },
       {
         "name": "Leonxlnx/cinetic",
-        "value": "14,602★"
+        "value": "14,739★"
       },
       {
         "name": "thesysdev/openui",
-        "value": "12,884★"
-      },
-      {
-        "name": "kalil0321/reverse-api-engineer",
-        "value": "11,066★"
-      },
-      {
-        "name": "mksglu/context-mode",
-        "value": "10,840★"
-      },
-      {
-        "name": "google-gemini/demolab",
-        "value": "9,343★"
+        "value": "13,209★"
       },
       {
         "name": "cursor/plugins",
-        "value": "9,082★"
+        "value": "11,475★"
+      },
+      {
+        "name": "kalil0321/reverse-api-engineer",
+        "value": "11,142★"
+      },
+      {
+        "name": "mksglu/context-mode",
+        "value": "11,002★"
+      },
+      {
+        "name": "google-gemini/demolab",
+        "value": "9,640★"
+      },
+      {
+        "name": "Thysrael/Horizon",
+        "value": "9,290★"
       },
       {
         "name": "langbot-app/LangBot",
-        "value": "8,715★"
-      },
-      {
-        "name": "jesdga95/basalt",
-        "value": "8,607★"
+        "value": "8,916★"
       }
     ]
   },
   "months": [
+    {
+      "month": "2026-12",
+      "basis": "GitHub Trending 월간, 1/1 07시(KST) 기준",
+      "source": "https://github.com/trending?since=monthly",
+      "items": [
+        {
+          "name": "stablyai/orca",
+          "value": "81,784★"
+        },
+        {
+          "name": "ccch1mneyyy/dsh-Go",
+          "value": "53,636★"
+        },
+        {
+          "name": "Leonxlnx/cinetic",
+          "value": "14,739★"
+        },
+        {
+          "name": "thesysdev/openui",
+          "value": "13,209★"
+        },
+        {
+          "name": "cursor/plugins",
+          "value": "11,475★"
+        },
+        {
+          "name": "kalil0321/reverse-api-engineer",
+          "value": "11,142★"
+        },
+        {
+          "name": "mksglu/context-mode",
+          "value": "11,002★"
+        },
+        {
+          "name": "google-gemini/demolab",
+          "value": "9,640★"
+        },
+        {
+          "name": "Thysrael/Horizon",
+          "value": "9,290★"
+        },
+        {
+          "name": "langbot-app/LangBot",
+          "value": "8,916★"
+        }
+      ]
+    },
     {
       "month": "2026-11",
       "basis": "GitHub Trending 월간, 11/29 기준 (Internet Archive 저장본)",
