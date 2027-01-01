@@ -453,5 +453,30 @@
     "body": "AI 캐릭터 이미지를 만들 때 참고하는 자료 모음 겸 ComfyUI 플러그인임. 캐릭터 설정 카드, 포즈, 의상, 인물 참고 이미지를 모아 뒀고 README는 참고 데이터 7,162건이라고 소개함. Claude Code에 붙이는 Remote MCP 엔드포인트도 있음. 앱 코드는 MIT지만 이미지와 원본 데이터는 MIT가 아니고 상업적 재판매가 금지라고 함.",
     "prompt": "GitHub 저장소 anhao/ai-pose-gallery-zh 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README에는 ComfyUI 플러그인으로 쓰려면 `custom_nodes` 폴더에서 git clone 후 ComfyUI를 재시작하고, Claude Code에는 `claude mcp add --transport http ai-pose-gallery https://ai-pose-gallery.anhao.app/mcp`로 연결한다고 나와 있어. 이미지 라이선스(상업적 재판매 금지)도 요약해 줘.",
     "checked": "2027-01-01"
+  },
+  "unslothai/unsloth": {
+    "body": "LLM과 이미지 생성 모델을 내 컴퓨터에서 돌리고 직접 학습시키는 도구임. 데스크톱 앱, 웹 화면(Studio), 파이썬 라이브러리 세 가지로 씀. 내 PC에서 모델을 만져 보고 싶은 사람에게 맞음. 파이썬, 핵심 패키지는 Apache 2.0(데스크톱 앱·Studio는 AGPL-3.0).",
+    "prompt": "GitHub 저장소 unslothai/unsloth 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치 방법: 데스크톱 앱은 unsloth.ai/download, 명령줄은 macOS/Linux/WSL에서 `curl -fsSL https://unsloth.ai/install.sh | sh`, Windows는 PowerShell에서 `irm https://unsloth.ai/install.ps1 | iex`.",
+    "checked": "2027-01-02"
+  },
+  "huggingface/speech-to-speech": {
+    "body": "내 컴퓨터에서 도는 음성 비서 파이프라인임. 목소리를 글로 바꾸고, 모델이 답하고, 다시 목소리로 읽어 주는 단계를 이어 줌. OpenAI Realtime과 호환되는 서버도 열어서 그 API용 앱을 내 PC에 연결할 수 있음. 파이썬, Apache-2.0.",
+    "prompt": "GitHub 저장소 huggingface/speech-to-speech 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치 방법: 가상환경을 만든 뒤 `pip install speech-to-speech`, 실행은 `speech-to-speech local`. Python 3.11~3.14.",
+    "checked": "2027-01-02"
+  },
+  "NVIDIA/SkillEvaluator": {
+    "body": "에이전트 스킬·플러그인이 잘 만들어졌는지 검사하는 도구임. 품질·보안·호환성 정적 검사부터 겹치는 내용 찾기, 실제 에이전트로 효과 재 보기까지 3단계임. 스킬을 직접 만들거나 골라 쓰는 사람에게 맞음. 파이썬, Apache-2.0.",
+    "prompt": "GitHub 저장소 NVIDIA/SkillEvaluator 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치 방법: `pip install skillevaluator` 또는 `npx skills add NVIDIA/SkillEvaluator`(Claude Code 등에 추가). 키 없이 `skillevaluator quality-check ./my-skill` 로 첫 검사를 해 볼 수 있음. Python 3.12~3.14.",
+    "checked": "2027-01-02"
+  },
+  "AlexsJones/llmfit": {
+    "body": "내 컴퓨터의 CPU·메모리·GPU를 읽고 어떤 오픈소스 LLM이 잘 돌아갈지 점수를 매겨 주는 도구임. 명령 한 줄로 쓰고, 터미널 화면·웹 대시보드·REST API도 있음. 로컬 모델을 고르기 막막한 사람에게 맞음. MIT.",
+    "prompt": "GitHub 저장소 AlexsJones/llmfit 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치 방법: macOS/Linux는 `brew install AlexsJones/llmfit/llmfit`, Windows는 `winget install --exact --id AlexsJones.llmfit`, 설치 없이 `uvx llmfit` 로도 실행 가능.",
+    "checked": "2027-01-02"
+  },
+  "OpenBMB/VoxCPM": {
+    "body": "글에서 목소리를 만드는 오픈소스 TTS 모델임. 30개 언어를 지원하고, 글로 목소리를 설계하거나 짧은 녹음으로 목소리를 복제할 수 있음. 음성 앱·더빙을 만들어 보려는 개발자에게 맞음. 파이썬, Apache-2.0.",
+    "prompt": "GitHub 저장소 OpenBMB/VoxCPM 를 설치해 줘. 먼저 README의 설치 방법을 읽고, 내 운영체제(Windows/Mac)에 맞는 명령과 필요한 준비물(예: Node, Python, API 키)을 정리해서 보여 줘. 실행하기 전에 나에게 확인받고, API 키나 비밀번호는 내가 직접 넣게 해 줘. 설치가 끝나면 잘 됐는지 확인하는 방법도 알려 줘. README 공식 설치 방법: `pip install voxcpm`. Python 3.10 이상 3.13 미만, PyTorch 2.5.0 이상, CUDA 12.0 이상이 필요함. 다른 사람 목소리는 동의 없이 복제하지 않기.",
+    "checked": "2027-01-02"
   }
 }

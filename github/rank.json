@@ -1,129 +1,129 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "daily": {
-    "as_of": "2027-01-01",
+    "as_of": "2027-01-02",
     "items": [
       {
         "name": "mattpocock/skills",
-        "value": "1,482★"
-      },
-      {
-        "name": "0x0funky/agent-sprite-forge",
-        "value": "1,251★"
+        "value": "1,052★"
       },
       {
         "name": "firecrawl/firecrawl",
-        "value": "1,192★"
-      },
-      {
-        "name": "opendatalab/MinerU",
-        "value": "971★"
-      },
-      {
-        "name": "shinyobjectz/raea",
-        "value": "430★"
-      },
-      {
-        "name": "bytedance/deer-flow",
-        "value": "403★"
+        "value": "912★"
       },
       {
         "name": "OpenBMB/MiniCPM-o",
-        "value": "208★"
+        "value": "365★"
       },
       {
         "name": "hatchet-dev/hatchet",
-        "value": "22★"
+        "value": "313★"
+      },
+      {
+        "name": "unslothai/unsloth",
+        "value": "244★"
+      },
+      {
+        "name": "huggingface/speech-to-speech",
+        "value": "225★"
+      },
+      {
+        "name": "NVIDIA/SkillEvaluator",
+        "value": "153★"
+      },
+      {
+        "name": "AlexsJones/llmfit",
+        "value": "37★"
       }
     ]
   },
   "weekly": {
-    "as_of": "2027-01-01",
+    "as_of": "2027-01-02",
     "items": [
       {
-        "name": "ccch1mneyyy/dsh-Go",
-        "value": "15,456★"
-      },
-      {
-        "name": "nextlevelbuilder/ui-ux-pro-max-skill",
-        "value": "8,594★"
-      },
-      {
-        "name": "Thysrael/Horizon",
-        "value": "8,288★"
+        "name": "0x0funky/agent-sprite-forge",
+        "value": "8,531★"
       },
       {
         "name": "Panniantong/Agent-Reach",
-        "value": "8,092★"
+        "value": "8,475★"
+      },
+      {
+        "name": "Thysrael/Horizon",
+        "value": "8,402★"
+      },
+      {
+        "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "value": "8,164★"
       },
       {
         "name": "kalil0321/reverse-api-engineer",
-        "value": "7,506★"
-      },
-      {
-        "name": "0x0funky/agent-sprite-forge",
-        "value": "7,338★"
-      },
-      {
-        "name": "Leonxlnx/cinetic",
-        "value": "5,078★"
+        "value": "7,424★"
       },
       {
         "name": "opendatalab/MinerU",
-        "value": "3,770★"
+        "value": "4,706★"
       },
       {
         "name": "sergebulaev/linkedin-skills",
-        "value": "2,790★"
+        "value": "2,947★"
       },
       {
         "name": "anhao/ai-pose-gallery-zh",
-        "value": "2,377★"
+        "value": "2,643★"
+      },
+      {
+        "name": "OpenBMB/VoxCPM",
+        "value": "2,554★"
+      },
+      {
+        "name": "shinyobjectz/raea",
+        "value": "2,488★"
       }
     ]
   },
   "monthly": {
-    "as_of": "2027-01-01",
+    "as_of": "2027-01-02",
     "items": [
       {
         "name": "stablyai/orca",
-        "value": "81,784★"
+        "value": "82,420★"
       },
       {
         "name": "ccch1mneyyy/dsh-Go",
-        "value": "53,636★"
+        "value": "54,433★"
       },
       {
         "name": "Leonxlnx/cinetic",
-        "value": "14,739★"
+        "value": "15,206★"
       },
       {
         "name": "thesysdev/openui",
-        "value": "13,209★"
+        "value": "13,544★"
       },
       {
         "name": "cursor/plugins",
-        "value": "11,475★"
+        "value": "13,327★"
       },
       {
         "name": "kalil0321/reverse-api-engineer",
-        "value": "11,142★"
+        "value": "12,054★"
       },
       {
         "name": "mksglu/context-mode",
-        "value": "11,002★"
-      },
-      {
-        "name": "google-gemini/demolab",
-        "value": "9,640★"
+        "value": "11,107★"
       },
       {
         "name": "Thysrael/Horizon",
-        "value": "9,290★"
+        "value": "9,553★"
+      },
+      {
+        "name": "0x0funky/agent-sprite-forge",
+        "value": "9,413★"
       },
       {
         "name": "langbot-app/LangBot",
-        "value": "8,916★"
+        "value": "9,119★"
       }
     ]
   },
